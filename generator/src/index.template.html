@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coaching-Tool-Generator · Universal Solutions (lokale Vorschau)</title>
+<meta name="description" content="Erzeugt aus dem VIVA-Coaching-Framework ein branchenspezifisches, offline nutzbares HTML-Tool. Lokale Vorschau, nichts veröffentlicht.">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2307090c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%23dcbd83%22 font-family=%22Georgia%22%3EU%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#07090c;--bg2:#0e1217;--bg3:#151b22;--ink:#f3f5f7;--soft:#c3ccd4;--mute:#8a96a1;--gold:#dcbd83;--gold2:#b48f55;--ice:#9fdcff;--line:rgba(255,255,255,.1);
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ease:cubic-bezier(.22,.8,.2,1);--navh:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--navh)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:1.1rem}h3{font-size:1.25rem;margin-bottom:.35rem}
+em{font-style:italic;color:var(--gold)}p{color:var(--soft)}
+.gold{color:var(--gold)}
+.kicker{text-transform:uppercase;letter-spacing:.24em;font-size:.7rem;font-weight:600;color:var(--gold);margin-bottom:1rem}
+.note{font-size:.8rem;color:var(--mute);margin-top:.8rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}.narrow{max-width:820px}
+.sec{padding:90px 0}
+.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;background:linear-gradient(135deg,#ecd29c,#b9925a);color:#15100a;padding:.85rem 1.5rem;border-radius:99px;font-weight:600;font-size:.95rem;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(220,189,131,.28)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid rgba(255,255,255,.28)}
+.btn.small{padding:.55rem 1.05rem;font-size:.85rem}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:.6rem}
+.chip{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.5rem 1rem;font-size:.88rem;transition:.25s;background:rgba(255,255,255,.03)}
+.chip:hover{border-color:var(--gold);color:var(--gold)}.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(220,189,131,.1)}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,border-color .4s}
+.nav.solid{background:rgba(7,9,12,.8);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav-in{height:var(--navh);display:flex;align-items:center;gap:20px;padding:0 18px;max-width:1300px;margin:0 auto}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;margin-right:auto}
+.brand b{font-family:var(--serif);font-weight:400;letter-spacing:.32em;font-size:.92rem}
+.brand span{font-size:.5rem;letter-spacing:.52em;color:var(--gold);margin-top:3px}
+.links{display:none;gap:22px}.links a{text-decoration:none;font-size:.88rem;color:var(--soft)}.links a:hover{color:var(--gold)}
+.nav-cta{text-decoration:none;font-size:.85rem;border:1px solid var(--gold);color:var(--gold);padding:.45rem 1rem;border-radius:99px}
+@media(min-width:900px){.links{display:flex}}
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 70px;position:relative;background:radial-gradient(1000px 520px at 78% 18%,rgba(220,189,131,.16),transparent 60%),radial-gradient(800px 480px at 12% 88%,rgba(159,220,255,.09),transparent 60%),var(--bg)}
+.hero h1{font-size:clamp(2.6rem,9vw,6rem);margin-bottom:1.3rem}
+.hero-lead{max-width:640px;font-size:1.12rem;margin-bottom:2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:56px;list-style:none}
+.hero-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--gold);line-height:1}
+.hero-stats span{font-size:.78rem;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.badge-local{display:inline-block;border:1px dashed rgba(220,189,131,.5);color:var(--gold);border-radius:99px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .9rem;margin-bottom:1.4rem}
+.statement{padding:100px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.big-words{font-family:var(--serif);font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.25;color:var(--ink)}
+/* Framework */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:1.2rem 0 1.6rem}
+.tab{border:1px solid var(--line);border-radius:99px;padding:.55rem 1.2rem;background:var(--bg2);transition:.25s}
+.tab.on{border-color:var(--gold);color:var(--gold)}
+.mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.mcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.3s}.mcard:hover{border-color:rgba(220,189,131,.5);transform:translateY(-3px)}
+.mcard .wk{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mcard h3{margin:.3rem 0 .4rem}.mcard p{font-size:.88rem}
+.mcard details{margin-top:.6rem;font-size:.84rem;color:var(--soft)}.mcard summary{cursor:pointer;color:var(--gold)}
+.mcard ul{margin:.5rem 0 0 1.1rem}
+/* Generator */
+.gen{display:grid;gap:26px}
+@media(min-width:1000px){.gen{grid-template-columns:1.05fr .95fr;align-items:start}.sticky{position:sticky;top:76px}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px}
+label.f{display:block;font-size:.82rem;color:var(--mute);margin:16px 0 6px;letter-spacing:.04em}
+label.f:first-child{margin-top:0}
+input[type=text],select,textarea{width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:.7rem .9rem;font:inherit;font-size:.95rem}
+textarea{min-height:92px;resize:vertical}
+select option{background:#151b22}
+.bars .r{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.84rem;margin:5px 0;color:var(--soft)}
+.bars .t{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.bars .t i{display:block;height:100%;border-radius:99px;transition:width .45s var(--ease)}
+.bars .r.f b{color:var(--gold);font-weight:600}
+.pill{display:inline-block;border-radius:99px;padding:.15rem .7rem;font-size:.74rem;border:1px solid var(--line);margin-left:6px}
+.pill.ok{border-color:#7fd1a0;color:#7fd1a0}.pill.warn{border-color:#e9a06b;color:#e9a06b}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kw span{background:rgba(159,220,255,.1);border:1px solid rgba(159,220,255,.3);color:var(--ice);border-radius:8px;padding:.1rem .55rem;font-size:.78rem}
+.sep{height:1px;background:var(--line);margin:20px 0}
+.range{display:flex;align-items:center;gap:14px}.range input{flex:1;accent-color:#dcbd83}
+.cols2{display:grid;gap:22px}@media(min-width:800px){.cols2{grid-template-columns:1fr 1fr}}
+.mlstep{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mlstep:before{content:counter(s);font-family:var(--serif);color:var(--gold);font-size:1.6rem;min-width:30px}
+.mlstep h3{font-size:1.05rem}.mlstep p{font-size:.9rem}
+.stat{display:flex;flex-wrap:wrap;gap:28px;margin:18px 0}.stat div b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--gold);font-weight:400;line-height:1.1}.stat div span{font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+ul.lim{margin:10px 0 0 1.2rem;color:var(--soft);font-size:.92rem}ul.lim li{margin:5px 0}
+details.tr{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 16px}details.tr summary{cursor:pointer;color:var(--gold)}details.tr li{font-size:.85rem;color:var(--soft);margin:4px 0 4px 1.1rem}
+.exgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ex{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+footer{padding:50px 0 80px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+footer li{margin:4px 0 4px 1.1rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c232c;border:1px solid var(--gold);padding:.6rem 1rem;border-radius:99px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="#top" aria-label="Universal Solutions"><b>UNIVERSAL</b><span>SOLUTIONS</span></a>
+  <nav class="links" aria-label="Hauptnavigation"><a href="#framework">Framework</a><a href="#generator">Generator</a><a href="#ml">Die ML-Funktion</a><a href="#beispiele">Beispiele</a></nav>
+  <a class="nav-cta" href="#generator">Tool erzeugen</a>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <span class="badge-local">Lokale Vorschau · Entwurf · nicht veröffentlicht</span>
+  <p class="kicker">Universal Solutions · Coaching-Tool-Generator</p>
+  <h1>Dein Framework.<br><span class="gold">Als Tool für deine Branche.</span></h1>
+  <p class="hero-lead">Beschreibe dein Unternehmen und deinen Engpass. Ein kleines Modell im Browser erkennt die Branche, gewichtet die zwölf Module des VIVA-Frameworks und baut daraus ein eigenständiges HTML-Tool mit Checklisten, Notizen und Fortschritt zum Herunterladen.</p>
+  <div class="cta-row"><a class="btn" href="#generator">Tool erzeugen</a><a class="btn ghost" href="#ml">Wie das Modell arbeitet</a></div>
+  <ul class="hero-stats" id="heroStats"></ul>
+</div></section>
+
+<section class="statement"><div class="wrap narrow reveal"><p class="big-words">Das Framework bleibt dasselbe: <em>Vision, Education, Mission.</em> Was sich ändert, sind die Wörter, die Reihenfolge und das Gewicht der Module, abgeleitet aus dem, was du beschreibst.</p></div></section>
+
+<section class="sec" id="framework"><div class="wrap">
+  <p class="kicker reveal">Der Inhalt</p>
+  <h2 class="reveal">VIVA: <em>Vision In Vivid Action</em></h2>
+  <p class="reveal" style="max-width:720px">Quelle: VIVA-Framework, Robin Brandt. Drei Säulen, zwölf Wochen-Module. </p>
+  <div class="tabs" id="fwTabs" role="tablist"></div>
+  <div class="mods" id="fwMods"></div>
+  <p class="note" id="fwSrc"></p>
+</div></section>
+
+<section class="sec" id="generator" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <p class="kicker reveal">Generator</p>
+  <h2 class="reveal">Was brauchst <em>du?</em></h2>
+  <div class="chips reveal" id="exChips" role="group" aria-label="Beispiele laden"><span style="align-self:center;font-size:.85rem;color:var(--mute)">Beispiel laden:</span></div>
+  <div class="gen" style="margin-top:26px">
+    <div class="panel reveal">
+      <label class="f" for="inFirma">Name des Unternehmens (optional)</label>
+      <input type="text" id="inFirma" placeholder="z. B. Müller Kältetechnik GmbH" autocomplete="off">
+      <label class="f" for="inRolle">Deine Rolle</label>
+      <select id="inRolle"></select>
+      <label class="f">Ziel</label>
+      <div class="chips" id="inZiel" role="radiogroup"></div>
+      <label class="f" for="inBesch">Was macht dein Unternehmen? (zwei bis drei Sätze)</label>
+      <textarea id="inBesch" placeholder="Wir sind ein Kältetechnik-Betrieb mit zwölf Monteuren und bauen und warten Kühlanlagen …"></textarea>
+      <label class="f">Typische Engpässe (Mehrfachauswahl)</label>
+      <div class="chips" id="inChips"></div>
+      <label class="f" for="inEng">Was bremst dich gerade? In deinen Worten</label>
+      <textarea id="inEng" placeholder="Alles hängt an mir, es gibt keine festen Abläufe …"></textarea>
+      <label class="f" for="inBranche">Branche</label>
+      <select id="inBranche"></select>
+      <label class="f" for="inK">Anzahl Fokus-Module: <b id="kVal" class="gold">5</b></label>
+      <div class="range"><input type="range" id="inK" min="3" max="8" value="5"></div>
+    </div>
+    <div class="panel sticky reveal">
+      <p class="kicker">Live-Auswertung im Browser</p>
+      <div id="resInd"></div>
+      <div class="sep"></div>
+      <div id="resMod"></div>
+      <div class="sep"></div>
+      <div class="chips" style="margin-top:0"><button type="button" class="btn" id="bDl">Tool herunterladen (HTML)</button><button type="button" class="btn ghost" id="bPrev">Vorschau in neuem Tab</button></div>
+      <p class="note" id="dlNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="ml"><div class="wrap">
+  <p class="kicker reveal">Die ML-Funktion</p>
+  <h2 class="reveal">Was der Code <em>wirklich</em> tut</h2>
+  <div class="cols2">
+    <div class="reveal" style="counter-reset:s">
+      <div class="mlstep"><div><h3>Text zerlegen</h3><p>Kleinschreibung, Umlaute normalisiert, Stoppwörter entfernt, einfache Endungs-Kürzung (Stemming). Für lange Wörter kommen Zeichen-Vierergruppen hinzu, damit deutsche Komposita wie "Kälteanlagenbau" Treffer erzeugen.</p></div></div>
+      <div class="mlstep"><div><h3>Naive Bayes, zweimal trainiert</h3><p>Ein Modell ordnet die Beschreibung einer Branche zu (handgeschriebene Beispielsätze je Branche). Ein zweites schätzt aus dem Engpass-Text, welche Framework-Module passen (Beispielsätze je Modul). Beides wird beim Laden der Seite im Browser trainiert.</p></div></div>
+      <div class="mlstep"><div><h3>Konfidenz und Erklärung</h3><p>Angezeigt wird die Wahrscheinlichkeit der Gewinnerklasse, die Wortabdeckung (wie viele Wörter das Modell kennt) und die Wörter, die den Ausschlag gaben. Bei niedriger Konfidenz oder zu wenigen bekannten Wörtern fällt die Auswahl auf "Allgemein" zurück.</p></div></div>
+      <div class="mlstep"><div><h3>Gewichtung der Module</h3><p>Die Modul-Wahrscheinlichkeiten werden geglättet (Wurzel) und mit deiner Auswahl aus Engpass-Chips und Ziel gemischt (60 % Text, 40 % Auswahl). Bei wenigen erkannten Wörtern zählt der Text weniger. Die obersten Module bekommen im Tool ein Fokus-Badge und liefern den vorgeschlagenen nächsten Schritt; die Liste lässt sich nach Priorität sortieren.</p></div></div>
+    </div>
+    <div class="reveal">
+      <div class="stat" id="mlStats"></div>
+      <button type="button" class="btn small" id="bLoo">Leave-one-out-Test jetzt rechnen</button>
+      <div id="looOut" style="margin-top:14px;font-size:.9rem"></div>
+      <h3 style="margin-top:26px">Grenzen</h3>
+      <ul class="lim">
+        <li>Die Trainingsdaten sind klein und von Hand geschrieben. Die Leave-one-out-Genauigkeit ist deshalb optimistisch, weil sich die Beispiele ähneln.</li>
+        <li>Das Modell kennt nur die hinterlegten Branchen. Alles andere landet bei "Allgemein"; dann entscheidest du selbst.</li>
+        <li>Es versteht keine Bedeutung und keine Verneinung. Es zählt Wörter und Wortteile.</li>
+        <li>Die Branche ändert Wortwahl und Impulse, nicht die Fragen des Frameworks. Branchen-Impulse und Übungen sind abgeleitete Vorschläge.</li>
+        <li>Die Gewichtung ist eine Empfehlung zur Reihenfolge, keine Diagnose.</li>
+      </ul>
+    </div>
+  </div>
+  <details class="tr reveal"><summary>Trainingsdaten ansehen</summary><div id="trData"></div></details>
+</div></section>
+
+<section class="sec" id="beispiele" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+  <p class="kicker reveal">Beispiele</p>
+  <h2 class="reveal">Erzeugte <em>Tools</em></h2>
+  <p class="reveal" style="max-width:700px;margin-bottom:24px">Diese Dateien wurden mit demselben Code und denselben Modellen erzeugt, wie ihn der Generator oben benutzt. Sie laufen eigenständig im Browser, ohne Server.</p>
+  <div class="exgrid" id="exGrid"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--soft)">Status:</b> lokale Vorschau, Entwurf. Nichts veröffentlicht, nichts versendet. Inhalte des Frameworks sind noch nicht von Robin freigegeben.</p>
+  <ul id="ftSrc" style="margin-top:10px"></ul>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+var DATA = /*__DATA__*/null;
+(function(){
+'use strict';
+var fw = DATA.framework, tr = DATA.training;
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, attrs, kids){ var e=document.createElement(tag); if(attrs) Object.keys(attrs).forEach(function(k){ if(k==='text') e.textContent=attrs[k]; else if(k==='class') e.className=attrs[k]; else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),attrs[k]); else e.setAttribute(k,attrs[k]); }); (kids||[]).forEach(function(c){ if(c) e.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return e; }
+function toast(t){ var x=$('toast'); x.textContent=t; x.className='toast on'; setTimeout(function(){x.className='toast';},2000); }
+function pct(n){ return Math.round(n*100); }
+var models = VE.buildModels(tr);
+var ctx = { framework: fw, training: tr, models: models, toolTemplate: DATA.toolTemplate };
+var sColor = {}; fw.saeulen.forEach(function(s){ sColor[s.id]=s.farbe; });
+var indName = {}; tr.branchen.forEach(function(b){ indName[b.id]=b.name; }); indName.allgemein = tr.allgemein.name;
+
+/* Nav + reveal */
+var nav=$('nav'); function onS(){ nav.classList.toggle('solid', scrollY>40); } addEventListener('scroll',onS,{passive:true}); onS();
+if ('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.08}); document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); }); } else document.querySelectorAll('.reveal').forEach(function(n){ n.classList.add('in'); });
+
+/* Hero stats (aus den Daten, keine festen Behauptungen) */
+var nTrain = models.ind.length + models.need.length;
+[[fw.saeulen.length,'Säulen'],[fw.module.length,'Module'],[tr.branchen.length,'Branchen-Profile'],[nTrain,'Trainingssätze'],[0,'externe Dienste']].forEach(function(p){ $('heroStats').appendChild(el('li',null,[el('b',{text:String(p[0])}),el('span',{text:p[1]})])); });
+
+/* Framework */
+var curTab='vision';
+function renderFw(){
+  var tabs=$('fwTabs'); tabs.innerHTML='';
+  fw.saeulen.forEach(function(s){ tabs.appendChild(el('button',{class:'tab'+(s.id===curTab?' on':''),role:'tab',text:s.name+' · Woche '+s.wochen,onclick:function(){curTab=s.id;renderFw();}})); });
+  var box=$('fwMods'); box.innerHTML='';
+  var vv = VE.vocabFor(tr,'allgemein','inhaber','').vocab;
+  fw.module.filter(function(m){return m.saeule===curTab;}).forEach(function(m){
+    var ul=el('ul'); m.fragen.forEach(function(f){ ul.appendChild(el('li',{text:VE.fill(f.t,vv)+(f.q==='deck'?'':' (abgeleitet)')})); });
+    box.appendChild(el('div',{class:'mcard'},[el('div',{class:'wk',text:'Woche '+m.woche,style:'color:'+sColor[m.saeule]}),el('h3',{text:m.titel}),el('p',{text:m.kern}),el('details',null,[el('summary',{text:'Fragen & Ergebnis'}),ul,el('p',{text:'Ergebnis: '+m.ergebnis,style:'margin-top:8px'})])]));
+  });
+  $('fwSrc').textContent = 'Quelle: ' + (fw.meta.quelle_oeffentlich || 'VIVA-Framework, Robin Brandt');
+}
+renderFw();
+
+/* Formular */
+var state = { ziel:'g_alle', chips:{}, branche:'auto' };
+tr.rollen.forEach(function(r){ $('inRolle').appendChild(el('option',{value:r.id,text:r.label})); });
+tr.ziele.forEach(function(z){ var c=el('button',{class:'chip'+(z.id===state.ziel?' on':''),role:'radio','data-id':z.id,text:z.label,onclick:function(){ state.ziel=z.id; [].forEach.call($('inZiel').children,function(x){x.classList.toggle('on',x.getAttribute('data-id')===z.id);}); run(); }}); $('inZiel').appendChild(c); });
+tr.engpass_chips.forEach(function(c){ var b=el('button',{class:'chip','data-id':c.id,text:c.label,onclick:function(){ state.chips[c.id]=!state.chips[c.id]; b.classList.toggle('on',!!state.chips[c.id]); run(); }}); $('inChips').appendChild(b); });
+$('inBranche').appendChild(el('option',{value:'auto',text:'Automatisch erkennen (empfohlen)'}));
+tr.branchen.concat([tr.allgemein]).forEach(function(b){ $('inBranche').appendChild(el('option',{value:b.id,text:b.name})); });
+['inFirma','inBesch','inEng'].forEach(function(id){ $(id).addEventListener('input',deb); });
+$('inRolle').addEventListener('change',run); $('inBranche').addEventListener('change',function(){ state.branche=this.value; run(); });
+$('inK').addEventListener('input',function(){ $('kVal').textContent=this.value; run(); });
+var t=null; function deb(){ clearTimeout(t); t=setTimeout(run,160); }
+
+var EX = [
+  {id:'kaelte', label:'Kältetechnik-Betrieb', firma:'Beispiel Kältetechnik GmbH', rolle:'inhaber', ziel:'g_bs', besch:'Wir sind ein Kältetechnik-Betrieb mit zwölf Monteuren. Wir bauen Kälteanlagen und Kühlräume für Supermärkte und Gastronomie, haben Wartungsverträge und einen Notdienst am Wochenende.', eng:'Alles hängt an mir. Es gibt kaum feste Abläufe, die Einsatzplanung läuft im Kopf und mein Team ist ständig überlastet. Ich möchte Prozesse und Checklisten einführen.', chips:['c9','c2']},
+  {id:'coach', label:'Coach mit „Betriebssystem“', firma:'Beispiel Coaching', rolle:'coach', ziel:'g_bs', besch:'Ich bin Business Coach für Selbstständige und Gründerinnen und biete Einzelsessions und ein Gruppenprogramm an. Meine Klienten kommen fast nur über Empfehlungen.', eng:'Ich habe keine klare Methode, die ich benennen kann, und keine festen Abläufe von der Anfrage bis zur Nachbetreuung. Ich will mein Coaching in ein System und ein Programm bringen.', chips:['c6','c9']},
+  {id:'gastro', label:'Hotel / Gastro', firma:'', rolle:'inhaber', ziel:'g_kunden', besch:'Wir führen ein kleines Hotel mit Restaurant. Küche, Service und Rezeption sind im Saisonbetrieb stark ausgelastet.', eng:'Zu wenig Direktbuchungen und wir wissen nicht genau, warum Gäste nicht wiederkommen.', chips:['c8','c4']}
+];
+EX.forEach(function(e){ $('exChips').appendChild(el('button',{class:'chip',text:e.label,onclick:function(){ loadEx(e); }})); });
+function loadEx(e){ $('inFirma').value=e.firma; $('inRolle').value=e.rolle; state.ziel=e.ziel; [].forEach.call($('inZiel').children,function(x){x.classList.toggle('on',x.getAttribute('data-id')===e.ziel);}); $('inBesch').value=e.besch; $('inEng').value=e.eng; state.chips={}; e.chips.forEach(function(c){state.chips[c]=true;}); [].forEach.call($('inChips').children,function(x){ x.classList.toggle('on',!!state.chips[x.getAttribute('data-id')]); }); state.branche='auto'; $('inBranche').value='auto'; run(); }
+
+var last=null;
+function collect(){
+  return VE.makeOpts(ctx, { firma:$('inFirma').value, rolle:$('inRolle').value, ziel:state.ziel, beschreibung:$('inBesch').value, engpass:$('inEng').value, chips:Object.keys(state.chips).filter(function(k){return state.chips[k];}), k:+$('inK').value, branche:state.branche });
+}
+function run(){
+  var c = collect(); last = c;
+  /* Branche */
+  var box=$('resInd'); box.innerHTML='';
+  box.appendChild(el('h3',null,[ 'Branchenerkennung', el('span',{class:'pill '+(c.cls.sure?'ok':'warn'),text:$('inBesch').value.trim()?(c.cls.sure?'sicher genug':'unsicher'):'noch kein Text'}) ]));
+  var bars=el('div',{class:'bars'});
+  c.cls.pred.ranking.slice(0,3).forEach(function(r){ bars.appendChild(el('div',{class:'r'},[el('span',{text:indName[r.label]}),el('div',{class:'t'},[el('i',{style:'width:'+pct(r.p)+'%;background:var(--gold)'})]),el('span',{text:pct(r.p)+' %'})])); });
+  box.appendChild(bars);
+  if (c.cls.pred.evidence){
+    box.appendChild(el('p',{class:'note',text:'Wortabdeckung: '+c.cls.pred.nKnownWords+' von '+c.cls.pred.nWords+' Wörtern sind dem Modell bekannt. '+(c.cls.sure?'':'Unter '+pct(VE.params.IND_CONF_MIN)+' % Konfidenz oder unter '+VE.params.IND_WORDS_MIN+' bekannten Wörtern wird "Allgemein" genommen.')}));
+    if (c.cls.erklaerung.length){ var kw=el('div',{class:'kw'}); c.cls.erklaerung.forEach(function(x){ kw.appendChild(el('span',{text:x.wort})); }); box.appendChild(el('p',{class:'note',text:'Ausschlaggebende Wörter für '+indName[c.cls.pred.top.label]+':'})); box.appendChild(kw); }
+  } else if ($('inBesch').value.trim()) box.appendChild(el('p',{class:'note',text:'Kein Wort der Beschreibung ist dem Modell bekannt.'}));
+  box.appendChild(el('p',{class:'note',text:'Verwendet für das Tool: '+indName[c.opts.industryId]+(state.branche!=='auto'?' (manuell)':'')}));
+  /* Module */
+  var cfg = VE.buildConfig(c.opts, ctx), mb=$('resMod'); mb.innerHTML='';
+  mb.appendChild(el('h3',{text:'Gewichtung der Module'}));
+  var mbars=el('div',{class:'bars',style:'margin-top:8px'}); var maxw=Math.max.apply(null,cfg.module.map(function(m){return m.gewicht;}));
+  cfg.module.slice().sort(function(a,b){return a.rang-b.rang;}).forEach(function(m){ mbars.appendChild(el('div',{class:'r'+(m.fokus?' f':'')},[el('span',null,[ m.fokus?el('b',{text:'W'+m.woche+' '+m.titel}):document.createTextNode('W'+m.woche+' '+m.titel) ]),el('div',{class:'t'},[el('i',{style:'width:'+Math.round(m.gewicht/maxw*100)+'%;background:'+sColor[m.saeule]+(m.fokus?'':';opacity:.45')})]),el('span',{text:(m.gewicht*100).toFixed(0)+' %'})])); });
+  mb.appendChild(mbars);
+  var g=cfg.gewichtung; mb.appendChild(el('p',{class:'note',text:'Grundlage: '+(g.nutzteText?'Freitext ('+g.bekannteWoerter+' von '+g.woerter+' Wörtern erkannt)':'kein auswertbarer Freitext')+(g.nutzteAuswahl?' + Engpass-/Ziel-Auswahl':'')+(!g.nutzteText&&!g.nutzteAuswahl?' · ohne Angaben sind alle Module gleich gewichtet':'')+'. Fett = Fokus.'}));
+  $('dlNote').textContent = 'Das Tool ist eine einzelne HTML-Datei, die ohne Internet läuft. Eingaben speichert sie nur im Browser.';
+}
+function build(){ var c=last||collect(); return VE.generateTool(c.opts, ctx); }
+$('bDl').addEventListener('click',function(){ var r=build(); var b=new Blob([r.html],{type:'text/html'}),a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=r.dateiname; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800); toast('Heruntergeladen: '+r.dateiname); });
+$('bPrev').addEventListener('click',function(){ var r=build(); var b=new Blob([r.html],{type:'text/html'}); var u=URL.createObjectURL(b); var w=window.open(u,'_blank'); if(!w) toast('Pop-up blockiert: bitte erlauben oder herunterladen'); });
+
+/* ML-Stats */
+function renderStats(){
+  var s=$('mlStats'); s.innerHTML='';
+  [[models.ind.length,'Sätze Branche'],[models.need.length,'Sätze Bedarf'],[Object.keys(models.indModel.vocab).length,'Merkmale Branche'],[Object.keys(models.needModel.vocab).length,'Merkmale Bedarf']].forEach(function(p){ s.appendChild(el('div',null,[el('b',{text:String(p[0])}),el('span',{text:p[1]})])); });
+}
+renderStats();
+$('bLoo').addEventListener('click',function(){
+  var a=VE.loo(models.ind), b=VE.loo(models.need), o=$('looOut'); o.innerHTML='';
+  o.appendChild(el('p',{text:'Branchenmodell: '+a.richtig+' von '+a.n+' richtig ('+(a.genauigkeit*100).toFixed(1)+' %). Bedarfsmodell: '+b.richtig+' von '+b.n+' richtig ('+(b.genauigkeit*100).toFixed(1)+' %).'}));
+  o.appendChild(el('p',{class:'note',text:'Jeder Satz wird einmal weggelassen, das Modell ohne ihn neu trainiert und der Satz klassifiziert. Das misst nur Generalisierung auf ähnlich geschriebene Sätze, nicht auf echte Kundentexte.'}));
+  var f=a.fehler.slice(0,5); if(f.length){ var ul=el('ul',{class:'lim'}); f.forEach(function(x){ ul.appendChild(el('li',{text:'Branche: '+indName[x.soll]+' → '+indName[x.ist]+': „'+x.text.slice(0,70)+'…“'})); }); o.appendChild(ul); }
+});
+var trd=$('trData'); tr.branchen.forEach(function(b){ var ul=el('ul'); b.train.forEach(function(x){ ul.appendChild(el('li',{text:x})); }); trd.appendChild(el('details',{style:'margin:8px 0'},[el('summary',{text:b.name+' ('+b.train.length+')'}),ul])); });
+var mt=el('details',{style:'margin:8px 0'},[el('summary',{text:'Bedarf je Modul ('+models.need.length+' Sätze)'})]); Object.keys(tr.bedarf.klassen).forEach(function(k){ var ul=el('ul'); tr.bedarf.klassen[k].forEach(function(x){ ul.appendChild(el('li',{text:x})); }); var m=fw.module.filter(function(z){return z.id===k;})[0]; mt.appendChild(el('p',{text:'W'+m.woche+' '+m.titel,style:'margin:10px 0 0;color:var(--gold)'})); mt.appendChild(ul); }); trd.appendChild(mt);
+
+/* Beispiele */
+(DATA.examples||[]).forEach(function(e){ $('exGrid').appendChild(el('div',{class:'ex'},[el('p',{class:'kicker',text:e.branche}),el('h3',{text:e.titel}),el('p',{text:e.beschreibung,style:'font-size:.9rem;margin:8px 0 14px'}),el('p',{class:'note',text:'Erkannt: '+e.klassifikation+'. Fokus: '+e.fokus}),el('div',{class:'chips'},[el('a',{class:'btn small',href:e.datei,target:'_blank',rel:'noopener',text:'Tool öffnen'}),el('a',{class:'btn small ghost',href:e.datei,download:'',text:'Herunterladen'})])])); });
+$('ftSrc').appendChild(el('li',{text:'Quelle: '+(fw.meta.quelle_oeffentlich || 'VIVA-Framework, Robin Brandt')}));
+$('ftSrc').appendChild(el('li',{text:fw.meta.legende}));
+loadEx(EX[0]);
+})();
+</script>
+</body>
+</html>

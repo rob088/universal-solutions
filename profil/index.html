@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profil anlegen · Universal Solutions (Vorschau)</title>
+<meta name="description" content="Lege dein Profil bei Universal Solutions an. Vorschau: Das Profil wird nur in diesem Browser gespeichert.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111a36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2307090c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 text-anchor=%22middle%22 fill=%22%23dcbd83%22 font-family=%22Georgia%22%3EUS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/profil.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+
+<div class="preview-bar" role="note">Lokale Vorschau · Entwurf · nicht veröffentlicht</div>
+
+<header class="nav solid" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="../" aria-label="Universal Solutions – Startseite"><b>UNIVERSAL</b><span>SOLUTIONS</span></a>
+    <nav class="links" id="links" aria-label="Hauptnavigation">
+      <a href="../#live-analyse">Live-Analyse</a>
+      <a href="../#business-tools">Business-Tools</a>
+      <a href="../#tool-werkstatt">Tool-Werkstatt</a>
+      <a href="../#kontakt">Kontakt</a>
+    </nav>
+    <a class="nav-cta nav-profil" href="./" aria-current="page">Profil</a>
+    <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</header>
+
+<main id="main" class="profil-main">
+  <div class="wrap profil-wrap">
+    <p class="kicker">Profil · Stufe 1</p>
+
+    <p class="profil-hinweis" id="profilHinweis" role="note"><b>Vorschau:</b> Dein Profil wird nur in diesem Browser gespeichert.</p>
+
+    <!-- ANMELDUNG / FORMULAR -->
+    <section class="profil-karte" id="anlegen" aria-labelledby="anlegenTitel">
+      <h1 id="anlegenTitel">Profil <em>anlegen.</em></h1>
+      <p class="lead" id="anlegenLead">Einfach und ohne Passwort. Wähle einen Anmeldeweg.</p>
+
+      <div class="ds-block" id="dsBlock">
+        <label class="check"><input type="checkbox" id="pDs" name="datenschutz" required aria-describedby="pDsErr">
+          <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. <small>(Pflicht für alle Anmeldewege)</small></span></label>
+        <p class="err" id="pDsErr" hidden></p>
+      </div>
+
+      <div class="oauth" id="oauthBox">
+        <button type="button" class="oauth-btn oauth-google" id="btnGoogle" data-provider="google">
+          <svg class="oauth-ico" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Mit Google anmelden</span>
+        </button>
+        <button type="button" class="oauth-btn oauth-apple" id="btnApple" data-provider="apple">
+          <svg class="oauth-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#000" d="M16.37 12.78c-.03-2.62 2.14-3.88 2.24-3.94-1.22-1.78-3.12-2.03-3.79-2.05-1.61-.16-3.15.95-3.97.95-.82 0-2.08-.93-3.42-.9-1.76.03-3.38 1.02-4.29 2.6-1.83 3.17-.47 7.87 1.31 10.44.87 1.26 1.91 2.67 3.27 2.62 1.31-.05 1.81-.85 3.39-.85 1.58 0 2.03.85 3.42.82 1.41-.02 2.31-1.28 3.17-2.55 1-1.46 1.41-2.88 1.44-2.95-.03-.01-2.76-1.06-2.79-4.19zM13.8 5.17c.72-.88 1.21-2.1 1.08-3.31-1.04.04-2.3.69-3.05 1.57-.67.77-1.25 2.01-1.1 3.2 1.16.09 2.35-.59 3.07-1.46z"/></svg>
+          <span>Mit Apple anmelden</span>
+        </button>
+        <p class="oauth-note" id="oauthNote">Vorschau – Google/Apple-Login wird erst nach Freischaltung aktiv. Ein Klick legt hier nur ein lokales Vorschau-Profil an.</p>
+      </div>
+
+      <div class="trenner" aria-hidden="true"><span>oder per E-Mail</span></div>
+
+      <form id="profilForm" novalidate>
+        <div class="fehler-box" id="fehlerBox" role="alert" tabindex="-1" hidden>
+          <p><b>Bitte prüfe deine Eingaben:</b></p>
+          <ul id="fehlerListe"></ul>
+        </div>
+
+        <label class="f"><span>Name <small>(Pflicht)</small></span>
+          <input type="text" id="pName" name="name" autocomplete="name" maxlength="80" required aria-describedby="pNameErr"></label>
+        <p class="err" id="pNameErr" hidden></p>
+
+        <label class="f"><span>E-Mail <small>(Pflicht)</small></span>
+          <input type="email" id="pEmail" name="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="pEmailErr"></label>
+        <p class="err" id="pEmailErr" hidden></p>
+
+        <label class="f"><span>Firma <small>(optional)</small></span>
+          <input type="text" id="pFirma" name="firma" autocomplete="organization" maxlength="120"></label>
+
+        <label class="f"><span>Rolle <small>(optional)</small></span>
+          <select id="pRolle" name="rolle">
+            <option value="">Bitte wählen</option>
+            <option value="unternehmen">Unternehmen</option>
+            <option value="coach">Coach</option>
+            <option value="selbststaendig">Selbstständig</option>
+            <option value="sonstiges">Sonstiges</option>
+          </select></label>
+
+        <label class="f"><span>Was ist dein Problem / was brauchst du? <small>(optional)</small></span>
+          <textarea id="pBedarf" name="bedarf" rows="4" maxlength="800"></textarea></label>
+
+        <div class="cta-row">
+          <button class="btn" type="submit" id="pSubmit">Profil anlegen</button>
+          <button class="btn ghost" type="button" id="pCancel" hidden>Abbrechen</button>
+        </div>
+        <p class="note">Kein Passwort. Es wird nichts an einen Server gesendet und keine E-Mail verschickt.</p>
+      </form>
+    </section>
+
+    <!-- PROFILANSICHT -->
+    <section class="profil-karte" id="ansicht" aria-labelledby="ansichtTitel" hidden>
+      <h1 id="ansichtTitel">Dein <em>Profil.</em></h1>
+      <p class="provider-badge" id="providerBadge"></p>
+      <dl class="profil-daten">
+        <div><dt>Name</dt><dd id="vName">–</dd></div>
+        <div><dt>E-Mail</dt><dd id="vEmail">–</dd></div>
+        <div><dt>Firma</dt><dd id="vFirma">–</dd></div>
+        <div><dt>Rolle</dt><dd id="vRolle">–</dd></div>
+        <div class="full"><dt>Was ist dein Problem / was brauchst du?</dt><dd id="vBedarf">–</dd></div>
+      </dl>
+      <div class="cta-row profil-aktionen">
+        <button class="btn" type="button" id="pEdit">Bearbeiten</button>
+        <button class="btn ghost" type="button" id="pExport">Als JSON exportieren</button>
+        <button class="btn ghost gefahr" type="button" id="pDelete">Profil löschen</button>
+      </div>
+      <p class="note"><a href="../#tool-werkstatt">Weiter zur Tool-Werkstatt →</a> Die Startseite begrüßt dich mit deinem Namen und füllt die Tool-Werkstatt vor.</p>
+    </section>
+
+    <!-- PLATTFORM-HINWEIS (nur Platzhalter) -->
+    <aside class="plattform" id="plattformHinweis" aria-label="Plattform-Hinweis (Platzhalter)" hidden>
+      <p data-hint="ios" hidden><span class="ph">[Platzhalter]</span> Hinweis auf die iOS-optimierte Version.</p>
+      <p data-hint="android" hidden><span class="ph">[Platzhalter]</span> Hinweis auf die Text-Version.</p>
+    </aside>
+
+    <p class="status" id="profilStatus" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="../"><b>UNIVERSAL</b><span>SOLUTIONS</span></a>
+    <nav class="foot-links" aria-label="Fußzeile">
+      <a href="../impressum/">Impressum <span class="ph">[Platzhalter]</span></a>
+      <a href="../datenschutz/">Datenschutz <span class="ph">[Platzhalter]</span></a>
+      <a href="../">Zur Startseite</a>
+    </nav>
+  </div>
+  <div class="wrap"><p class="note">Lokale Vorschau, Entwurf. Universal Solutions ist noch nicht gegründet. Alle markierten Platzhalter sind offen.</p></div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/profile-store.js"></script>
+<script src="../js/auth-providers.js"></script>
+<script src="../js/profil.js"></script>
+</body>
+</html>

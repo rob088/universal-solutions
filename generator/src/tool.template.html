@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="theme-color" content="#07090c">
+<style>
+:root{--bg:#07090c;--bg2:#0e1217;--bg3:#151b22;--ink:#f3f5f7;--soft:#c3ccd4;--mute:#8a96a1;--gold:#dcbd83;--gold2:#b48f55;--line:rgba(255,255,255,.1);
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--c-vision:#dcbd83;--c-education:#9fdcff;--c-mission:#c9a0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.12}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:.8rem}h3{font-size:1.15rem}
+p{color:var(--soft)}a{color:var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.kicker{text-transform:uppercase;letter-spacing:.22em;font-size:.68rem;font-weight:600;color:var(--gold);margin-bottom:.7rem}
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,9,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:52px;overflow-x:auto;white-space:nowrap}
+.nav b{font-family:var(--serif);font-weight:400;letter-spacing:.2em;font-size:.82rem;margin-right:auto}
+.nav a{font-size:.85rem;text-decoration:none;color:var(--soft)}.nav a:hover{color:var(--gold)}
+.hero{padding:64px 0 36px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.tag{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.25rem .8rem;font-size:.8rem;color:var(--soft)}
+.sec{padding:34px 0}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .4s}
+.big{font-family:var(--serif);font-size:2.2rem;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,#ecd29c,#b9925a);color:#15100a;border:0;border-radius:99px;padding:.65rem 1.2rem;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid rgba(255,255,255,.28)}
+.btn.small{padding:.4rem .9rem;font-size:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mod{background:var(--bg2);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.mod>button.head{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:16px 18px;background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.mod .wk{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;color:var(--mute)}
+.mod .ttl{font-family:var(--serif);font-size:1.25rem}
+.mod .grow{flex:1;min-width:0}
+.badge{font-size:.72rem;border-radius:99px;padding:.15rem .6rem;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.badge.fokus{border-color:var(--gold);color:var(--gold);background:rgba(220,189,131,.08)}
+.mod .prog{font-size:.78rem;color:var(--mute);white-space:nowrap}
+.mod .body{display:none;padding:4px 18px 20px;border-top:1px solid var(--line)}
+.mod.open .body{display:block}
+.mod .chev{transition:transform .25s;color:var(--mute)}.mod.open .chev{transform:rotate(90deg)}
+.q{margin:14px 0 4px;color:var(--ink)}
+textarea,input[type=text],input[type=date]{width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.6rem .8rem;font:inherit;font-size:.92rem}
+textarea{min-height:64px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;color:var(--soft)}
+.ck input{margin-top:.3rem;accent-color:#dcbd83;width:17px;height:17px;flex:none}
+.ck.done span{text-decoration:line-through;color:var(--mute)}
+.hint{background:rgba(220,189,131,.07);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:.92rem;color:var(--soft)}
+.src{font-size:.74rem;color:var(--mute);margin-top:14px}
+.sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin:18px 0 4px}
+.scale{width:100%;border-collapse:collapse;font-size:.92rem}
+.scale td,.scale th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}
+.scale td:first-child,.scale th:first-child{text-align:left;color:var(--soft);padding-right:12px}
+.scale input{accent-color:#dcbd83;width:18px;height:18px}
+.seg{display:flex;gap:6px}
+.seg button{background:var(--bg3);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:.35rem .9rem;font-size:.82rem;cursor:pointer}
+.seg button.on{border-color:var(--gold);color:var(--gold)}
+.foot{padding:40px 0 70px;color:var(--mute);font-size:.8rem}
+.foot li{margin-left:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c232c;border:1px solid var(--gold);color:var(--ink);padding:.6rem 1rem;border-radius:99px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .3s}.toast.on{opacity:1}
+@media print{body{background:#fff;color:#000}.nav,.btn,.seg,.toast{display:none}.mod .body{display:block!important}.card,.mod{border-color:#ccc;background:#fff}p,.ck,.q,.hint{color:#000}textarea,input{background:#fff;color:#000;border-color:#999}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><b>VIVA</b><a href="#ueberblick">Überblick</a><a href="#check">Klarheits-Check</a><a href="#module">Module</a><a href="#rituale">Rituale</a><a href="#commit">Commitment</a><a href="#daten">Daten</a></div></nav>
+<header class="hero"><div class="wrap">
+  <p class="kicker" id="hKicker"></p>
+  <h1 id="hTitle"></h1>
+  <p id="hSub" style="margin-top:.8rem;max-width:660px"></p>
+  <div class="meta" id="hMeta"></div>
+</div></header>
+<main class="wrap">
+<section class="sec" id="ueberblick"><h2>Überblick</h2>
+  <div class="grid3" id="ovPillars"></div>
+  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><p class="kicker">Gesamtfortschritt</p><span class="big" id="ovTotal">0 %</span></div><div style="flex:1;min-width:200px"><div class="bar"><i id="ovBar" style="width:0"></i></div><p id="ovNext" style="margin-top:.8rem;font-size:.92rem"></p></div></div></div>
+  <div class="card" style="margin-top:14px" id="ovWhy"></div>
+</section>
+<section class="sec" id="check"><h2>Klarheits-Check</h2>
+  <p style="margin-bottom:12px" id="chkIntro"></p>
+  <div class="card"><table class="scale" id="chkTable"></table><div id="chkResult" style="margin-top:16px"></div></div>
+</section>
+<section class="sec" id="module"><h2>Module</h2>
+  <div class="row" style="margin-bottom:14px"><div class="seg" id="segSort"><button data-v="plan">Nach Woche</button><button data-v="prio">Nach Priorität</button></div><div class="seg" id="segFokus"><button data-v="all">Alle Module</button><button data-v="fokus">Nur Fokus</button></div></div>
+  <div id="modList"></div>
+</section>
+<section class="sec" id="rituale"><h2>Rituale</h2>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="card"><p class="kicker">Daily 3 · <span id="todayLbl"></span></p><div id="daily3"></div><p class="src" id="d3src"></p></div>
+    <div class="card"><p class="kicker">5-Minuten-Ritual · heute</p><div id="ritual"></div><p style="margin-top:8px;font-size:.85rem" id="ritStreak"></p><p class="src" id="ritSrc"></p></div>
+    <div class="card"><p class="kicker" id="scrTitle"></p><p style="font-size:.88rem;margin-bottom:8px" id="scrHint"></p><textarea id="scrText" rows="6"></textarea><p class="src" id="scrSrc"></p></div>
+  </div>
+</section>
+<section class="sec" id="commit"><h2 id="comTitle"></h2>
+  <div class="card"><p id="comText" style="margin-bottom:12px"></p>
+  <div class="row"><input type="text" id="comName" placeholder="Dein Name" style="max-width:260px"><input type="date" id="comDate" style="max-width:180px"><label class="ck" style="padding:0"><input type="checkbox" id="comOk"><span>Ich committe mich.</span></label></div>
+  <p class="src">Das Commitment liegt nur in diesem Browser (localStorage), nicht in einer Cloud.</p></div>
+</section>
+<section class="sec" id="daten"><h2>Deine Daten</h2>
+  <div class="card"><div class="row"><button class="btn small" id="bTxt">Notizen als Textdatei</button><button class="btn small ghost" id="bJson">Sicherung (JSON)</button><label class="btn small ghost" for="fImp" style="cursor:pointer">Sicherung laden</label><input type="file" id="fImp" accept=".json" hidden><button class="btn small ghost" id="bPrint">Drucken</button><button class="btn small ghost" id="bReset">Zurücksetzen</button></div>
+  <p class="src">Alle Eingaben bleiben in diesem Browser (localStorage). Wenn der Browser localStorage blockiert (z. B. manche Datei-Einstellungen), geht die Eingabe beim Schließen verloren; nutze dann die Sicherung.</p></div>
+  <div class="foot" id="foot"></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+var CFG = /*__CONFIG__*/null;
+(function(){
+'use strict';
+var C = CFG, KEY = 'viva-tool:' + C.id;
+var mem = null, store = null;
+try { store = window.localStorage; store.setItem('__t','1'); store.removeItem('__t'); } catch (e) { store = null; }
+function load(){ try { var s = store ? store.getItem(KEY) : null; return s ? JSON.parse(s) : {}; } catch (e) { return {}; } }
+var S = load(); S.checks = S.checks || {}; S.notes = S.notes || {}; S.check = S.check || {}; S.daily = S.daily || {}; S.ritual = S.ritual || {}; S.com = S.com || {}; S.view = S.view || {sort:'plan', fokus:'all'}; S.open = S.open || {};
+function save(){ try { if (store) store.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs, kids){ var e = document.createElement(tag); if (attrs) Object.keys(attrs).forEach(function(k){ if (k==='text') e.textContent = attrs[k]; else if (k==='class') e.className = attrs[k]; else if (k.slice(0,2)==='on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }); (kids||[]).forEach(function(c){ if (c) e.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return e; }
+function toast(t){ var x=$('toast'); x.textContent=t; x.className='toast on'; setTimeout(function(){x.className='toast';},1800); }
+function today(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function pct(n){ return Math.round(n*100); }
+var saeule = {}; C.saeulen.forEach(function(s){ saeule[s.id]=s; });
+
+/* Kopf */
+$('hKicker').textContent = 'VIVA · Vision In Vivid Action · ' + C.branche.name;
+$('hTitle').textContent = C.firma;
+$('hSub').textContent = 'Dein Arbeitswerkzeug für die 90-Tage-Reise: ' + C.module.length + ' Module in drei Säulen. Fortschritt und Notizen bleiben auf diesem Gerät.';
+[['Rolle', C.rolle], ['Ziel', C.ziel], ['Erstellt', C.erzeugt]].forEach(function(p){ if (p[1]) $('hMeta').appendChild(el('span',{class:'tag',text:p[0]+': '+p[1]})); });
+C.engpaesse.forEach(function(x){ $('hMeta').appendChild(el('span',{class:'tag',text:'Engpass: '+x})); });
+
+/* Fortschritt */
+function items(m){ return m.uebungen.map(function(_,i){ return m.id+':u'+i; }); }
+function modProg(m){ var it = items(m), d = it.filter(function(k){return S.checks[k];}).length; return {done:d,total:it.length}; }
+function renderOverview(){
+  var box = $('ovPillars'); box.innerHTML='';
+  var D=0,T=0;
+  C.saeulen.forEach(function(s){
+    var d=0,t=0; C.module.filter(function(m){return m.saeule===s.id;}).forEach(function(m){ var p=modProg(m); d+=p.done; t+=p.total; });
+    D+=d; T+=t;
+    var bar = el('div',{class:'bar'},[el('i',{style:'width:'+pct(t?d/t:0)+'%;background:'+s.farbe})]);
+    box.appendChild(el('div',{class:'card'},[el('p',{class:'kicker',text:'Säule · Woche '+s.wochen,style:'color:'+s.farbe}),el('h3',{text:s.name}),el('p',{text:s.kern,style:'font-size:.85rem;margin:6px 0 12px'}),bar,el('p',{class:'src',text:d+' von '+t+' Übungen erledigt'})]));
+  });
+  $('ovTotal').textContent = pct(T?D/T:0)+' %'; $('ovBar').style.width = pct(T?D/T:0)+'%';
+  var next = null;
+  C.module.slice().sort(function(a,b){return a.rang-b.rang;}).some(function(m){ return items(m).some(function(k,i){ if(!S.checks[k]){ next={m:m,t:m.uebungen[i]}; return true;} }); });
+  $('ovNext').textContent = next ? 'Nächster Schritt (höchste Priorität): ' + next.m.titel + ' — ' + next.t : 'Alle Übungen sind erledigt.';
+}
+function renderWhy(){
+  var box=$('ovWhy'); box.innerHTML='';
+  box.appendChild(el('p',{class:'kicker',text:'Warum diese Reihenfolge?'}));
+  var g = C.gewichtung, txt = [];
+  txt.push('Die Prioritäten ("Fokus") wurden beim Erzeugen aus deinen Angaben berechnet: ');
+  var parts=[]; if (g.nutzteText) parts.push('Freitext (' + g.bekannteWoerter + ' von ' + g.woerter + ' Wörtern vom Modell erkannt)'); if (g.nutzteAuswahl) parts.push('angekreuzte Engpässe und Ziel'); if(!parts.length) parts.push('keine Angaben, daher gleiche Gewichtung');
+  txt.push(parts.join(' und ') + '.');
+  box.appendChild(el('p',{text:txt.join('')}));
+  var k = C.module.filter(function(m){return m.fokus;}).sort(function(a,b){return a.rang-b.rang;});
+  box.appendChild(el('p',{style:'margin-top:8px',text:'Fokus-Module: '+k.map(function(m){return 'W'+m.woche+' '+m.titel+' ('+pct(m.gewicht)+' %)';}).join(' · ')}));
+  if (C.klassifikation) box.appendChild(el('p',{class:'src',text:'Branchenerkennung beim Erzeugen: '+C.klassifikation}));
+}
+
+/* Klarheits-Check */
+function renderCheck(){
+  var ck = C.rahmen.klarheitscheck; $('chkIntro').textContent = 'Zwölf Aussagen, je vier pro Säule. ' + ck.skala + '. Der Check ist eine Momentaufnahme, keine Bewertung.';
+  var t = $('chkTable'); t.innerHTML='';
+  var head = el('tr',null,[el('th',{text:'Aussage'})]); [1,2,3,4,5].forEach(function(n){ head.appendChild(el('th',{text:String(n)})); }); t.appendChild(head);
+  ck.items.forEach(function(it,i){
+    var tr = el('tr',null,[el('td',{text:it.t})]);
+    [1,2,3,4,5].forEach(function(n){ var r = el('input',{type:'radio',name:'ck'+i,'aria-label':it.t+' '+n}); if (S.check[i]===n) r.checked=true; r.addEventListener('change',function(){ S.check[i]=n; save(); renderCheckResult(); }); tr.appendChild(el('td',null,[r])); });
+    t.appendChild(tr);
+  });
+  renderCheckResult();
+}
+function renderCheckResult(){
+  var ck = C.rahmen.klarheitscheck, box=$('chkResult'); box.innerHTML='';
+  var res=[]; C.saeulen.forEach(function(s){ var sum=0,n=0; ck.items.forEach(function(it,i){ if(it.saeule===s.id && S.check[i]){ sum+=S.check[i]; n++; } }); res.push({s:s,sum:sum,n:n}); });
+  var any = res.some(function(r){return r.n>0;}); if(!any){ box.appendChild(el('p',{class:'src',text:'Noch keine Antworten.'})); return; }
+  res.forEach(function(r){ box.appendChild(el('div',{style:'margin:8px 0'},[el('div',{class:'row',style:'justify-content:space-between;font-size:.88rem'},[el('span',{text:r.s.name}),el('span',{text:r.n<4?(r.n+' von 4 beantwortet'):(r.sum+' / 20')})]),el('div',{class:'bar'},[el('i',{style:'width:'+pct(r.sum/20)+'%;background:'+r.s.farbe})])])); });
+  var full = res.filter(function(r){return r.n===4;});
+  if (full.length===3){ var low = full.slice().sort(function(a,b){return a.sum-b.sum;})[0]; box.appendChild(el('p',{class:'hint',text:'Niedrigste Säule: '+low.s.name+' ('+low.sum+' / 20). Das ist ein guter Startpunkt für die nächsten 90 Tage. Es gibt kein richtig oder falsch.'})); }
+  box.appendChild(el('p',{class:'src',text:'Quelle der Aussagen: '+ck.herkunft}));
+}
+
+/* Module */
+function moduleCard(m){
+  var s = saeule[m.saeule], p = modProg(m), open = !!S.open[m.id];
+  var card = el('div',{class:'mod'+(open?' open':''),id:'mod-'+m.id});
+  var head = el('button',{class:'head','aria-expanded':String(open)},[
+    el('span',{class:'dot',style:'background:'+s.farbe}),
+    el('span',{class:'grow'},[el('span',{class:'wk',text:'Woche '+m.woche+' · '+s.name}),el('br'),el('span',{class:'ttl',text:m.titel})]),
+    el('span',{class:'badge'+(m.fokus?' fokus':''),text:(m.fokus?'Fokus':'Ergänzend')+' · '+pct(m.gewicht)+' %'}),
+    el('span',{class:'prog',text:p.done+'/'+p.total}),
+    el('span',{class:'chev',text:'▶'})
+  ]);
+  head.addEventListener('click',function(){ var o=card.classList.toggle('open'); S.open[m.id]=o; head.setAttribute('aria-expanded',String(o)); save(); });
+  card.appendChild(head);
+  var body = el('div',{class:'body'});
+  body.appendChild(el('p',{text:m.kern,style:'margin-top:14px'}));
+  (m.hinweis||[]).forEach(function(h){ body.appendChild(el('div',{class:'hint',text:'Branchen-Impuls ('+C.branche.name+'): '+h})); });
+  body.appendChild(el('div',{class:'sub',text:'Fragen'}));
+  m.fragen.forEach(function(f,i){
+    var k = m.id+':q'+i;
+    body.appendChild(el('p',{class:'q',text:f.t}));
+    var ta = el('textarea',{rows:'2','aria-label':f.t,placeholder:'Deine Antwort …'}); ta.value = S.notes[k]||'';
+    ta.addEventListener('input',function(){ S.notes[k]=ta.value; save(); });
+    body.appendChild(ta);
+  });
+  body.appendChild(el('div',{class:'sub',text:'Übungen'}));
+  m.uebungen.forEach(function(u,i){
+    var k = m.id+':u'+i, cb = el('input',{type:'checkbox'}); cb.checked = !!S.checks[k];
+    var lab = el('label',{class:'ck'+(cb.checked?' done':'')},[cb,el('span',{text:u})]);
+    cb.addEventListener('change',function(){ S.checks[k]=cb.checked; lab.className='ck'+(cb.checked?' done':''); save(); var pp=modProg(m); head.querySelector('.prog').textContent=pp.done+'/'+pp.total; renderOverview(); });
+    body.appendChild(lab);
+  });
+  body.appendChild(el('div',{class:'sub',text:'Ergebnis dieses Moduls: '+m.ergebnis}));
+  var rk = m.id+':out', rt = el('textarea',{rows:'3',placeholder:'Halte das Ergebnis hier in eigenen Worten fest …','aria-label':'Ergebnis '+m.titel}); rt.value=S.notes[rk]||''; rt.addEventListener('input',function(){ S.notes[rk]=rt.value; save(); }); body.appendChild(rt);
+  body.appendChild(el('p',{class:'src',text:'Herkunft: '+m.herkunft}));
+  card.appendChild(body); return card;
+}
+function renderModules(){
+  var list=$('modList'); list.innerHTML='';
+  var mods = C.module.slice();
+  if (S.view.sort==='prio') mods.sort(function(a,b){return a.rang-b.rang;}); else mods.sort(function(a,b){return a.woche-b.woche;});
+  if (S.view.fokus==='fokus') mods = mods.filter(function(m){return m.fokus;});
+  mods.forEach(function(m){ list.appendChild(moduleCard(m)); });
+  [].forEach.call($('segSort').children,function(b){ b.className = b.getAttribute('data-v')===S.view.sort?'on':''; });
+  [].forEach.call($('segFokus').children,function(b){ b.className = b.getAttribute('data-v')===S.view.fokus?'on':''; });
+}
+[].forEach.call($('segSort').children,function(b){ b.addEventListener('click',function(){ S.view.sort=b.getAttribute('data-v'); save(); renderModules(); }); });
+[].forEach.call($('segFokus').children,function(b){ b.addEventListener('click',function(){ S.view.fokus=b.getAttribute('data-v'); save(); renderModules(); }); });
+
+/* Rituale */
+function renderRituals(){
+  var td = today(); $('todayLbl').textContent = td;
+  var d3 = $('daily3'); d3.innerHTML=''; S.daily[td] = S.daily[td] || ['','',''];
+  for (var i=0;i<3;i++){ (function(i){ var inp = el('input',{type:'text',placeholder:(i+1)+'. Schritt','aria-label':'Daily 3 Nr. '+(i+1),style:'margin-bottom:8px'}); inp.value = S.daily[td][i]||''; inp.addEventListener('input',function(){ S.daily[td][i]=inp.value; save(); }); d3.appendChild(inp); })(i); }
+  $('d3src').textContent = C.rahmen.daily3.hinweis + ' (' + C.rahmen.daily3.herkunft + ')';
+  var rb = $('ritual'); rb.innerHTML=''; S.ritual[td] = S.ritual[td] || {};
+  C.rahmen.ritual.schritte.forEach(function(st){ var cb = el('input',{type:'checkbox'}); cb.checked=!!S.ritual[td][st.id]; var lab = el('label',{class:'ck'+(cb.checked?' done':'')},[cb,el('span',{text:st.wann+': '+st.t})]); cb.addEventListener('change',function(){ S.ritual[td][st.id]=cb.checked; lab.className='ck'+(cb.checked?' done':''); save(); streak(); }); rb.appendChild(lab); });
+  $('ritSrc').textContent = 'Quelle: ' + C.rahmen.ritual.herkunft;
+  function streak(){ var n=0; Object.keys(S.ritual).forEach(function(d){ var r=S.ritual[d]; if (C.rahmen.ritual.schritte.every(function(s){return r[s.id];})) n++; }); $('ritStreak').textContent = 'Tage mit vollständigem Ritual: '+n; }
+  streak();
+  $('scrTitle').textContent = C.rahmen.scripting.titel; $('scrHint').textContent = C.rahmen.scripting.hinweis; $('scrSrc').textContent = 'Quelle: '+C.rahmen.scripting.herkunft;
+  var sc=$('scrText'); sc.value = S.notes.scripting||''; sc.addEventListener('input',function(){ S.notes.scripting=sc.value; save(); });
+}
+
+/* Commitment */
+function renderCommit(){
+  $('comTitle').textContent = C.rahmen.commitment.titel;
+  var nm=$('comName'), dt=$('comDate'), ok=$('comOk'); nm.value=S.com.name||''; dt.value=S.com.date||''; ok.checked=!!S.com.ok;
+  function txt(){ $('comText').textContent = C.rahmen.commitment.text.replace('{name}', nm.value.trim() || '…'); }
+  txt(); nm.addEventListener('input',function(){ S.com.name=nm.value; save(); txt(); }); dt.addEventListener('change',function(){ S.com.date=dt.value; save(); }); ok.addEventListener('change',function(){ S.com.ok=ok.checked; if(ok.checked&&!S.com.date){ S.com.date=today(); dt.value=S.com.date; } save(); });
+}
+
+/* Daten */
+function exportText(){
+  var L=[]; L.push(C.firma+' · VIVA-Tool'); L.push('Branche: '+C.branche.name+' · Rolle: '+C.rolle+' · erstellt '+C.erzeugt); L.push('');
+  C.module.slice().sort(function(a,b){return a.woche-b.woche;}).forEach(function(m){
+    L.push('== Woche '+m.woche+' · '+m.titel+' ('+(m.fokus?'Fokus':'ergänzend')+') =='); 
+    m.fragen.forEach(function(f,i){ var n=S.notes[m.id+':q'+i]; L.push('F: '+f.t); L.push('A: '+(n||'—')); });
+    m.uebungen.forEach(function(u,i){ L.push((S.checks[m.id+':u'+i]?'[x] ':'[ ] ')+u); });
+    L.push('Ergebnis: '+(S.notes[m.id+':out']||'—')); L.push('');
+  });
+  L.push('Scripting: '+(S.notes.scripting||'—')); L.push('Commitment: '+(S.com.ok?('ja, '+(S.com.name||'')+' '+(S.com.date||'')):'offen'));
+  return L.join('\n');
+}
+function download(name, text, mime){ var b=new Blob([text],{type:mime||'text/plain'}), a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); }
+$('bTxt').addEventListener('click',function(){ download('viva-notizen-'+C.id+'.txt', exportText()); toast('Notizen exportiert'); });
+$('bJson').addEventListener('click',function(){ download('viva-sicherung-'+C.id+'.json', JSON.stringify(S,null,2), 'application/json'); toast('Sicherung exportiert'); });
+$('fImp').addEventListener('change',function(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var o=JSON.parse(r.result); if(typeof o!=='object'||!o) throw 0; S=o; save(); location.reload(); }catch(x){ toast('Datei nicht lesbar'); } }; r.readAsText(f); });
+$('bPrint').addEventListener('click',function(){ document.querySelectorAll('.mod').forEach(function(m){ m.classList.add('open'); }); window.print(); });
+$('bReset').addEventListener('click',function(){ if(confirm('Alle Eingaben in diesem Tool löschen?')){ try{ if(store) store.removeItem(KEY); }catch(e){} S={}; location.reload(); } });
+var foot=$('foot'); foot.appendChild(el('p',{text:'Inhalt: '+C.meta.name+' (Framework von Robin Brandt). '+C.meta.status+'.'}));
+foot.appendChild(el('p',{text:C.meta.legende,style:'margin-top:6px'}));
+foot.appendChild(el('p',{text:'Quelle: '+(C.meta.quelle||'VIVA-Framework, Robin Brandt'),style:'margin-top:6px'}));
+foot.appendChild(el('p',{text:'Dieses Tool arbeitet vollständig offline: keine externen Skripte, Schriften oder Server. Es ist kein Ersatz für rechtliche, steuerliche oder therapeutische Beratung.',style:'margin-top:6px'}));
+
+renderOverview(); renderWhy(); renderCheck(); renderModules(); renderRituals(); renderCommit();
+})();
+</script>
+</body>
+</html>

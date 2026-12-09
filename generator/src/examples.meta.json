@@ -1,0 +1,32 @@
+[
+  {
+    "datei": "examples/viva-tool-kaeltetechnik.html",
+    "titel": "Kältetechnik-Betrieb: Betriebssystem",
+    "branche": "Beispiel 1 · Kältetechnik",
+    "beschreibung": "Wir sind ein Kältetechnik-Betrieb mit zwölf Monteuren. Wir bauen Kälteanlagen und Kühlräume für Supermärkte und Gastronomie, haben Wartungsverträge und einen Notdienst am Wochenende.",
+    "klassifikation": "Kältetechnik & Klima (Konfidenz 100 %, 11 bekannte Wörter)",
+    "fokus": "W10 System Design 61 %, W7 Framework Development 11 %, W12 Integration & Continuation 9 %, W3 Life Architecture 8 %",
+    "industryId": "kaelte",
+    "bytes": 41858
+  },
+  {
+    "datei": "examples/viva-tool-coach.html",
+    "titel": "Coach: Betriebssystem fürs Business",
+    "branche": "Beispiel 2 · Coaching",
+    "beschreibung": "Ich bin Business Coach für Selbstständige und Gründerinnen und biete Einzelsessions und ein Gruppenprogramm an. Meine Klienten kommen fast nur über Empfehlungen.",
+    "klassifikation": "Coaching, Beratung & Training (Konfidenz 100 %, 9 bekannte Wörter)",
+    "fokus": "W7 Framework Development 38 %, W10 System Design 25 %, W12 Integration & Continuation 13 %, W11 Launch Architecture 5 %",
+    "industryId": "coach",
+    "bytes": 41457
+  },
+  {
+    "datei": "examples/viva-tool-gastro.html",
+    "titel": "Hotel mit Restaurant: Gäste gewinnen und halten",
+    "branche": "Beispiel 3 · Gastronomie",
+    "beschreibung": "Wir führen ein kleines Hotel mit Restaurant. Küche, Service und Rezeption sind im Saisonbetrieb stark ausgelastet.",
+    "klassifikation": "Gastronomie & Hotellerie (Konfidenz 100 %, 8 bekannte Wörter)",
+    "fokus": "W5 Deep Listening 20 %, W11 Launch Architecture 17 %, W9 Strategic Communication 16 %, W8 Positioning & Clarity 11 %, W2 WHY-Discovery 7 %",
+    "industryId": "gastro",
+    "bytes": 41138
+  }
+]

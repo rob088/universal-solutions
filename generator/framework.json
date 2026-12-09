@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "name": "VIVA · Vision In Vivid Action",
+    "untertitel": "A Framework for Conscious Transformation (Robin Brandt)",
+    "status": "ENTWURF – automatisch aus den Quelldokumenten übernommen, noch nicht von Robin freigegeben",
+    "legende": "Fragen mit Herkunft 'deck' sind aus dem Framework-Deck übersetzt. Fragen und Übungen mit Herkunft 'abgeleitet' wurden aus den Wochenbeschreibungen des Decks formuliert und auf die Branche angepasst; sie sind Vorschläge, kein Originaltext von Robin.",
+    "quelle_oeffentlich": "VIVA-Framework, Robin Brandt"
+  },
+  "saeulen": [
+    {
+      "id": "vision",
+      "name": "Vision",
+      "wochen": "1–4",
+      "kern": "Klarheit über Zweck, authentisches Selbst und das Leben, das du gestalten willst.",
+      "farbe": "#dcbd83"
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "wochen": "5–8",
+      "kern": "Prinzipien, Frameworks und Methoden, die aus Vision ein tragfähiges Angebot machen.",
+      "farbe": "#9fdcff"
+    },
+    {
+      "id": "mission",
+      "name": "Mission",
+      "wochen": "9–12",
+      "kern": "Umsetzung durch strategisches Handeln, Systeme und nachhaltige Wirkung.",
+      "farbe": "#c9a0ff"
+    }
+  ],
+  "module": [
+    {
+      "id": "m01",
+      "saeule": "vision",
+      "woche": 1,
+      "titel": "Awakening",
+      "titel_en": "The Awakening",
+      "kern": "Verstehen, wo du stehst und warum. Ehrliche Bestandsaufnahme ohne Bewertung, Raum für das, was entstehen will.",
+      "fragen": [
+        {
+          "t": "Wer bin ich jenseits meiner Rollen als {rolle}?",
+          "q": "deck"
+        },
+        {
+          "t": "Was bringt mich zum Leben?",
+          "q": "deck"
+        },
+        {
+          "t": "Welches Vermächtnis baue ich auf?",
+          "q": "deck"
+        },
+        {
+          "t": "Wie will ich mich in meinem Alltag fühlen?",
+          "q": "deck"
+        },
+        {
+          "t": "Wo stehe ich mit {firmaD} heute, ehrlich und ohne Bewertung?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Ehrliche Standortbestimmung zu {firmaD} aufschreiben (ohne Bewertung)",
+        "Klarheits-Check oben ausfüllen und die schwächste Säule notieren",
+        "Persönliche Vision-Sitzung (Vision Excavation) einplanen: 60 Minuten ungestört",
+        "Commitment unten lesen und entscheiden, ob du es unterschreibst"
+      ],
+      "ergebnis": "Standortbestimmung und Commitment",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m02",
+      "saeule": "vision",
+      "woche": 2,
+      "titel": "WHY-Discovery",
+      "titel_en": "The WHY Excavation",
+      "kern": "Unter die Oberfläche der Motive graben: nicht nur was du willst, sondern warum es wichtig ist.",
+      "fragen": [
+        {
+          "t": "Welches Problem fühle ich mich berufen zu lösen?",
+          "q": "deck"
+        },
+        {
+          "t": "Wem diene ich im tiefsten Sinn, über {kunden} als Zielgruppe hinaus?",
+          "q": "deck"
+        },
+        {
+          "t": "Welche Transformation will ich ermöglichen?",
+          "q": "deck"
+        },
+        {
+          "t": "Schreib dein WHY in einem Satz. Warum tust du, was du tust, und warum jetzt?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "WHY-Satz in einem Satz formulieren und laut lesen",
+        "Fünfmal 'Warum?' hintereinander zu deinem wichtigsten Ziel beantworten",
+        "Den WHY-Satz einer vertrauten Person vorlesen und Reaktion notieren",
+        "Purpose-Articulation: WHY auf eine halbe Seite ausformulieren"
+      ],
+      "ergebnis": "WHY-Satz",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m03",
+      "saeule": "vision",
+      "woche": 3,
+      "titel": "Life Architecture",
+      "titel_en": "Life Architecture",
+      "kern": "Die Gesamtheit des gewünschten Lebens entwerfen: beruflich, persönlich, in Beziehungen, körperlich, geistig. Integration statt Aufteilung.",
+      "fragen": [
+        {
+          "t": "Wie sollen meine Tage aussehen? Wie viel Platz hat mein Tagesgeschäft ({alltag}), wie viel das übrige Leben?",
+          "q": "deck"
+        },
+        {
+          "t": "Was bedeutet Freiheit für mich?",
+          "q": "deck"
+        },
+        {
+          "t": "Wie ist mein Verhältnis zu Zeit, Energie und Ressourcen?",
+          "q": "deck"
+        }
+      ],
+      "uebungen": [
+        "Idealen Wochenablauf in einer Tabelle entwerfen (Arbeit, Familie, Körper, Ruhe)",
+        "Fünf Lebensbereiche mit 1 bis 10 bewerten und den größten Abstand markieren",
+        "Eine Regel festlegen, die {firma} dem Leben unterordnet, nicht umgekehrt"
+      ],
+      "ergebnis": "Lebens- und Business-Architektur (Teil des persönlichen Vision-Dokuments)",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m04",
+      "saeule": "vision",
+      "woche": 4,
+      "titel": "Values & Alignment",
+      "titel_en": "Values & Alignment",
+      "kern": "Kernwerte klären und jede Entscheidung, jedes Angebot, jede Handlung daran prüfen. Authentizität wird Strategie.",
+      "fragen": [
+        {
+          "t": "Woran messe ich echten Erfolg?",
+          "q": "deck"
+        },
+        {
+          "t": "Welchen Welleneffekt will ich erzeugen?",
+          "q": "deck"
+        },
+        {
+          "t": "Wie soll die Welt anders sein, weil es mich gab?",
+          "q": "deck"
+        },
+        {
+          "t": "Welche fünf Werte müssen in jeder Entscheidung bei {firmaD} sichtbar sein?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Welche laufende Entscheidung oder welches Angebot von {firmaD} widerspricht diesen Werten?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Werte-Top-5 festlegen",
+        "Drei aktuelle Entscheidungen gegen die Werte prüfen und das Ergebnis notieren",
+        "Nordstern-Satz formulieren (Vision, Werte, Wirkung in 3 Sätzen)",
+        "Persönliches Vision-Dokument (1–2 Seiten) fertigstellen"
+      ],
+      "ergebnis": "Persönliches Vision-Dokument (Nordstern)",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m05",
+      "saeule": "education",
+      "woche": 5,
+      "titel": "Deep Listening",
+      "titel_en": "Deep Listening",
+      "kern": "Wissen, wen du wirklich bedienst: nicht Demografie, sondern Psychologie. Schmerz nicht als Verkaufstaktik, sondern als Tür zu echtem Dienst.",
+      "fragen": [
+        {
+          "t": "Was bewegt {kunden} wirklich, jenseits der offiziellen Anfrage?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Welcher Schmerz bringt {kunden} dazu, Hilfe zu suchen, und wie sprechen sie selbst darüber?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wo bin ich bisher von meinen Annahmen über {kunden} ausgegangen, statt zuzuhören?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Mit drei {kundenD} je ein 30-Minuten-Gespräch führen (nur Fragen, kein Verkauf)",
+        "Wörtliche Zitate sammeln: wie beschreiben {kunden} das Problem?",
+        "Zielgruppen-Psychologie auf einer Seite zusammenfassen"
+      ],
+      "ergebnis": "Zielgruppen-Verständnis (Tiefenprofil)",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m06",
+      "saeule": "education",
+      "woche": 6,
+      "titel": "Value Creation Mastery",
+      "titel_en": "Value Creation Mastery",
+      "kern": "Die Architektur von Transformation verstehen. Angebote entwerfen, die unverhältnismäßig viel Wert schaffen: nicht billiger, sondern mehr liefern.",
+      "fragen": [
+        {
+          "t": "Welche Veränderung erleben {kunden} nach der Zusammenarbeit mit {firmaD}? Was ist anders als vorher?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wo liefere ich schon mehr, als ich berechne, und wo berechne ich nur Aufwand statt Wirkung?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wie wird aus meinem Angebot ({leistung}) ein Ergebnis, das {kunden} direkt spüren (Transformation als Produkt)?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Vorher/Nachher-Beschreibung für das Kernangebot schreiben",
+        "Wertarchitektur skizzieren: Kernleistung, Zusatznutzen, Garantie/Absicherung",
+        "Kernangebot (Core Offering) in drei Sätzen beschreiben"
+      ],
+      "ergebnis": "Entwurf des Kernangebots (Core Offering)",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m07",
+      "saeule": "education",
+      "woche": 7,
+      "titel": "Framework Development",
+      "titel_en": "Framework Development",
+      "kern": "Die eigene Methodik festhalten. Jeder Meister hat ein System; hier definierst du den proprietären Weg, den du andere führst.",
+      "fragen": [
+        {
+          "t": "Welche Schritte gehe ich immer, wenn ich mein Angebot ({leistung}) erbringe, und in welcher Reihenfolge?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Was ist an meinem Vorgehen unverwechselbar, was macht kein Wettbewerber so?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wie nenne ich meinen Weg, und wie erkläre ich ihn {kundenD} in drei Schritten?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Das eigene Vorgehen in 3 bis 7 Schritte zerlegen und benennen",
+        "Für jeden Schritt festhalten: Ziel, Methode, Ergebnis",
+        "Signature-Ansatz auf einer Seite visualisieren (Skizze oder Tabelle)"
+      ],
+      "ergebnis": "Eigenes Framework / Signature-System",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m08",
+      "saeule": "education",
+      "woche": 8,
+      "titel": "Positioning & Clarity",
+      "titel_en": "Positioning & Clarity",
+      "kern": "Klären, wem du dienst, was du lieferst und warum es wichtig ist, so, dass es tief resoniert. Eigene Stimme finden, den Platz im Markt beanspruchen.",
+      "fragen": [
+        {
+          "t": "Wem diene ich, und wem ausdrücklich nicht?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Was liefert {firma}, und warum ist das für {kunden} wichtig?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wie erkläre ich mein Angebot ({leistung}) so, dass es sofort verstanden wird?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Positionierungssatz formulieren: Für wen, welches Problem, welches Ergebnis, wodurch anders",
+        "Ausschlusskriterien festlegen (für wen ist das Angebot nicht)",
+        "Positionierung drei Menschen aus der Zielgruppe vorlesen und Verständlichkeit prüfen"
+      ],
+      "ergebnis": "Positionierung und Kernbotschaft",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m09",
+      "saeule": "mission",
+      "woche": 9,
+      "titel": "Strategic Communication",
+      "titel_en": "Strategic Communication",
+      "kern": "Deine Wahrheit so teilen, dass sie resoniert. Authentische Botschaften: Einladung statt Überredung.",
+      "fragen": [
+        {
+          "t": "Was ist die eine Botschaft, die {kunden} von {firmaD} hören sollen?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wo klinge ich nach Werbung statt nach Wahrheit, und wie würde ich es als Einladung sagen?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Welche Kanäle passen zu {kundenD} und zu meinem Alltag?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Kernbotschaft in drei Formaten schreiben (ein Satz, ein Absatz, ein Gespräch)",
+        "Drei Beiträge oder Texte entwerfen, die einladen statt überreden",
+        "Kommunikationsplan für vier Wochen: Kanal, Rhythmus, Thema"
+      ],
+      "ergebnis": "Kommunikationsplan und authentische Botschaften",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m10",
+      "saeule": "mission",
+      "woche": 10,
+      "titel": "System Design",
+      "titel_en": "System Design",
+      "kern": "Infrastruktur für nachhaltige Lieferung aufbauen: Prozesse, die mitwachsen, ohne Qualität und Integrität zu opfern. Das 'Betriebssystem' des Geschäfts.",
+      "fragen": [
+        {
+          "t": "Welche Abläufe in {firmaD} hängen heute an einer Person oder an Erinnerung statt an einem System?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Welcher wiederkehrende Ablauf im Tagesgeschäft ({alltag}) kostet am meisten Energie und lässt sich standardisieren?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wie sieht Wachstum aus, das {teamP} trägt statt auslaugt?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Die fünf wichtigsten wiederkehrenden Abläufe auflisten und je einen Verantwortlichen festlegen",
+        "Einen Ablauf als Checkliste dokumentieren (Auslöser, Schritte, Ergebnis)",
+        "Wochenrhythmus festlegen: Planung, Umsetzung, Rückblick",
+        "Engpass-Liste: Was würde bei Ausfall für zwei Wochen zusammenbrechen?"
+      ],
+      "ergebnis": "Betriebssystem: dokumentierte Kernabläufe und Rhythmus",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m11",
+      "saeule": "mission",
+      "woche": 11,
+      "titel": "Launch Architecture",
+      "titel_en": "Launch Architecture",
+      "kern": "Strategische Einführung in den Markt: Nachfrage durch Wert statt durch Hype, Momentum bewusst aufbauen.",
+      "fragen": [
+        {
+          "t": "Wer sind die ersten {kunden}, die ich konkret anspreche, und warum genau diese?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wodurch entsteht Nachfrage nach meinem Angebot ({leistung}) aus Wert und Ergebnissen statt aus Lautstärke?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Was muss in den ersten 30 Tagen nach dem Start passiert sein, damit ich von einem Erfolg spreche?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Liste der ersten 10 konkreten Ansprechpartner erstellen",
+        "Launch-Plan mit Meilensteinen für 30 Tage skizzieren",
+        "Einen ersten Pilot oder Probeauftrag mit einem Wunschkunden vereinbaren",
+        "Messgrößen festlegen (zum Beispiel Gespräche, Angebote, Abschlüsse)"
+      ],
+      "ergebnis": "Launch-Plan (Strategic Blueprint, Teil 1)",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    {
+      "id": "m12",
+      "saeule": "mission",
+      "woche": 12,
+      "titel": "Integration & Continuation",
+      "titel_en": "Integration & Continuation",
+      "kern": "Die Reise zusammenführen, nächste Schritte klären, das persönliche Blueprint für fortlaufendes Wachstum schaffen.",
+      "fragen": [
+        {
+          "t": "Was hat sich in 90 Tagen bei mir und in {firmaD} verändert?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Was will ich in den kommenden Monaten verkörpern und leben (Integration)?",
+          "q": "abgeleitet"
+        },
+        {
+          "t": "Wer begleitet mich weiter, und wie bleibt der Austausch lebendig (Community)?",
+          "q": "abgeleitet"
+        }
+      ],
+      "uebungen": [
+        "Rückblick: drei größte Veränderungen und eine offene Frage notieren",
+        "Strategic Blueprint abschließen: nächste 90 Tage mit Meilensteinen",
+        "Rhythmus für Integration festlegen (wöchentlicher Check-in)",
+        "Community-Aktivierung: drei Personen zur gemeinsamen Weiterarbeit einladen"
+      ],
+      "ergebnis": "Strategic Blueprint und Integrationsplan",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    }
+  ],
+  "rahmen": {
+    "klarheitscheck": {
+      "herkunft": "VIVA-Framework, Robin Brandt",
+      "skala": "1 = trifft gar nicht zu · 5 = trifft voll zu",
+      "items": [
+        {
+          "saeule": "vision",
+          "t": "Ich kann in zwei Sätzen sagen, warum ich tue, was ich tue (mein WHY)."
+        },
+        {
+          "saeule": "vision",
+          "t": "Meine Arbeit passt zu dem Leben, das ich insgesamt führen möchte."
+        },
+        {
+          "saeule": "vision",
+          "t": "Ich kenne meine wichtigsten Werte und treffe Entscheidungen danach."
+        },
+        {
+          "saeule": "vision",
+          "t": "Ich baue, was mich wirklich ruft, nicht was andere erwarten."
+        },
+        {
+          "saeule": "education",
+          "t": "Ich verstehe, wen ich bediene, und was diese Menschen wirklich bewegt."
+        },
+        {
+          "saeule": "education",
+          "t": "Mein Angebot löst ein echtes Problem und schafft klaren Mehrwert."
+        },
+        {
+          "saeule": "education",
+          "t": "Ich habe eine eigene Methode oder einen eigenen Weg, den ich anderen zeige."
+        },
+        {
+          "saeule": "education",
+          "t": "Ich kann mein Angebot so erklären, dass es sofort verstanden wird."
+        },
+        {
+          "saeule": "mission",
+          "t": "Ich trete nach außen klar und selbstbewusst auf, statt zu 'jagen'."
+        },
+        {
+          "saeule": "mission",
+          "t": "Ich habe Abläufe und Systeme, die mich tragen statt auslaugen."
+        },
+        {
+          "saeule": "mission",
+          "t": "Ich setze regelmäßig um, statt nur zu planen."
+        },
+        {
+          "saeule": "mission",
+          "t": "Mein Business dient meinem Leben, nicht umgekehrt."
+        }
+      ]
+    },
+    "ritual": {
+      "titel": "5-Minuten-Ritual",
+      "herkunft": "VIVA-Framework, Robin Brandt",
+      "schritte": [
+        {
+          "id": "morgens",
+          "wann": "Morgens",
+          "t": "WHY und Mission laut lesen."
+        },
+        {
+          "id": "mittags",
+          "wann": "Mittags",
+          "t": "Vision anschauen und fühlen."
+        },
+        {
+          "id": "abends",
+          "wann": "Abends",
+          "t": "Schreiben: 'Heute war stark, weil …'"
+        }
+      ]
+    },
+    "daily3": {
+      "titel": "Daily 3",
+      "herkunft": "VIVA-Framework, Robin Brandt",
+      "hinweis": "Drei konkrete Schritte, die heute oder diese Woche zählen."
+    },
+    "scripting": {
+      "titel": "Scripting (Vergangenheitsform)",
+      "herkunft": "VIVA-Framework, Robin Brandt",
+      "hinweis": "Schreibe, als wäre es schon geschehen: 'Ich habe …'"
+    },
+    "commitment": {
+      "titel": "Dein VIVA Commitment",
+      "text": "Ich, {name}, committe mich zu Vision In Vivid Action für dieses Kapitel.",
+      "herkunft": "VIVA-Framework, Robin Brandt"
+    },
+    "prinzipien": [
+      {
+        "t": "Alignment Over Achievement",
+        "d": "Erfolg, der dich dazu bringt, dich selbst aufzugeben, ist kein Erfolg."
+      },
+      {
+        "t": "Depth Over Speed",
+        "d": "Schnelle Lösungen bringen kurzfristige Ergebnisse, tiefe Arbeit bleibende."
+      },
+      {
+        "t": "Integration Over Information",
+        "d": "Du brauchst nicht mehr Wissen, sondern Verkörperung dessen, was du weißt."
+      },
+      {
+        "t": "Authenticity Over Performance",
+        "d": "Die Welt hat genug Menschen, die Rollen spielen."
+      },
+      {
+        "t": "Sustainability Over Scale",
+        "d": "Wachstum, das dich ausbrennt, ist kein Wachstum."
+      }
+    ],
+    "methodik": [
+      {
+        "t": "Socratic Inquiry",
+        "d": "Fragen statt Antworten: Was du selbst entdeckst, bleibt."
+      },
+      {
+        "t": "Experiential Learning",
+        "d": "Jedes Konzept mit Praxis verbinden."
+      },
+      {
+        "t": "Reflective Practice",
+        "d": "Reflexion in jeder Woche einplanen."
+      },
+      {
+        "t": "Peer Learning",
+        "d": "Die Gruppe als Spiegel nutzen."
+      }
+    ]
+  }
+}

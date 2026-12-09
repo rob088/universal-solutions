@@ -1,0 +1,79 @@
+/* Profil-Anlage (Stufe 1, lokale Vorschau). Nutzt Farben und Schriften aus style.css/theme.css. */
+.profil-main{padding:calc(var(--navh) + var(--barh) + 56px) 0 80px}
+.profil-wrap{max-width:720px}
+.profil-main h1{font-size:clamp(2.2rem,7vw,3.4rem);margin-bottom:.8rem}
+.nav-profil{background:linear-gradient(135deg,#ffc25e,#ff7a59);color:#2a1300!important;border-color:transparent!important;font-weight:600}
+.profil-gruss .nav-profil{background:none;color:var(--gold)!important;border-color:var(--gold)!important}
+
+.profil-hinweis{border:1px solid rgba(255,194,94,.55);background:rgba(255,194,94,.12);color:var(--ink);border-radius:14px;padding:.8rem 1rem;margin:0 0 22px}
+.profil-hinweis b{color:var(--gold)}
+
+.profil-karte{background:var(--bg2);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px 20px}
+.oauth{display:grid;gap:12px;margin-top:10px}
+.oauth-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:44px;border-radius:6px;font-size:15px;font-weight:500;line-height:20px;padding:10px 12px;transition:box-shadow .2s,background .2s}
+.oauth-ico{flex:none}
+/* Google: „Sign in with Google“ Branding-Richtlinien, Theme Light */
+.oauth-google{background:#fff;color:#1f1f1f;border:1px solid #747775;font-family:Roboto,Arial,sans-serif}
+.oauth-google:hover{background:#f8f9fa;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
+/* Apple: „Sign in with Apple“ – weiße Variante für dunkle Hintergründe */
+.oauth-apple{background:#fff;color:#000;border:1px solid #fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.oauth-apple:hover{background:#f2f2f2}
+.oauth-note{font-size:.82rem;color:var(--mute)}
+.ds-block{margin:4px 0 16px}.ds-block .err{margin:4px 0 0}
+
+.trenner{display:flex;align-items:center;gap:14px;margin:22px 0 18px;color:var(--mute);font-size:.85rem}
+.trenner::before,.trenner::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--soft);margin:4px 0 6px;cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--gold)}
+.check a{color:var(--gold)}
+.check small{color:var(--mute)}
+.err{color:#ff9b8a;font-size:.85rem;margin:-10px 0 14px}
+.oauth .err,.check+.err{margin:0}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ff9b8a!important}
+.fehler-box{border:1px solid #ff9b8a;background:rgba(255,120,100,.1);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.fehler-box p{color:var(--ink)}
+.fehler-box ul{margin:.3rem 0 0 1.2rem}
+.fehler-box a{color:#ffb5a8}
+
+.provider-badge{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:.2rem .8rem;margin-bottom:18px;color:var(--soft)}
+.provider-badge[data-provider=google],.provider-badge[data-provider=apple]{border-color:rgba(255,194,94,.6);color:var(--gold)}
+.profil-daten{display:grid;gap:14px 24px;margin-bottom:24px}
+.profil-daten dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.profil-daten dd{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.btn.gefahr{border-color:rgba(255,120,100,.6)}
+.plattform{margin-top:18px;border:1px dashed rgba(255,207,112,.6);border-radius:12px;padding:10px 14px}
+.status{margin-top:16px;color:var(--ice);min-height:1.4em}
+
+/* Startseite: Begrüßung */
+.profil-gruss-box{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px;padding:.45rem .9rem;border-radius:99px;border:1px solid rgba(94,242,214,.45);background:rgba(94,242,214,.08);color:var(--ink);font-size:.92rem}
+.profil-gruss-box a{color:var(--ice)}
+
+@media(min-width:640px){
+  .profil-karte{padding:34px 32px}
+  .oauth{grid-template-columns:1fr 1fr}
+  .oauth-note,.oauth-check,.oauth .err{grid-column:1/-1}
+  .profil-daten{grid-template-columns:1fr 1fr}
+  .profil-daten .full{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  .oauth-btn{transition:none}
+}
+
+/* Header: Platz für den Profil-Button, Navigationslinks nicht umbrechen */
+.nav-in .nav-cta + .nav-cta{margin-left:-8px}
+@media(min-width:1000px){.links{gap:14px}.links a{white-space:nowrap;font-size:.84rem}}
+@media(min-width:1320px){.links{gap:22px}.links a{font-size:.88rem}}
+/* Schmale Bildschirme: Header kompakt, Burger bleibt sichtbar */
+@media(max-width:420px){
+  .nav-in{gap:8px;padding:0 12px}
+  .nav-in .nav-cta{padding:.35rem .7rem;font-size:.74rem}
+  .nav-in .nav-cta + .nav-cta{margin-left:0}
+}
+/* Mittlere Breiten: Burger-Menü statt Linkzeile, damit „Profil anlegen“ und „Kontakt“ im Header Platz haben */
+@media(min-width:1000px) and (max-width:1239px){
+  .nav .burger{display:block}
+  .nav .links{position:fixed;inset:calc(var(--navh) + var(--barh)) 0 auto 0;flex-direction:column;background:rgba(7,9,12,.97);border-bottom:1px solid var(--line);padding:10px 22px 26px;gap:2px;transform:translateY(-12px);opacity:0;pointer-events:none}
+  .nav .links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav .links a{padding:.8rem 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+}

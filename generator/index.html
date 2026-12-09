@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coaching-Tool-Generator · Universal Solutions (lokale Vorschau)</title>
+<meta name="description" content="Erzeugt aus dem VIVA-Coaching-Framework ein branchenspezifisches, offline nutzbares HTML-Tool. Lokale Vorschau, nichts veröffentlicht.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2307090c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%23dcbd83%22 font-family=%22Georgia%22%3EU%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#07090c;--bg2:#0e1217;--bg3:#151b22;--ink:#f3f5f7;--soft:#c3ccd4;--mute:#8a96a1;--gold:#dcbd83;--gold2:#b48f55;--ice:#9fdcff;--line:rgba(255,255,255,.1);
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ease:cubic-bezier(.22,.8,.2,1);--navh:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--navh)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:1.1rem}h3{font-size:1.25rem;margin-bottom:.35rem}
+em{font-style:italic;color:var(--gold)}p{color:var(--soft)}
+.gold{color:var(--gold)}
+.kicker{text-transform:uppercase;letter-spacing:.24em;font-size:.7rem;font-weight:600;color:var(--gold);margin-bottom:1rem}
+.note{font-size:.8rem;color:var(--mute);margin-top:.8rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}.narrow{max-width:820px}
+.sec{padding:90px 0}
+.btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;background:linear-gradient(135deg,#ecd29c,#b9925a);color:#15100a;padding:.85rem 1.5rem;border-radius:99px;font-weight:600;font-size:.95rem;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(220,189,131,.28)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid rgba(255,255,255,.28)}
+.btn.small{padding:.55rem 1.05rem;font-size:.85rem}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:.6rem}
+.chip{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.5rem 1rem;font-size:.88rem;transition:.25s;background:rgba(255,255,255,.03)}
+.chip:hover{border-color:var(--gold);color:var(--gold)}.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(220,189,131,.1)}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,border-color .4s}
+.nav.solid{background:rgba(7,9,12,.8);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav-in{height:var(--navh);display:flex;align-items:center;gap:20px;padding:0 18px;max-width:1300px;margin:0 auto}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;margin-right:auto}
+.brand b{font-family:var(--serif);font-weight:400;letter-spacing:.32em;font-size:.92rem}
+.brand span{font-size:.5rem;letter-spacing:.52em;color:var(--gold);margin-top:3px}
+.links{display:none;gap:22px}.links a{text-decoration:none;font-size:.88rem;color:var(--soft)}.links a:hover{color:var(--gold)}
+.nav-cta{text-decoration:none;font-size:.85rem;border:1px solid var(--gold);color:var(--gold);padding:.45rem 1rem;border-radius:99px}
+@media(min-width:900px){.links{display:flex}}
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 70px;position:relative;background:radial-gradient(1000px 520px at 78% 18%,rgba(220,189,131,.16),transparent 60%),radial-gradient(800px 480px at 12% 88%,rgba(159,220,255,.09),transparent 60%),var(--bg)}
+.hero h1{font-size:clamp(2.6rem,9vw,6rem);margin-bottom:1.3rem}
+.hero-lead{max-width:640px;font-size:1.12rem;margin-bottom:2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:56px;list-style:none}
+.hero-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--gold);line-height:1}
+.hero-stats span{font-size:.78rem;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.badge-local{display:inline-block;border:1px dashed rgba(220,189,131,.5);color:var(--gold);border-radius:99px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .9rem;margin-bottom:1.4rem}
+.statement{padding:100px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.big-words{font-family:var(--serif);font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.25;color:var(--ink)}
+/* Framework */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:1.2rem 0 1.6rem}
+.tab{border:1px solid var(--line);border-radius:99px;padding:.55rem 1.2rem;background:var(--bg2);transition:.25s}
+.tab.on{border-color:var(--gold);color:var(--gold)}
+.mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.mcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.3s}.mcard:hover{border-color:rgba(220,189,131,.5);transform:translateY(-3px)}
+.mcard .wk{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mcard h3{margin:.3rem 0 .4rem}.mcard p{font-size:.88rem}
+.mcard details{margin-top:.6rem;font-size:.84rem;color:var(--soft)}.mcard summary{cursor:pointer;color:var(--gold)}
+.mcard ul{margin:.5rem 0 0 1.1rem}
+/* Generator */
+.gen{display:grid;gap:26px}
+@media(min-width:1000px){.gen{grid-template-columns:1.05fr .95fr;align-items:start}.sticky{position:sticky;top:76px}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px}
+label.f{display:block;font-size:.82rem;color:var(--mute);margin:16px 0 6px;letter-spacing:.04em}
+label.f:first-child{margin-top:0}
+input[type=text],select,textarea{width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:.7rem .9rem;font:inherit;font-size:.95rem}
+textarea{min-height:92px;resize:vertical}
+select option{background:#151b22}
+.bars .r{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.84rem;margin:5px 0;color:var(--soft)}
+.bars .t{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.bars .t i{display:block;height:100%;border-radius:99px;transition:width .45s var(--ease)}
+.bars .r.f b{color:var(--gold);font-weight:600}
+.pill{display:inline-block;border-radius:99px;padding:.15rem .7rem;font-size:.74rem;border:1px solid var(--line);margin-left:6px}
+.pill.ok{border-color:#7fd1a0;color:#7fd1a0}.pill.warn{border-color:#e9a06b;color:#e9a06b}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kw span{background:rgba(159,220,255,.1);border:1px solid rgba(159,220,255,.3);color:var(--ice);border-radius:8px;padding:.1rem .55rem;font-size:.78rem}
+.sep{height:1px;background:var(--line);margin:20px 0}
+.range{display:flex;align-items:center;gap:14px}.range input{flex:1;accent-color:#dcbd83}
+.cols2{display:grid;gap:22px}@media(min-width:800px){.cols2{grid-template-columns:1fr 1fr}}
+.mlstep{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mlstep:before{content:counter(s);font-family:var(--serif);color:var(--gold);font-size:1.6rem;min-width:30px}
+.mlstep h3{font-size:1.05rem}.mlstep p{font-size:.9rem}
+.stat{display:flex;flex-wrap:wrap;gap:28px;margin:18px 0}.stat div b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--gold);font-weight:400;line-height:1.1}.stat div span{font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+ul.lim{margin:10px 0 0 1.2rem;color:var(--soft);font-size:.92rem}ul.lim li{margin:5px 0}
+details.tr{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 16px}details.tr summary{cursor:pointer;color:var(--gold)}details.tr li{font-size:.85rem;color:var(--soft);margin:4px 0 4px 1.1rem}
+.exgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ex{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+footer{padding:50px 0 80px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+footer li{margin:4px 0 4px 1.1rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c232c;border:1px solid var(--gold);padding:.6rem 1rem;border-radius:99px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="#top" aria-label="Universal Solutions"><b>UNIVERSAL</b><span>SOLUTIONS</span></a>
+  <nav class="links" aria-label="Hauptnavigation"><a href="#framework">Framework</a><a href="#generator">Generator</a><a href="#ml">Die ML-Funktion</a><a href="#beispiele">Beispiele</a></nav>
+  <a class="nav-cta" href="#generator">Tool erzeugen</a>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <span class="badge-local">Lokale Vorschau · Entwurf · nicht veröffentlicht</span>
+  <p class="kicker">Universal Solutions · Coaching-Tool-Generator</p>
+  <h1>Dein Framework.<br><span class="gold">Als Tool für deine Branche.</span></h1>
+  <p class="hero-lead">Beschreibe dein Unternehmen und deinen Engpass. Ein kleines Modell im Browser erkennt die Branche, gewichtet die zwölf Module des VIVA-Frameworks und baut daraus ein eigenständiges HTML-Tool mit Checklisten, Notizen und Fortschritt zum Herunterladen.</p>
+  <div class="cta-row"><a class="btn" href="#generator">Tool erzeugen</a><a class="btn ghost" href="#ml">Wie das Modell arbeitet</a></div>
+  <ul class="hero-stats" id="heroStats"></ul>
+</div></section>
+
+<section class="statement"><div class="wrap narrow reveal"><p class="big-words">Das Framework bleibt dasselbe: <em>Vision, Education, Mission.</em> Was sich ändert, sind die Wörter, die Reihenfolge und das Gewicht der Module, abgeleitet aus dem, was du beschreibst.</p></div></section>
+
+<section class="sec" id="framework"><div class="wrap">
+  <p class="kicker reveal">Der Inhalt</p>
+  <h2 class="reveal">VIVA: <em>Vision In Vivid Action</em></h2>
+  <p class="reveal" style="max-width:720px">Quelle: VIVA-Framework, Robin Brandt. Drei Säulen, zwölf Wochen-Module. </p>
+  <div class="tabs" id="fwTabs" role="tablist"></div>
+  <div class="mods" id="fwMods"></div>
+  <p class="note" id="fwSrc"></p>
+</div></section>
+
+<section class="sec" id="generator" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <p class="kicker reveal">Generator</p>
+  <h2 class="reveal">Was brauchst <em>du?</em></h2>
+  <div class="chips reveal" id="exChips" role="group" aria-label="Beispiele laden"><span style="align-self:center;font-size:.85rem;color:var(--mute)">Beispiel laden:</span></div>
+  <div class="gen" style="margin-top:26px">
+    <div class="panel reveal">
+      <label class="f" for="inFirma">Name des Unternehmens (optional)</label>
+      <input type="text" id="inFirma" placeholder="z. B. Müller Kältetechnik GmbH" autocomplete="off">
+      <label class="f" for="inRolle">Deine Rolle</label>
+      <select id="inRolle"></select>
+      <label class="f">Ziel</label>
+      <div class="chips" id="inZiel" role="radiogroup"></div>
+      <label class="f" for="inBesch">Was macht dein Unternehmen? (zwei bis drei Sätze)</label>
+      <textarea id="inBesch" placeholder="Wir sind ein Kältetechnik-Betrieb mit zwölf Monteuren und bauen und warten Kühlanlagen …"></textarea>
+      <label class="f">Typische Engpässe (Mehrfachauswahl)</label>
+      <div class="chips" id="inChips"></div>
+      <label class="f" for="inEng">Was bremst dich gerade? In deinen Worten</label>
+      <textarea id="inEng" placeholder="Alles hängt an mir, es gibt keine festen Abläufe …"></textarea>
+      <label class="f" for="inBranche">Branche</label>
+      <select id="inBranche"></select>
+      <label class="f" for="inK">Anzahl Fokus-Module: <b id="kVal" class="gold">5</b></label>
+      <div class="range"><input type="range" id="inK" min="3" max="8" value="5"></div>
+    </div>
+    <div class="panel sticky reveal">
+      <p class="kicker">Live-Auswertung im Browser</p>
+      <div id="resInd"></div>
+      <div class="sep"></div>
+      <div id="resMod"></div>
+      <div class="sep"></div>
+      <div class="chips" style="margin-top:0"><button type="button" class="btn" id="bDl">Tool herunterladen (HTML)</button><button type="button" class="btn ghost" id="bPrev">Vorschau in neuem Tab</button></div>
+      <p class="note" id="dlNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="ml"><div class="wrap">
+  <p class="kicker reveal">Die ML-Funktion</p>
+  <h2 class="reveal">Was der Code <em>wirklich</em> tut</h2>
+  <div class="cols2">
+    <div class="reveal" style="counter-reset:s">
+      <div class="mlstep"><div><h3>Text zerlegen</h3><p>Kleinschreibung, Umlaute normalisiert, Stoppwörter entfernt, einfache Endungs-Kürzung (Stemming). Für lange Wörter kommen Zeichen-Vierergruppen hinzu, damit deutsche Komposita wie "Kälteanlagenbau" Treffer erzeugen.</p></div></div>
+      <div class="mlstep"><div><h3>Naive Bayes, zweimal trainiert</h3><p>Ein Modell ordnet die Beschreibung einer Branche zu (handgeschriebene Beispielsätze je Branche). Ein zweites schätzt aus dem Engpass-Text, welche Framework-Module passen (Beispielsätze je Modul). Beides wird beim Laden der Seite im Browser trainiert.</p></div></div>
+      <div class="mlstep"><div><h3>Konfidenz und Erklärung</h3><p>Angezeigt wird die Wahrscheinlichkeit der Gewinnerklasse, die Wortabdeckung (wie viele Wörter das Modell kennt) und die Wörter, die den Ausschlag gaben. Bei niedriger Konfidenz oder zu wenigen bekannten Wörtern fällt die Auswahl auf "Allgemein" zurück.</p></div></div>
+      <div class="mlstep"><div><h3>Gewichtung der Module</h3><p>Die Modul-Wahrscheinlichkeiten werden geglättet (Wurzel) und mit deiner Auswahl aus Engpass-Chips und Ziel gemischt (60 % Text, 40 % Auswahl). Bei wenigen erkannten Wörtern zählt der Text weniger. Die obersten Module bekommen im Tool ein Fokus-Badge und liefern den vorgeschlagenen nächsten Schritt; die Liste lässt sich nach Priorität sortieren.</p></div></div>
+    </div>
+    <div class="reveal">
+      <div class="stat" id="mlStats"></div>
+      <button type="button" class="btn small" id="bLoo">Leave-one-out-Test jetzt rechnen</button>
+      <div id="looOut" style="margin-top:14px;font-size:.9rem"></div>
+      <h3 style="margin-top:26px">Grenzen</h3>
+      <ul class="lim">
+        <li>Die Trainingsdaten sind klein und von Hand geschrieben. Die Leave-one-out-Genauigkeit ist deshalb optimistisch, weil sich die Beispiele ähneln.</li>
+        <li>Das Modell kennt nur die hinterlegten Branchen. Alles andere landet bei "Allgemein"; dann entscheidest du selbst.</li>
+        <li>Es versteht keine Bedeutung und keine Verneinung. Es zählt Wörter und Wortteile.</li>
+        <li>Die Branche ändert Wortwahl und Impulse, nicht die Fragen des Frameworks. Branchen-Impulse und Übungen sind abgeleitete Vorschläge.</li>
+        <li>Die Gewichtung ist eine Empfehlung zur Reihenfolge, keine Diagnose.</li>
+      </ul>
+    </div>
+  </div>
+  <details class="tr reveal"><summary>Trainingsdaten ansehen</summary><div id="trData"></div></details>
+</div></section>
+
+<section class="sec" id="beispiele" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+  <p class="kicker reveal">Beispiele</p>
+  <h2 class="reveal">Erzeugte <em>Tools</em></h2>
+  <p class="reveal" style="max-width:700px;margin-bottom:24px">Diese Dateien wurden mit demselben Code und denselben Modellen erzeugt, wie ihn der Generator oben benutzt. Sie laufen eigenständig im Browser, ohne Server.</p>
+  <div class="exgrid" id="exGrid"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--soft)">Status:</b> lokale Vorschau, Entwurf. Nichts veröffentlicht, nichts versendet. Inhalte des Frameworks sind noch nicht von Robin freigegeben.</p>
+  <ul id="ftSrc" style="margin-top:10px"></ul>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Coaching-Tool-Generator · Engine
+   Textklassifikator (Multinomial Naive Bayes) + Modulgewichtung + HTML-Generator.
+   Läuft im Browser und in Node. Keine externen Abhängigkeiten, keine Netzwerkzugriffe. */
+(function (root) {
+  'use strict';
+
+  /* ---------- Text-Verarbeitung ---------- */
+  var STOP = new Set(('aber alle allem allen aller alles also auch auf aus bei bin bis das dass dein deine deinem deinen deiner dem den der des die dies diese diesem diesen dieser doch dort durch ein eine einem einen einer eines er es etwa euch fuer fur gegen gibt gut hab habe haben hat hatte hier ich ihm ihn ihr ihre im in ist ja jede jedem jeden jeder jedes jetzt kann kein keine keinen koennen konnte machen mal man mehr mein meine meinem meinen meiner mich mir mit muss nach nicht noch nun nur ob oder ohne sehr sein seine sich sie sind so soll sollen sowie ueber um und uns unser unsere unserem unseren unserer von vor war waren was weil wenn wer werden wie wieder will wir wird wo wollen wuerde zu zum zur zwar').split(' '));
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  }
+  var SUFFIXES = ['ungen', 'ung', 'keit', 'heit', 'lich', 'isch', 'ern', 'en', 'er', 'es', 'em', 'e', 'n', 's'];
+  function stem(w) {
+    for (var i = 0; i < SUFFIXES.length; i++) {
+      var s = SUFFIXES[i];
+      if (w.length > s.length + 3 && w.slice(-s.length) === s) return w.slice(0, -s.length);
+    }
+    return w;
+  }
+  function words(text) {
+    return norm(text).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3 && !STOP.has(w); });
+  }
+  /* Features: Wortstamm (Gewicht 1.0) + Zeichen-4-Gramme für lange Wörter (Gewicht 0.35, hilft bei deutschen Komposita) */
+  function features(text) {
+    var out = [];
+    words(text).forEach(function (w) {
+      var st = stem(w);
+      out.push({ f: 'w:' + st, src: w, w: 1.0, kind: 'w' });
+      if (st.length >= 6) for (var i = 0; i + 4 <= st.length; i++) out.push({ f: 'g:' + st.slice(i, i + 4), src: w, w: 0.35, kind: 'g' });
+    });
+    return out;
+  }
+  function aggregate(feats) {
+    var m = {};
+    feats.forEach(function (x) {
+      var e = m[x.f] || (m[x.f] = { f: x.f, src: x.src, w: x.w, n: 0 });
+      e.n++;
+    });
+    return Object.keys(m).map(function (k) { var e = m[k]; e.weight = e.w * (1 + Math.log(e.n)); return e; });
+  }
+
+  /* ---------- Naive Bayes ---------- */
+  var ALPHA = 0.5;   // Laplace-Glättung
+  var KCAP = 12;     // Längen-Normalisierung: Texte mit mehr Merkmalsgewicht werden auf KCAP zurückskaliert
+
+  function train(examples) {
+    var m = { classes: [], docs: {}, cnt: {}, tot: {}, vocab: {}, V: 0 };
+    examples.forEach(function (ex) {
+      if (!m.cnt[ex.label]) { m.classes.push(ex.label); m.cnt[ex.label] = {}; m.tot[ex.label] = 0; m.docs[ex.label] = 0; }
+      m.docs[ex.label]++;
+      aggregate(features(ex.text)).forEach(function (e) {
+        m.cnt[ex.label][e.f] = (m.cnt[ex.label][e.f] || 0) + e.weight;
+        m.tot[ex.label] += e.weight;
+        m.vocab[e.f] = 1;
+      });
+    });
+    m.V = Object.keys(m.vocab).length;
+    return m;
+  }
+  function logp(m, c, f) { return Math.log(((m.cnt[c][f] || 0) + ALPHA) / (m.tot[c] + ALPHA * m.V)); }
+  function softmax(arr) {
+    var mx = Math.max.apply(null, arr), ex = arr.map(function (x) { return Math.exp(x - mx); });
+    var s = ex.reduce(function (a, b) { return a + b; }, 0);
+    return ex.map(function (x) { return x / s; });
+  }
+  function predict(m, text) {
+    var feats = aggregate(features(text));
+    var known = feats.filter(function (e) { return m.vocab[e.f]; });
+    var allWords = words(text), knownWords = {};
+    known.forEach(function (e) { if (e.f.charAt(0) === 'w') knownWords[e.src] = 1; });
+    var nKnownWords = Object.keys(knownWords).length;
+    var coverage = allWords.length ? nKnownWords / allWords.length : 0;
+    var W = known.reduce(function (a, e) { return a + e.weight; }, 0);
+    var scale = W > KCAP ? KCAP / W : 1;
+    var logits = m.classes.map(function (c) {
+      var s = 0;
+      known.forEach(function (e) { s += e.weight * logp(m, c, e.f); });
+      return s * scale;
+    });
+    var T = m.T || 1;
+    var probs = known.length ? softmax(logits.map(function (x) { return x / T; })) : m.classes.map(function () { return 1 / m.classes.length; });
+    var ranking = m.classes.map(function (c, i) { return { label: c, p: probs[i] }; }).sort(function (a, b) { return b.p - a.p; });
+    return { logits: logits, ranking: ranking, top: ranking[0], coverage: coverage, nKnownWords: nKnownWords, nWords: allWords.length, evidence: known.length > 0 };
+  }
+  /* Erklärung: welche Wörter sprechen für die Gewinnerklasse gegenüber der zweitplatzierten */
+  function explain(m, text, cls, other) {
+    var by = {};
+    aggregate(features(text)).forEach(function (e) {
+      if (!m.vocab[e.f]) return;
+      var d = e.weight * (logp(m, cls, e.f) - logp(m, other, e.f));
+      by[e.src] = (by[e.src] || 0) + d;
+    });
+    return Object.keys(by).map(function (k) { return { wort: k, beitrag: by[k] }; })
+      .filter(function (x) { return x.beitrag > 0.05; }).sort(function (a, b) { return b.beitrag - a.beitrag; }).slice(0, 6);
+  }
+  /* Leave-one-out-Genauigkeit auf den Trainingsbeispielen (optimistisch: Beispiele sind vom selben Autor) */
+  function loo(examples) {
+    var ok = 0, misses = [];
+    examples.forEach(function (ex, i) {
+      var rest = examples.filter(function (_, j) { return j !== i; });
+      var p = predict(train(rest), ex.text);
+      if (p.top.label === ex.label) ok++; else misses.push({ text: ex.text, soll: ex.label, ist: p.top.label });
+    });
+    return { n: examples.length, richtig: ok, genauigkeit: ok / examples.length, fehler: misses };
+  }
+
+  /* Temperatur-Kalibrierung: wählt T so, dass die Leave-one-out-Wahrscheinlichkeit der richtigen Klasse maximal wird
+     (NB-Wahrscheinlichkeiten sind sonst fast immer ~0 oder ~1). */
+  function calibrate(examples) {
+    var raw = examples.map(function (ex, i) {
+      var rest = examples.filter(function (_, j) { return j !== i; });
+      var m = train(rest), p = predict(m, ex.text);
+      return { logits: p.logits, idx: m.classes.indexOf(ex.label), ok: p.evidence };
+    });
+    var best = { T: 1, ll: -Infinity }, grid = [1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24];
+    grid.forEach(function (T) {
+      var ll = 0, n = 0;
+      raw.forEach(function (r) {
+        if (!r.ok || r.idx < 0) return;
+        var pr = softmax(r.logits.map(function (x) { return x / T; }));
+        ll += Math.log(Math.max(pr[r.idx], 1e-6)); n++;
+      });
+      ll = n ? ll / n : -Infinity;
+      if (ll > best.ll) best = { T: T, ll: ll };
+    });
+    return best;
+  }
+
+  /* ---------- Modelle aus den Daten ---------- */
+  function buildModels(training) {
+    var ind = [], need = [];
+    training.branchen.forEach(function (b) { b.train.forEach(function (t) { ind.push({ label: b.id, text: t }); }); });
+    Object.keys(training.bedarf.klassen).forEach(function (c) { training.bedarf.klassen[c].forEach(function (t) { need.push({ label: c, text: t }); }); });
+    var im = train(ind), nm = train(need);
+    var ci = calibrate(ind), cn = calibrate(need);
+    im.T = ci.T; nm.T = cn.T;
+    return { ind: ind, need: need, indModel: im, needModel: nm, kalibrierung: { branche: ci, bedarf: cn } };
+  }
+
+  /* ---------- Modulgewichtung ---------- */
+  var IND_CONF_MIN = 0.45, IND_WORDS_MIN = 2;
+  function classifyIndustry(models, training, text) {
+    var p = predict(models.indModel, text);
+    var sure = p.evidence && p.top.p >= IND_CONF_MIN && p.nKnownWords >= IND_WORDS_MIN;
+    var second = p.ranking[1];
+    return {
+      pred: p, sure: sure, id: sure ? p.top.label : 'allgemein',
+      erklaerung: p.evidence ? explain(models.indModel, text, p.top.label, second.label) : []
+    };
+  }
+  function moduleWeights(models, training, framework, text, chipIds, goalId) {
+    var ids = framework.module.map(function (m) { return m.id; }), n = ids.length, uni = 1 / n;
+    var p = predict(models.needModel, text);
+    var post = {};
+    ids.forEach(function (id) { post[id] = uni; });
+    var evid = 0;
+    if (p.evidence) {
+      evid = Math.min(1, p.nKnownWords / 6);   // wenige bekannte Wörter -> weniger Vertrauen in den Text
+      var sq = {}, sqs = 0;   // Glättung: Wurzel der Wahrscheinlichkeit, damit nicht ein Modul fast alles bekommt
+      p.ranking.forEach(function (r) { sq[r.label] = Math.sqrt(r.p); sqs += sq[r.label]; });
+      p.ranking.forEach(function (r) { post[r.label] = evid * (sq[r.label] / sqs) + (1 - evid) * uni; });
+    }
+    var bump = {}, bsum = 0;
+    ids.forEach(function (id) { bump[id] = 0; });
+    (chipIds || []).forEach(function (cid) {
+      var c = training.engpass_chips.filter(function (x) { return x.id === cid; })[0];
+      if (c) c.module.forEach(function (mid) { bump[mid] += 1; bsum += 1; });
+    });
+    var g = training.ziele.filter(function (x) { return x.id === goalId; })[0];
+    if (g) g.module.forEach(function (mid) { bump[mid] += 1.5; bsum += 1.5; });
+    var hasText = p.evidence, hasBump = bsum > 0, w = {};
+    ids.forEach(function (id) {
+      var b = hasBump ? bump[id] / bsum : uni;
+      if (hasText && hasBump) w[id] = 0.6 * post[id] + 0.4 * b;
+      else if (hasText) w[id] = post[id];
+      else if (hasBump) w[id] = 0.85 * b + 0.15 * uni;
+      else w[id] = uni;
+    });
+    var s = ids.reduce(function (a, id) { return a + w[id]; }, 0);
+    ids.forEach(function (id) { w[id] = w[id] / s; });
+    var ranking = ids.slice().sort(function (a, b) { return w[b] - w[a] || ids.indexOf(a) - ids.indexOf(b); });
+    return { weights: w, ranking: ranking, textEvidence: hasText ? evid : 0, usedText: hasText, usedChips: hasBump, nKnownWords: p.nKnownWords, nWords: p.nWords };
+  }
+
+  /* ---------- Platzhalter ---------- */
+  function vocabFor(training, industryId, roleId, firmName) {
+    var b = industryId === 'allgemein' ? training.allgemein : training.branchen.filter(function (x) { return x.id === industryId; })[0] || training.allgemein;
+    var role = training.rollen.filter(function (r) { return r.id === roleId; })[0] || training.rollen[0];
+    var v = JSON.parse(JSON.stringify(b.vocab));
+    if (firmName && firmName.trim()) { v.firma = firmName.trim(); v.firmaD = firmName.trim(); }
+    v.rolle = role.kurz;
+    v.teamP = role.team ? 'mein Team (' + v.team + ')' : 'mich';
+    return { vocab: v, branche: b, role: role };
+  }
+  function fill(str, v) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined ? v[k] : m; });
+  }
+
+  /* ---------- Generator ---------- */
+  function jsonForScript(o) {
+    return JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  }
+  function slug(s) { return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tool'; }
+
+  function buildConfig(opts, ctx) {
+    // opts: firma, industryId, roleId, goalId, beschreibung, engpassText, chipIds, fokusAnzahl, klassifikation(optional)
+    var fw = ctx.framework, tr = ctx.training;
+    var vf = vocabFor(tr, opts.industryId, opts.roleId, opts.firma);
+    var mw = moduleWeights(ctx.models, tr, fw, (opts.engpassText || '') + ' ' + (opts.beschreibung || ''), opts.chipIds, opts.goalId);
+    var k = Math.max(1, Math.min(fw.module.length, opts.fokusAnzahl || 5));
+    var uni = 1 / fw.module.length;
+    var fokus = mw.ranking.slice(0, k).filter(function (id, i) { return i < 3 || mw.weights[id] >= 0.5 * uni; });
+    var firmaName = (opts.firma && opts.firma.trim()) || '';
+    var mods = fw.module.map(function (m) {
+      var sa = fw.saeulen.filter(function (s) { return s.id === m.saeule; })[0];
+      var hinweise = (vf.branche.hinweise && vf.branche.hinweise[m.saeule]) || [];
+      return {
+        id: m.id, saeule: m.saeule, woche: m.woche, titel: m.titel, titel_en: m.titel_en,
+        kern: m.kern, ergebnis: m.ergebnis, herkunft: m.herkunft,
+        fragen: m.fragen.map(function (f) { return { t: fill(f.t, vf.vocab), q: f.q }; }),
+        uebungen: m.uebungen.map(function (u) { return fill(u, vf.vocab); }),
+        hinweis: m.woche === [1, 5, 9][['vision', 'education', 'mission'].indexOf(m.saeule)] + 0 ? hinweise.map(function (h) { return fill(h, vf.vocab); }) : [],
+        gewicht: mw.weights[m.id], fokus: fokus.indexOf(m.id) >= 0, rang: mw.ranking.indexOf(m.id) + 1
+      };
+    });
+    var cfg = {
+      id: slug((firmaName || vf.branche.name) + '-' + vf.role.id),
+      erzeugt: opts.erzeugt || new Date().toISOString().slice(0, 10),
+      firma: firmaName || 'Dein Betriebssystem',
+      branche: { id: vf.branche.id, name: vf.branche.name },
+      rolle: vf.role.kurz, ziel: (tr.ziele.filter(function (z) { return z.id === opts.goalId; })[0] || {}).label || '',
+      beschreibung: opts.beschreibung || '', engpassText: opts.engpassText || '',
+      engpaesse: (opts.chipIds || []).map(function (cid) { return (tr.engpass_chips.filter(function (c) { return c.id === cid; })[0] || {}).label; }).filter(Boolean),
+      klassifikation: opts.klassifikation || null,
+      gewichtung: { nutzteText: mw.usedText, nutzteAuswahl: mw.usedChips, bekannteWoerter: mw.nKnownWords, woerter: mw.nWords },
+      saeulen: fw.saeulen, module: mods, rahmen: fw.rahmen, meta: { name: fw.meta.name, status: fw.meta.status, legende: fw.meta.legende, quelle: fw.meta.quelle_oeffentlich || 'VIVA-Framework, Robin Brandt' }
+    };
+    return cfg;
+  }
+  function generateTool(opts, ctx) {
+    var cfg = buildConfig(opts, ctx);
+    var cj = jsonForScript(cfg), tt = escapeHtml(cfg.firma + ' · VIVA-Tool');
+    var html = ctx.toolTemplate.replace('/*__CONFIG__*/null', function () { return cj; }).replace('__TITLE__', function () { return tt; });
+    return { html: html, config: cfg, dateiname: 'viva-tool-' + cfg.id + '.html' };
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* Formulareingaben -> Optionen für den Generator (gleiche Logik für Browser und Beispiel-Erzeugung) */
+  function makeOpts(ctx, f) {
+    var tr = ctx.training, names = {};
+    tr.branchen.forEach(function (b) { names[b.id] = b.name; }); names.allgemein = tr.allgemein.name;
+    var cls = classifyIndustry(ctx.models, tr, f.beschreibung || '');
+    var auto = !f.branche || f.branche === 'auto';
+    var id = auto ? cls.id : f.branche, kl;
+    if (!auto) kl = 'manuell gewählt: ' + names[id];
+    else if (cls.sure) kl = names[id] + ' (Konfidenz ' + Math.round(cls.pred.top.p * 100) + ' %, ' + cls.pred.nKnownWords + ' bekannte Wörter)';
+    else kl = 'unsicher (beste Schätzung ' + names[cls.pred.top.label] + ', ' + Math.round(cls.pred.top.p * 100) + ' %), daher Allgemein';
+    return { cls: cls, opts: { firma: f.firma, industryId: id, roleId: f.rolle, goalId: f.ziel, beschreibung: f.beschreibung, engpassText: f.engpass, chipIds: f.chips || [], fokusAnzahl: f.k || 5, klassifikation: kl, erzeugt: f.erzeugt } };
+  }
+
+  var API = {
+    makeOpts: makeOpts,
+    norm: norm, words: words, features: features, train: train, predict: predict, explain: explain, loo: loo, calibrate: calibrate,
+    buildModels: buildModels, classifyIndustry: classifyIndustry, moduleWeights: moduleWeights,
+    vocabFor: vocabFor, fill: fill, buildConfig: buildConfig, generateTool: generateTool, escapeHtml: escapeHtml,
+    params: { ALPHA: ALPHA, KCAP: KCAP, IND_CONF_MIN: IND_CONF_MIN, IND_WORDS_MIN: IND_WORDS_MIN }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.VE = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+var DATA = {"framework": {"meta": {"name": "VIVA · Vision In Vivid Action", "untertitel": "A Framework for Conscious Transformation (Robin Brandt)", "status": "ENTWURF – automatisch aus den Quelldokumenten übernommen, noch nicht von Robin freigegeben", "legende": "Fragen mit Herkunft 'deck' sind aus dem Framework-Deck übersetzt. Fragen und Übungen mit Herkunft 'abgeleitet' wurden aus den Wochenbeschreibungen des Decks formuliert und auf die Branche angepasst; sie sind Vorschläge, kein Originaltext von Robin.", "quelle_oeffentlich": "VIVA-Framework, Robin Brandt"}, "saeulen": [{"id": "vision", "name": "Vision", "wochen": "1–4", "kern": "Klarheit über Zweck, authentisches Selbst und das Leben, das du gestalten willst.", "farbe": "#dcbd83"}, {"id": "education", "name": "Education", "wochen": "5–8", "kern": "Prinzipien, Frameworks und Methoden, die aus Vision ein tragfähiges Angebot machen.", "farbe": "#9fdcff"}, {"id": "mission", "name": "Mission", "wochen": "9–12", "kern": "Umsetzung durch strategisches Handeln, Systeme und nachhaltige Wirkung.", "farbe": "#c9a0ff"}], "module": [{"id": "m01", "saeule": "vision", "woche": 1, "titel": "Awakening", "titel_en": "The Awakening", "kern": "Verstehen, wo du stehst und warum. Ehrliche Bestandsaufnahme ohne Bewertung, Raum für das, was entstehen will.", "fragen": [{"t": "Wer bin ich jenseits meiner Rollen als {rolle}?", "q": "deck"}, {"t": "Was bringt mich zum Leben?", "q": "deck"}, {"t": "Welches Vermächtnis baue ich auf?", "q": "deck"}, {"t": "Wie will ich mich in meinem Alltag fühlen?", "q": "deck"}, {"t": "Wo stehe ich mit {firmaD} heute, ehrlich und ohne Bewertung?", "q": "abgeleitet"}], "uebungen": ["Ehrliche Standortbestimmung zu {firmaD} aufschreiben (ohne Bewertung)", "Klarheits-Check oben ausfüllen und die schwächste Säule notieren", "Persönliche Vision-Sitzung (Vision Excavation) einplanen: 60 Minuten ungestört", "Commitment unten lesen und entscheiden, ob du es unterschreibst"], "ergebnis": "Standortbestimmung und Commitment", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m02", "saeule": "vision", "woche": 2, "titel": "WHY-Discovery", "titel_en": "The WHY Excavation", "kern": "Unter die Oberfläche der Motive graben: nicht nur was du willst, sondern warum es wichtig ist.", "fragen": [{"t": "Welches Problem fühle ich mich berufen zu lösen?", "q": "deck"}, {"t": "Wem diene ich im tiefsten Sinn, über {kunden} als Zielgruppe hinaus?", "q": "deck"}, {"t": "Welche Transformation will ich ermöglichen?", "q": "deck"}, {"t": "Schreib dein WHY in einem Satz. Warum tust du, was du tust, und warum jetzt?", "q": "abgeleitet"}], "uebungen": ["WHY-Satz in einem Satz formulieren und laut lesen", "Fünfmal 'Warum?' hintereinander zu deinem wichtigsten Ziel beantworten", "Den WHY-Satz einer vertrauten Person vorlesen und Reaktion notieren", "Purpose-Articulation: WHY auf eine halbe Seite ausformulieren"], "ergebnis": "WHY-Satz", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m03", "saeule": "vision", "woche": 3, "titel": "Life Architecture", "titel_en": "Life Architecture", "kern": "Die Gesamtheit des gewünschten Lebens entwerfen: beruflich, persönlich, in Beziehungen, körperlich, geistig. Integration statt Aufteilung.", "fragen": [{"t": "Wie sollen meine Tage aussehen? Wie viel Platz hat mein Tagesgeschäft ({alltag}), wie viel das übrige Leben?", "q": "deck"}, {"t": "Was bedeutet Freiheit für mich?", "q": "deck"}, {"t": "Wie ist mein Verhältnis zu Zeit, Energie und Ressourcen?", "q": "deck"}], "uebungen": ["Idealen Wochenablauf in einer Tabelle entwerfen (Arbeit, Familie, Körper, Ruhe)", "Fünf Lebensbereiche mit 1 bis 10 bewerten und den größten Abstand markieren", "Eine Regel festlegen, die {firma} dem Leben unterordnet, nicht umgekehrt"], "ergebnis": "Lebens- und Business-Architektur (Teil des persönlichen Vision-Dokuments)", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m04", "saeule": "vision", "woche": 4, "titel": "Values & Alignment", "titel_en": "Values & Alignment", "kern": "Kernwerte klären und jede Entscheidung, jedes Angebot, jede Handlung daran prüfen. Authentizität wird Strategie.", "fragen": [{"t": "Woran messe ich echten Erfolg?", "q": "deck"}, {"t": "Welchen Welleneffekt will ich erzeugen?", "q": "deck"}, {"t": "Wie soll die Welt anders sein, weil es mich gab?", "q": "deck"}, {"t": "Welche fünf Werte müssen in jeder Entscheidung bei {firmaD} sichtbar sein?", "q": "abgeleitet"}, {"t": "Welche laufende Entscheidung oder welches Angebot von {firmaD} widerspricht diesen Werten?", "q": "abgeleitet"}], "uebungen": ["Werte-Top-5 festlegen", "Drei aktuelle Entscheidungen gegen die Werte prüfen und das Ergebnis notieren", "Nordstern-Satz formulieren (Vision, Werte, Wirkung in 3 Sätzen)", "Persönliches Vision-Dokument (1–2 Seiten) fertigstellen"], "ergebnis": "Persönliches Vision-Dokument (Nordstern)", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m05", "saeule": "education", "woche": 5, "titel": "Deep Listening", "titel_en": "Deep Listening", "kern": "Wissen, wen du wirklich bedienst: nicht Demografie, sondern Psychologie. Schmerz nicht als Verkaufstaktik, sondern als Tür zu echtem Dienst.", "fragen": [{"t": "Was bewegt {kunden} wirklich, jenseits der offiziellen Anfrage?", "q": "abgeleitet"}, {"t": "Welcher Schmerz bringt {kunden} dazu, Hilfe zu suchen, und wie sprechen sie selbst darüber?", "q": "abgeleitet"}, {"t": "Wo bin ich bisher von meinen Annahmen über {kunden} ausgegangen, statt zuzuhören?", "q": "abgeleitet"}], "uebungen": ["Mit drei {kundenD} je ein 30-Minuten-Gespräch führen (nur Fragen, kein Verkauf)", "Wörtliche Zitate sammeln: wie beschreiben {kunden} das Problem?", "Zielgruppen-Psychologie auf einer Seite zusammenfassen"], "ergebnis": "Zielgruppen-Verständnis (Tiefenprofil)", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m06", "saeule": "education", "woche": 6, "titel": "Value Creation Mastery", "titel_en": "Value Creation Mastery", "kern": "Die Architektur von Transformation verstehen. Angebote entwerfen, die unverhältnismäßig viel Wert schaffen: nicht billiger, sondern mehr liefern.", "fragen": [{"t": "Welche Veränderung erleben {kunden} nach der Zusammenarbeit mit {firmaD}? Was ist anders als vorher?", "q": "abgeleitet"}, {"t": "Wo liefere ich schon mehr, als ich berechne, und wo berechne ich nur Aufwand statt Wirkung?", "q": "abgeleitet"}, {"t": "Wie wird aus meinem Angebot ({leistung}) ein Ergebnis, das {kunden} direkt spüren (Transformation als Produkt)?", "q": "abgeleitet"}], "uebungen": ["Vorher/Nachher-Beschreibung für das Kernangebot schreiben", "Wertarchitektur skizzieren: Kernleistung, Zusatznutzen, Garantie/Absicherung", "Kernangebot (Core Offering) in drei Sätzen beschreiben"], "ergebnis": "Entwurf des Kernangebots (Core Offering)", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m07", "saeule": "education", "woche": 7, "titel": "Framework Development", "titel_en": "Framework Development", "kern": "Die eigene Methodik festhalten. Jeder Meister hat ein System; hier definierst du den proprietären Weg, den du andere führst.", "fragen": [{"t": "Welche Schritte gehe ich immer, wenn ich mein Angebot ({leistung}) erbringe, und in welcher Reihenfolge?", "q": "abgeleitet"}, {"t": "Was ist an meinem Vorgehen unverwechselbar, was macht kein Wettbewerber so?", "q": "abgeleitet"}, {"t": "Wie nenne ich meinen Weg, und wie erkläre ich ihn {kundenD} in drei Schritten?", "q": "abgeleitet"}], "uebungen": ["Das eigene Vorgehen in 3 bis 7 Schritte zerlegen und benennen", "Für jeden Schritt festhalten: Ziel, Methode, Ergebnis", "Signature-Ansatz auf einer Seite visualisieren (Skizze oder Tabelle)"], "ergebnis": "Eigenes Framework / Signature-System", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m08", "saeule": "education", "woche": 8, "titel": "Positioning & Clarity", "titel_en": "Positioning & Clarity", "kern": "Klären, wem du dienst, was du lieferst und warum es wichtig ist, so, dass es tief resoniert. Eigene Stimme finden, den Platz im Markt beanspruchen.", "fragen": [{"t": "Wem diene ich, und wem ausdrücklich nicht?", "q": "abgeleitet"}, {"t": "Was liefert {firma}, und warum ist das für {kunden} wichtig?", "q": "abgeleitet"}, {"t": "Wie erkläre ich mein Angebot ({leistung}) so, dass es sofort verstanden wird?", "q": "abgeleitet"}], "uebungen": ["Positionierungssatz formulieren: Für wen, welches Problem, welches Ergebnis, wodurch anders", "Ausschlusskriterien festlegen (für wen ist das Angebot nicht)", "Positionierung drei Menschen aus der Zielgruppe vorlesen und Verständlichkeit prüfen"], "ergebnis": "Positionierung und Kernbotschaft", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m09", "saeule": "mission", "woche": 9, "titel": "Strategic Communication", "titel_en": "Strategic Communication", "kern": "Deine Wahrheit so teilen, dass sie resoniert. Authentische Botschaften: Einladung statt Überredung.", "fragen": [{"t": "Was ist die eine Botschaft, die {kunden} von {firmaD} hören sollen?", "q": "abgeleitet"}, {"t": "Wo klinge ich nach Werbung statt nach Wahrheit, und wie würde ich es als Einladung sagen?", "q": "abgeleitet"}, {"t": "Welche Kanäle passen zu {kundenD} und zu meinem Alltag?", "q": "abgeleitet"}], "uebungen": ["Kernbotschaft in drei Formaten schreiben (ein Satz, ein Absatz, ein Gespräch)", "Drei Beiträge oder Texte entwerfen, die einladen statt überreden", "Kommunikationsplan für vier Wochen: Kanal, Rhythmus, Thema"], "ergebnis": "Kommunikationsplan und authentische Botschaften", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m10", "saeule": "mission", "woche": 10, "titel": "System Design", "titel_en": "System Design", "kern": "Infrastruktur für nachhaltige Lieferung aufbauen: Prozesse, die mitwachsen, ohne Qualität und Integrität zu opfern. Das 'Betriebssystem' des Geschäfts.", "fragen": [{"t": "Welche Abläufe in {firmaD} hängen heute an einer Person oder an Erinnerung statt an einem System?", "q": "abgeleitet"}, {"t": "Welcher wiederkehrende Ablauf im Tagesgeschäft ({alltag}) kostet am meisten Energie und lässt sich standardisieren?", "q": "abgeleitet"}, {"t": "Wie sieht Wachstum aus, das {teamP} trägt statt auslaugt?", "q": "abgeleitet"}], "uebungen": ["Die fünf wichtigsten wiederkehrenden Abläufe auflisten und je einen Verantwortlichen festlegen", "Einen Ablauf als Checkliste dokumentieren (Auslöser, Schritte, Ergebnis)", "Wochenrhythmus festlegen: Planung, Umsetzung, Rückblick", "Engpass-Liste: Was würde bei Ausfall für zwei Wochen zusammenbrechen?"], "ergebnis": "Betriebssystem: dokumentierte Kernabläufe und Rhythmus", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m11", "saeule": "mission", "woche": 11, "titel": "Launch Architecture", "titel_en": "Launch Architecture", "kern": "Strategische Einführung in den Markt: Nachfrage durch Wert statt durch Hype, Momentum bewusst aufbauen.", "fragen": [{"t": "Wer sind die ersten {kunden}, die ich konkret anspreche, und warum genau diese?", "q": "abgeleitet"}, {"t": "Wodurch entsteht Nachfrage nach meinem Angebot ({leistung}) aus Wert und Ergebnissen statt aus Lautstärke?", "q": "abgeleitet"}, {"t": "Was muss in den ersten 30 Tagen nach dem Start passiert sein, damit ich von einem Erfolg spreche?", "q": "abgeleitet"}], "uebungen": ["Liste der ersten 10 konkreten Ansprechpartner erstellen", "Launch-Plan mit Meilensteinen für 30 Tage skizzieren", "Einen ersten Pilot oder Probeauftrag mit einem Wunschkunden vereinbaren", "Messgrößen festlegen (zum Beispiel Gespräche, Angebote, Abschlüsse)"], "ergebnis": "Launch-Plan (Strategic Blueprint, Teil 1)", "herkunft": "VIVA-Framework, Robin Brandt"}, {"id": "m12", "saeule": "mission", "woche": 12, "titel": "Integration & Continuation", "titel_en": "Integration & Continuation", "kern": "Die Reise zusammenführen, nächste Schritte klären, das persönliche Blueprint für fortlaufendes Wachstum schaffen.", "fragen": [{"t": "Was hat sich in 90 Tagen bei mir und in {firmaD} verändert?", "q": "abgeleitet"}, {"t": "Was will ich in den kommenden Monaten verkörpern und leben (Integration)?", "q": "abgeleitet"}, {"t": "Wer begleitet mich weiter, und wie bleibt der Austausch lebendig (Community)?", "q": "abgeleitet"}], "uebungen": ["Rückblick: drei größte Veränderungen und eine offene Frage notieren", "Strategic Blueprint abschließen: nächste 90 Tage mit Meilensteinen", "Rhythmus für Integration festlegen (wöchentlicher Check-in)", "Community-Aktivierung: drei Personen zur gemeinsamen Weiterarbeit einladen"], "ergebnis": "Strategic Blueprint und Integrationsplan", "herkunft": "VIVA-Framework, Robin Brandt"}], "rahmen": {"klarheitscheck": {"herkunft": "VIVA-Framework, Robin Brandt", "skala": "1 = trifft gar nicht zu · 5 = trifft voll zu", "items": [{"saeule": "vision", "t": "Ich kann in zwei Sätzen sagen, warum ich tue, was ich tue (mein WHY)."}, {"saeule": "vision", "t": "Meine Arbeit passt zu dem Leben, das ich insgesamt führen möchte."}, {"saeule": "vision", "t": "Ich kenne meine wichtigsten Werte und treffe Entscheidungen danach."}, {"saeule": "vision", "t": "Ich baue, was mich wirklich ruft, nicht was andere erwarten."}, {"saeule": "education", "t": "Ich verstehe, wen ich bediene, und was diese Menschen wirklich bewegt."}, {"saeule": "education", "t": "Mein Angebot löst ein echtes Problem und schafft klaren Mehrwert."}, {"saeule": "education", "t": "Ich habe eine eigene Methode oder einen eigenen Weg, den ich anderen zeige."}, {"saeule": "education", "t": "Ich kann mein Angebot so erklären, dass es sofort verstanden wird."}, {"saeule": "mission", "t": "Ich trete nach außen klar und selbstbewusst auf, statt zu 'jagen'."}, {"saeule": "mission", "t": "Ich habe Abläufe und Systeme, die mich tragen statt auslaugen."}, {"saeule": "mission", "t": "Ich setze regelmäßig um, statt nur zu planen."}, {"saeule": "mission", "t": "Mein Business dient meinem Leben, nicht umgekehrt."}]}, "ritual": {"titel": "5-Minuten-Ritual", "herkunft": "VIVA-Framework, Robin Brandt", "schritte": [{"id": "morgens", "wann": "Morgens", "t": "WHY und Mission laut lesen."}, {"id": "mittags", "wann": "Mittags", "t": "Vision anschauen und fühlen."}, {"id": "abends", "wann": "Abends", "t": "Schreiben: 'Heute war stark, weil …'"}]}, "daily3": {"titel": "Daily 3", "herkunft": "VIVA-Framework, Robin Brandt", "hinweis": "Drei konkrete Schritte, die heute oder diese Woche zählen."}, "scripting": {"titel": "Scripting (Vergangenheitsform)", "herkunft": "VIVA-Framework, Robin Brandt", "hinweis": "Schreibe, als wäre es schon geschehen: 'Ich habe …'"}, "commitment": {"titel": "Dein VIVA Commitment", "text": "Ich, {name}, committe mich zu Vision In Vivid Action für dieses Kapitel.", "herkunft": "VIVA-Framework, Robin Brandt"}, "prinzipien": [{"t": "Alignment Over Achievement", "d": "Erfolg, der dich dazu bringt, dich selbst aufzugeben, ist kein Erfolg."}, {"t": "Depth Over Speed", "d": "Schnelle Lösungen bringen kurzfristige Ergebnisse, tiefe Arbeit bleibende."}, {"t": "Integration Over Information", "d": "Du brauchst nicht mehr Wissen, sondern Verkörperung dessen, was du weißt."}, {"t": "Authenticity Over Performance", "d": "Die Welt hat genug Menschen, die Rollen spielen."}, {"t": "Sustainability Over Scale", "d": "Wachstum, das dich ausbrennt, ist kein Wachstum."}], "methodik": [{"t": "Socratic Inquiry", "d": "Fragen statt Antworten: Was du selbst entdeckst, bleibt."}, {"t": "Experiential Learning", "d": "Jedes Konzept mit Praxis verbinden."}, {"t": "Reflective Practice", "d": "Reflexion in jeder Woche einplanen."}, {"t": "Peer Learning", "d": "Die Gruppe als Spiegel nutzen."}]}}, "training": {"hinweis": "Handgeschriebene Trainingsbeispiele (Entwurf, klein). Sie bestimmen, was der Klassifikator erkennen kann. Neue Branchen = neue Beispielsätze ergänzen.", "branchen": [{"id": "kaelte", "name": "Kältetechnik & Klima", "vocab": {"firma": "mein Kältetechnik-Betrieb", "firmaD": "meinem Kältetechnik-Betrieb", "kunden": "Betreiber und Auftraggeber", "kundenD": "Betreibern und Auftraggebern", "leistung": "Montage, Wartung, Notdienst", "alltag": "Baustelle, Notdienst, Büro", "team": "Monteure, Büro"}, "hinweise": {"vision": ["Welche Rolle sollen Montage, Wartung und Notdienst in deinem Leben spielen, und welche nicht mehr?"], "education": ["Trenne Neuanlage, Wartungsvertrag und Notdienst: Was ist jeweils das Ergebnis für den Betreiber (Ausfallsicherheit, planbare Kosten)?"], "mission": ["Wiederkehrende Abläufe wie Wartungsplanung, Angebot, Einsatzplanung und Dokumentation sind klassische Kandidaten für ein Betriebssystem."]}, "train": ["Wir sind ein Kältetechnik Betrieb und bauen Kälteanlagen und Klimaanlagen ein", "Kälteanlagenbauer mit Wartungsverträgen für Supermärkte und Gastronomie Kühlräume", "Wir montieren Klimaanlagen, Wärmepumpen und Kühlzellen und haben einen Notdienst", "Kältemittel Dokumentation Dichtheitsprüfung und Wartung von Kälteanlagen bei Gewerbekunden", "Unsere Monteure sind ständig auf Baustellen für Kühltheken Tiefkühlung und Klimatisierung", "Fachkräftemangel bei Kälteanlagenbauern und Mechatronikern für Kälte und Klimatechnik", "Kaelte Klima Lueftung Betrieb mit Servicetechnikern und Bereitschaftsdienst am Wochenende", "Industriekälte Kühlhäuser Verdichter Verflüssiger und Instandhaltung von Kühlsystemen", "Wir planen Kühlraum Neubau und Serviceeinsätze bei Metzgereien Bäckereien und Hotels", "Kältetechniker Meisterbetrieb Anlagenwartung Störungsbeseitigung und Inbetriebnahme", "Kühlstellen Kühlmöbel Tiefkühlzellen und Klimaanlagen für Gewerbekunden im Raum Heidelberg", "Wir bieten Kälteservice Klimaservice Inbetriebnahme und Reparatur von Kälte- und Klimaanlagen", "Unser Betrieb für Kälte und Klima sucht Servicemonteure und Kälteanlagenbauer", "Kältetechnik Unternehmen mit Notdienst Wartungsverträgen und Anlagenbau für Lebensmittelhandel", "Wir installieren und warten Kaltwassersätze Kühlaggregate und Wärmepumpen"]}, {"id": "coach", "name": "Coaching, Beratung & Training", "vocab": {"firma": "mein Coaching-Business", "firmaD": "meinem Coaching-Business", "kunden": "Klienten", "kundenD": "Klienten", "leistung": "Sessions, Programme, Gruppen", "alltag": "Sessions, Content, Organisation", "team": "Partner, Assistenz"}, "hinweise": {"vision": ["Wende die Fragen zuerst auf dich selbst an: Das Framework funktioniert nur, wenn du es selbst lebst."], "education": ["Dein Programm, deine Methode und dein Ergebnis müssen für Klienten in einem Satz erklärbar sein."], "mission": ["Ein Betriebssystem für dein Coaching: Anfrage, Erstgespräch, Vertrag, Sessions, Nachbetreuung, Feedback als feste Abläufe."]}, "train": ["Ich bin Coach und möchte ein Betriebssystem für mein Coaching Business aufbauen", "Als Business Coach begleite ich Selbstständige und Gründer in Einzelsessions und Gruppenprogrammen", "Ich biete Life Coaching Mentoring und Workshops an und suche Struktur für meine Klienten", "Mein Coaching Programm hat keine klare Methode und die Klienten kommen nur über Empfehlungen", "Trainerin für Persönlichkeitsentwicklung mit Online Kursen Webinaren und Mentoring", "Beraterin Unternehmensberatung Selbstständig mit Workshops und Klientenbegleitung", "Ich begleite Menschen in Transformation und möchte meine Coachingmethode als Programm verpacken", "Systemischer Coach mit Gruppenformaten Retreats und Klienten Check ins zwischen den Sessions", "Ich will mein Coaching skalieren mit Programmen Community und festen Abläufen für Klienten", "Freiberuflicher Berater Trainer und Moderator mit Seminaren und Einzelcoaching", "Ich arbeite als Mentorin und Coach mit Einzelcoaching Gruppencoaching und Online Programmen", "Ich bin Coachin für Persönlichkeit Karriere und Business und will meine Angebote ordnen", "Coaching Praxis Klienten Sessions Programm Preise und Positionierung als Coach", "Als Berater und Coach begleite ich Menschen und möchte mein Business Betriebssystem bauen", "Ich leite Seminare Workshops und Coachings und habe zu wenig Struktur für Klienten und Buchung"]}, {"id": "handwerk", "name": "Handwerk & Bau (allgemein)", "vocab": {"firma": "mein Handwerksbetrieb", "firmaD": "meinem Handwerksbetrieb", "kunden": "Auftraggeber und Bauherren", "kundenD": "Auftraggebern und Bauherren", "leistung": "Planung, Ausführung, Service", "alltag": "Baustelle, Büro", "team": "Gesellen, Azubis"}, "hinweise": {"vision": ["Wie viel Baustelle und wie viel Führung willst du in fünf Jahren selbst machen?"], "education": ["Was unterscheidet deine Ausführung von der des Wettbewerbs, jenseits des Preises?"], "mission": ["Angebot, Terminplanung, Baustellenorganisation und Abnahme als dokumentierte Standardabläufe."]}, "train": ["Wir sind ein Elektrobetrieb mit Gesellen und Auszubildenden auf Baustellen", "Sanitär Heizung Handwerksbetrieb mit Kundendienst und Neubauaufträgen", "Tischlerei Schreinerei Meisterbetrieb mit Küchenbau und Innenausbau", "Dachdecker Maler Trockenbau Betrieb mit Angebotserstellung und Bauleitung", "Fachkräftemangel im Handwerk und Nachwuchs finden für unsere Mitarbeiter auf der Baustelle", "Bauunternehmen Handwerker Aufträge Termine Baustellen Material und Subunternehmer koordinieren", "Meisterbetrieb übergeben Nachfolge Betrieb Gesellen Lehrlinge und Werkstatt", "Montage Reparatur Sanierung und Ausbau für Privatkunden und Hausverwaltungen", "Garten Landschaftsbau Fliesenleger Metallbau Betrieb mit Aufträgen im Frühjahr", "Angebote schreiben Aufmaß Abrechnung und Baustellenplanung kosten zu viel Zeit im Betrieb", "Wir sind ein kleiner Handwerksbetrieb mit fünf Mitarbeitern und Aufträgen von Privatkunden", "Installateur Betrieb Heizungsbau Badsanierung und Wartung bei Kunden", "Zimmerei Holzbau Dachstuhl Montage Gesellen und Auftragsplanung", "Wir sind ein Meisterbetrieb für Elektroinstallation und suchen Monteure und Auszubildende", "Kfz Werkstatt Karosserie Lackierung Mechaniker Werkstattauslastung und Termine"]}, {"id": "gastro", "name": "Gastronomie & Hotellerie", "vocab": {"firma": "mein Haus", "firmaD": "meinem Haus", "kunden": "Gäste", "kundenD": "Gästen", "leistung": "Küche, Service, Gästebetreuung", "alltag": "Küche, Service, Verwaltung", "team": "Küche, Service"}, "hinweise": {"vision": ["Für welches Gästeerlebnis willst du stehen, und was kostet es dich?"], "education": ["Was bleibt Gästen von deinem Haus im Gedächtnis, jenseits von Speisekarte und Preis?"], "mission": ["Dienstplan, Einkauf, Reservierung und Qualitätssicherung als feste Abläufe, nicht als Chefsache."]}, "train": ["Ich betreibe ein Restaurant mit Küche Service und Reservierungen", "Hotel Gästezimmer Frühstück Rezeption und Housekeeping im Familienbetrieb", "Café Bar Catering Eventlocation mit Dienstplan Personal und Gästen", "Personalmangel in der Gastronomie Köche und Servicekräfte finden und halten", "Speisekarte Wareneinsatz Einkauf Lieferanten und Auslastung am Abend und Wochenende", "Pension Ferienwohnung Gastgeber Buchungen Bewertungen Saison und Gäste", "Wir führen ein Bistro mit Mittagstisch Küchenteam und Stammgästen", "Gastgewerbe Betrieb Öffnungszeiten Hygiene Schichtplan Gästezufriedenheit", "Ich leite ein Hotel mit Restaurant Küche Service und Gästebetreuung", "Unser Gasthaus hat Küche Service Reservierungen Stammgäste und Saisonbetrieb", "Eventgastronomie Catering Küche Servicepersonal Veranstaltungen und Gäste", "Restaurantbetreiber Speisekarte Küchenchef Wareneinsatz Personal und Gäste Auslastung", "Ich betreibe eine Bar mit Getränken Gästen Barkeepern und Öffnungszeiten"]}, {"id": "agentur", "name": "Agentur, Medien & Kreativwirtschaft", "vocab": {"firma": "meine Agentur", "firmaD": "meiner Agentur", "kunden": "Auftraggeber", "kundenD": "Auftraggebern", "leistung": "Briefing, Produktion, Postproduktion", "alltag": "Briefing, Produktion, Abrechnung", "team": "Kreative, Freelancer"}, "hinweise": {"vision": ["Welche Art von Projekten bringt dich zum Leben, und welche zehrt?"], "education": ["Verkaufst du Stunden oder ein Ergebnis? Wie sieht dein Ergebnis-Paket aus?"], "mission": ["Briefing, Angebot, Produktion, Freigabe und Abrechnung als wiederholbarer Projektablauf."]}, "train": ["Wir sind eine Marketing Agentur für Social Media Content und Kampagnen", "Filmproduktion Videoproduktion Fotografie und Postproduktion für Unternehmenskunden", "Grafikdesign Branding Webdesign Studio mit Freelancern und Projektkunden", "Kreativteam Projekte Briefing Angebot Produktion Freigabe Abrechnung und Kundenbetreuung", "Medienproduktion Serien Musikvideos Dokumentationen und Social Media Formate", "Werbeagentur Texter Designer Kampagne Pitch und Kunden Retainer", "Content Creator Influencer Marketing Redaktion Reichweite Reels und Sponsoring", "Freelancer Kreativbranche Auftragslage schwankt und Preise verhandeln mit Kunden", "Wir sind ein Medienproduktionsunternehmen für Video Foto Storyboard und Social Content", "Kommunikationsagentur Kreativstudio Marketing Projekte Kunden Briefing Produktion", "Designbüro Webdesign Branding Logo Gestaltung Aufträge und Freelancer", "Wir produzieren Filme Werbespots Social Media Videos und betreuen Kunden bei Kampagnen", "Content Agentur Redaktion Social Media Management Reichweite und Kundenprojekte"]}, {"id": "gesundheit", "name": "Gesundheit, Praxis & Pflege", "vocab": {"firma": "meine Praxis", "firmaD": "meiner Praxis", "kunden": "Patienten und Klienten", "kundenD": "Patienten und Klienten", "leistung": "Behandlung, Betreuung, Beratung", "alltag": "Behandlung, Dokumentation, Organisation", "team": "Praxisteam"}, "hinweise": {"vision": ["Wie viel Behandlung und wie viel Praxisführung willst du künftig machen?"], "education": ["Was ist das erlebbare Ergebnis deiner Behandlung für Patienten, ohne Heilversprechen?"], "mission": ["Terminvergabe, Dokumentation, Abrechnung und Teamübergaben als feste, entlastende Abläufe."]}, "train": ["Ich führe eine Physiotherapie Praxis mit Terminen Patienten und Abrechnung", "Ambulanter Pflegedienst Pflegekräfte Dienstplan Dokumentation und Angehörige", "Heilpraktiker Osteopathie Massage Praxis mit Behandlungen und Patientenstamm", "Zahnarztpraxis Arztpraxis Praxisteam Terminorganisation und Patientenzufriedenheit", "Psychotherapie Praxis Gesundheit Prävention Klienten Sitzungen und Wartezeiten", "Pflegeeinrichtung Pflegepersonal Fachkräftemangel Qualität und Dokumentationsaufwand", "Ergotherapie Logopädie Therapeutin mit eigener Praxis und Warteliste", "Apotheke Gesundheitsberatung Ernährungsberatung Fitnessstudio Gesundheitscoaching Kunden", "Wir sind eine Praxis für Physiotherapie und Rehabilitation mit Behandlungsterminen", "Pflegedienst Pflegekräfte Touren Dokumentation Patienten und Angehörige", "Ich arbeite als Heilpraktikerin Therapeutin mit Behandlungen und Patienten", "Arztpraxis Medizinische Fachangestellte Patiententermine Abrechnung und Wartezimmer", "Pflegeheim Altenpflege Pflegefachkräfte Bewohner Qualität und Dienstplanung"]}, {"id": "it", "name": "IT, Software & Technologie", "vocab": {"firma": "mein IT-Unternehmen", "firmaD": "meinem IT-Unternehmen", "kunden": "Kunden und Nutzer", "kundenD": "Kunden und Nutzern", "leistung": "Entwicklung, Support, Beratung", "alltag": "Entwicklung, Support, Kundenkommunikation", "team": "Entwickler, Support"}, "hinweise": {"vision": ["Welches Problem soll dein Produkt oder deine Dienstleistung lösen, wenn alles gut läuft?"], "education": ["Wen genau bedient dein Produkt, und welches Ergebnis (nicht welches Feature) liefert es?"], "mission": ["Releases, Support, Onboarding und Abrechnung als dokumentierte Prozesse mit klaren Verantwortlichen."]}, "train": ["Wir entwickeln Software Apps und Webanwendungen für Unternehmenskunden", "IT Dienstleister Systemhaus Support Netzwerk Cloud und Managed Services", "Startup SaaS Produkt Entwickler Roadmap Nutzer Wachstum und Investoren", "Softwareentwicklung Agile Sprints Code Deployment und technische Schulden im Team", "IT Security Beratung Datenschutz Server Administration und Kundenprojekte", "Freelance Entwickler Webentwicklung Programmierung Kunden und Projekte", "Künstliche Intelligenz Daten Automatisierung Tools bauen und Prozesse digitalisieren", "Digitalisierung Software Implementierung ERP CRM Schnittstellen und Schulung", "Wir sind eine Softwarefirma mit Entwicklern Produktmanagement und Kundensupport", "Webagentur Programmierer Frontend Backend Hosting Wartung und Kundenprojekte", "IT Beratung Softwarearchitektur Cloud Migration DevOps und Projektteams", "Wir betreiben ein SaaS Startup mit App Nutzerwachstum Support und Roadmap", "Systemadministration Netzwerke Server Helpdesk und IT Support für Mittelstand Kunden"]}, {"id": "verein", "name": "Verein, NGO & Stiftung", "vocab": {"firma": "meine Organisation", "firmaD": "meiner Organisation", "kunden": "Mitglieder und Zielgruppen", "kundenD": "Mitgliedern und Zielgruppen", "leistung": "Angebote, Projekte, Veranstaltungen", "alltag": "Ehrenamt, Projekte, Verwaltung", "team": "Vorstand, Ehrenamtliche"}, "hinweise": {"vision": ["Wofür steht die Organisation in zehn Jahren, und was hat der Vorstand dafür aufgegeben?"], "education": ["Wen erreicht ihr wirklich, und welche Veränderung entsteht dort durch eure Arbeit?"], "mission": ["Aufgabenverteilung im Ehrenamt, Förderanträge, Mitgliederkommunikation und Nachfolge im Vorstand als feste Abläufe."]}, "train": ["Wir sind ein gemeinnütziger Verein mit Vorstand Mitgliedern und Ehrenamtlichen", "Stiftung Förderanträge Projekte Spenden und Kooperationen im gemeinnützigen Bereich", "NGO Non Profit Organisation Jugendarbeit Bildung Integration und Fördermittel", "Ehrenamtliche finden Vorstand Nachfolge Mitgliederbindung und Vereinsarbeit", "Kulturverein Sportverein Förderverein Veranstaltungen Mitgliederversammlung und Satzung", "Genossenschaft Initiative Bürgerprojekt Gemeinwohl Engagement und Förderprogramme", "gGmbH Gemeinnützigkeit Projektförderung Zuwendungen Verwendungsnachweis und Wirkung", "Verband Netzwerk Zivilgesellschaft Engagement Freiwillige und Öffentlichkeitsarbeit", "Unser Verein hat Vorstand Mitglieder Ehrenamt Veranstaltungen und Fördermittel", "Wir sind eine gemeinnützige Organisation mit Projekten Spenden und Freiwilligen", "Förderverein Kulturinitiative Projektarbeit Zuschüsse Antrag Verwendungsnachweis", "Ich bin im Vorstand eines Vereins und suche Nachfolge und aktive Mitglieder", "Stiftung gemeinnützig Stipendien Förderung Antragsteller und Wirkungsmessung"]}, {"id": "handel", "name": "Handel & E-Commerce", "vocab": {"firma": "mein Handelsunternehmen", "firmaD": "meinem Handelsunternehmen", "kunden": "Käufer und Stammkunden", "kundenD": "Käufern und Stammkunden", "leistung": "Einkauf, Verkauf, Versand", "alltag": "Einkauf, Verkauf, Logistik", "team": "Verkauf, Lager"}, "hinweise": {"vision": ["Welches Sortiment und welche Kundenbeziehung machen dich in fünf Jahren stolz?"], "education": ["Warum kaufen Kunden bei dir und nicht beim billigsten Anbieter?"], "mission": ["Einkauf, Bestand, Versand und Retouren als dokumentierte, wiederholbare Abläufe."]}, "train": ["Ich verkaufe Produkte im Onlineshop und über Marktplätze mit Versand und Retouren", "Einzelhandel Ladengeschäft Sortiment Einkauf Lager und Stammkunden", "Großhandel Händler Lieferanten Preise Margen und Lagerbestand", "E Commerce Shop Marketing Werbeanzeigen Conversion Warenkorb und Kundenservice", "Boutique Fachgeschäft Verkäuferinnen Sortimentsplanung und Kundenbindung", "Dropshipping Amazon Shopify Produkte Lieferzeiten Bewertungen und Retouren", "Hersteller Vertrieb Handelsvertretung Produktpalette Händlernetz und Preisverhandlungen", "Kleines Unternehmen verkauft handgemachte Produkte Manufaktur Etsy und Märkte", "Ich betreibe einen Onlineshop mit eigenen Produkten Versand Marketing und Kundenservice", "Wir sind ein Fachhändler mit Ladengeschäft Sortiment Einkauf Verkauf und Lager", "Handelsunternehmen Warenwirtschaft Lieferanten Marge Einkauf Logistik und Retouren", "Shop Betreiber Produktfotos Preisgestaltung Werbung Bestellungen und Reklamationen", "Hersteller und Händler für Konsumgüter Vertrieb Handelspartner und Messen"]}], "bedarf": {"hinweis": "Je Modul einige Beispielsätze in der Sprache der Nutzer. Der Klassifikator schätzt, welcher Satz-Typ zur Freitext-Beschreibung des Engpasses passt.", "klassen": {"m01": ["Ich weiß nicht, wo ich gerade wirklich stehe und was ich ändern will", "Ich brauche eine ehrliche Bestandsaufnahme und einen Neustart", "Alles läuft irgendwie, aber ich spüre, dass etwas nicht stimmt", "Ich stehe an einem Wendepunkt und will innehalten und sortieren", "Ich möchte erst einmal verstehen, wo ich eigentlich stehe", "Nach vielen Jahren will ich innehalten und eine Bilanz ziehen", "Ich spüre, dass sich etwas ändern muss, weiß aber nicht was", "Wir brauchen eine ehrliche Analyse der aktuellen Lage und einen Neuanfang", "Ich fühle mich festgefahren und möchte meine Situation neu betrachten"], "m02": ["Ich weiß nicht mehr, warum ich das eigentlich mache", "Mir fehlt der tiefere Sinn und die Motivation für meine Arbeit", "Ich suche meinen Antrieb und mein Warum", "Ich baue etwas auf, das sich nicht mehr nach meiner Berufung anfühlt", "Ich frage mich, wofür ich das alles tue", "Die Begeisterung ist weg und ich suche meinen Sinn und Zweck", "Mir fehlt die Motivation, weil mir das Warum fehlt", "Ich möchte wieder spüren, was mich antreibt und warum ich gestartet bin", "Ich will meine Berufung und meinen Antrieb finden"], "m03": ["Die Arbeit frisst mein ganzes Leben und ich habe keine Balance mehr", "Ich möchte mein Leben und meinen Beruf besser verbinden und mehr Freiheit haben", "Zu wenig Zeit für Familie und mich, ständig Überlastung und Stress", "Ich will meine Tage und Wochen neu strukturieren und Energie zurückgewinnen", "Ich arbeite zu viel und habe zu wenig Freizeit", "Beruf und Privatleben sind nicht im Gleichgewicht, ich fühle mich erschöpft", "Ich möchte meine Zeit und Energie besser einteilen und mehr Freiheit gewinnen", "Ich suche ein Leben, in dem Arbeit Familie und Gesundheit zusammenpassen", "Stress, Überlastung und kaum Erholung bestimmen meine Woche"], "m04": ["Meine Entscheidungen passen nicht zu meinen Werten", "Ich nehme Aufträge an, die sich falsch anfühlen und will mehr Haltung zeigen", "Ich brauche Orientierung und klare Prinzipien für Entscheidungen", "Ich will wissen, was Erfolg für mich wirklich bedeutet und welche Wirkung ich haben will", "Ich treffe oft Entscheidungen, die nicht zu meinen Werten passen", "Ich möchte wissen, was mir wirklich wichtig ist und danach handeln", "Ich nehme Kunden an, die nicht zu meinen Überzeugungen passen", "Mir fehlen klare Prinzipien und Haltung für schwierige Entscheidungen", "Ich will wissen, welche Wirkung ich in der Welt haben möchte"], "m05": ["Ich kenne meine Kunden zu wenig und weiß nicht, was sie wirklich brauchen", "Wir wissen nicht genau, wer unsere Zielgruppe ist und was sie bewegt", "Kunden springen ab und ich verstehe nicht warum", "Ich möchte besser zuhören und die Probleme meiner Klienten tiefer verstehen", "Ich weiß nicht genug über meine Zielgruppe und ihre Bedürfnisse", "Wir verstehen nicht, warum Interessenten nicht kaufen und Kunden wegbleiben", "Ich möchte meinen Kunden besser zuhören und ihre Probleme erkennen", "Wir kennen den wahren Schmerz unserer Kunden nicht", "Ich kenne meine Kunden nicht gut genug und rate bei ihren Wünschen"], "m06": ["Mein Angebot ist austauschbar und ich stehe unter Preisdruck", "Kunden vergleichen nur den Preis und sehen den Mehrwert nicht", "Ich arbeite viel, verdiene aber zu wenig und liefere mehr als ich berechne", "Ich will ein Angebot entwickeln, das echten Wert und messbares Ergebnis schafft", "Ich werde nur über den Preis verglichen und verdiene zu wenig", "Mein Angebot hebt sich nicht ab und ist austauschbar", "Ich liefere viel Mehrwert, aber berechne nur Stunden und Aufwand", "Ich möchte ein Angebot schaffen, das einen echten Unterschied macht und einen höheren Preis rechtfertigt", "Unsere Leistung ist gut, aber der Nutzen für den Kunden wird nicht sichtbar"], "m07": ["Meine Methode steckt nur in meinem Kopf und ist nicht dokumentiert", "Ich will ein eigenes Konzept oder Programm aus meiner Erfahrung entwickeln", "Jeder Auftrag läuft anders ab und es gibt keinen festen Ablauf oder Standard", "Ich möchte mein Wissen in ein System und eine wiederholbare Methode bringen", "Meine Arbeitsweise ist nicht aufgeschrieben und läuft nur über mein Wissen", "Ich will aus meiner Erfahrung eine eigene Methode und ein Konzept entwickeln", "Jeder Auftrag wird anders gemacht und es gibt keinen Standard oder Leitfaden", "Ich möchte meinen Ansatz benennen, strukturieren und weitergeben können", "Ich brauche ein eigenes Framework als Grundlage für mein Angebot"], "m08": ["Ich kann nicht klar erklären, was ich anbiete und für wen", "Meine Positionierung ist unklar und ich spreche zu viele Zielgruppen an", "Wir müssen unsere Stärken schärfen und uns vom Wettbewerb abheben", "Niemand versteht auf Anhieb, was genau ich eigentlich mache", "Ich kann in einem Satz nicht sagen, was ich anbiete", "Wir sprechen zu viele Zielgruppen an und sind nicht klar positioniert", "Wir müssen herausstellen, was uns vom Wettbewerb unterscheidet", "Kunden verstehen unser Angebot nicht sofort", "Ich brauche eine klare Positionierung und eine Kernbotschaft für mein Angebot"], "m09": ["Meine Kommunikation wirkt wie Werbung und erreicht die Leute nicht", "Ich weiß nicht, was ich auf Social Media oder der Website schreiben soll", "Ich traue mich nicht, sichtbar zu sein und meine Botschaft zu teilen", "Wir brauchen eine klare Botschaft und einen Plan für Texte, Beiträge und Auftritt", "Meine Texte und Beiträge wirken wie Werbung und kommen nicht an", "Ich weiß nicht, was ich auf Instagram LinkedIn oder der Website schreiben soll", "Ich habe Hemmungen, mich zu zeigen und über mein Angebot zu sprechen", "Wir brauchen einen Kommunikationsplan und eine authentische Botschaft", "Meine Außendarstellung ist unklar und erreicht die falschen Leute"], "m10": ["Alles hängt an mir und es gibt keine festen Abläufe und Prozesse", "Ich verliere Zeit durch Chaos, fehlende Struktur, Dokumentation und Planung", "Ich möchte ein Betriebssystem mit Prozessen und Checklisten für mein Unternehmen", "Wir wachsen, aber das Team ist überlastet und Aufgaben und Zuständigkeiten sind unklar", "Wiederkehrende Aufgaben kosten Energie, ich will automatisieren und delegieren", "Es fehlen Prozesse, Checklisten und klare Zuständigkeiten im Betrieb", "Alle Aufgaben laufen über mich und ich kann nichts delegieren", "Ich verbringe zu viel Zeit mit Organisation, Verwaltung und Chaos im Alltag", "Mein Team ist überlastet, weil die Abläufe nicht definiert sind", "Ich möchte Aufgaben standardisieren, automatisieren und ein Betriebssystem etablieren"], "m11": ["Zu wenig Anfragen und Aufträge, ich brauche mehr Kunden und Umsatz", "Ich will mein Angebot erfolgreich am Markt einführen und starten", "Wir haben ein gutes Angebot, aber der Verkauf und die Neukundengewinnung fehlen", "Ich plane und überlege viel, komme aber nicht ins Handeln und zum Launch", "Mir fehlen Anfragen und Neukunden und ich möchte meinen Umsatz steigern", "Wir wollen unser Angebot jetzt in den Markt bringen und starten", "Ich zögere mit dem Start und plane immer weiter, statt umzusetzen", "Wir haben ein gutes Produkt, aber keinen Plan, wie wir Kunden gewinnen", "Ich brauche einen Fahrplan für die Markteinführung und die ersten Aufträge"], "m12": ["Ich will das Erreichte verankern und langfristig dranbleiben", "Nach dem Programm weiß ich nicht, wie es weitergeht und wie ich dranbleibe", "Ich brauche einen Plan für die nächsten Monate und eine Gemeinschaft, die mich begleitet", "Wir wollen Ergebnisse sichern, reflektieren und nachhaltig weiterentwickeln", "Ich will, dass die Veränderung nachhaltig bleibt und ich dranbleibe", "Ich brauche nach dem Programm einen Plan für die nächsten Schritte", "Ich möchte Rückblick halten und Erkenntnisse im Alltag verankern", "Mir fehlt der Austausch mit anderen, die denselben Weg gehen", "Wir wollen unsere Entwicklung langfristig sichern und weiter lernen"]}}, "engpass_chips": [{"id": "c1", "label": "Mir fehlt Richtung und Klarheit", "module": ["m01", "m02", "m04"]}, {"id": "c2", "label": "Keine Balance zwischen Arbeit und Leben", "module": ["m03", "m10"]}, {"id": "c3", "label": "Entscheidungen passen nicht zu meinen Werten", "module": ["m04"]}, {"id": "c4", "label": "Ich kenne meine Kunden zu wenig", "module": ["m05"]}, {"id": "c5", "label": "Austauschbares Angebot / Preisdruck", "module": ["m06", "m08"]}, {"id": "c6", "label": "Mein Vorgehen ist nicht dokumentiert", "module": ["m07", "m10"]}, {"id": "c7", "label": "Ich erkläre nicht klar, was ich anbiete", "module": ["m08", "m09"]}, {"id": "c8", "label": "Zu wenig Anfragen / Sichtbarkeit", "module": ["m09", "m11"]}, {"id": "c9", "label": "Alles hängt an mir, keine festen Abläufe", "module": ["m10"]}, {"id": "c10", "label": "Viel Planung, zu wenig Umsetzung", "module": ["m11", "m12"]}, {"id": "c11", "label": "Ergebnisse verankern, dranbleiben", "module": ["m12"]}], "ziele": [{"id": "g_alle", "label": "Gesamte 90-Tage-Reise", "module": []}, {"id": "g_klar", "label": "Klarheit und Richtung", "module": ["m01", "m02", "m03", "m04"]}, {"id": "g_angebot", "label": "Angebot und Positionierung schärfen", "module": ["m05", "m06", "m07", "m08"]}, {"id": "g_kunden", "label": "Mehr Kunden und Sichtbarkeit", "module": ["m08", "m09", "m11"]}, {"id": "g_bs", "label": "Betriebssystem aufbauen", "module": ["m07", "m10", "m12"]}], "rollen": [{"id": "inhaber", "label": "Inhaber/in / Geschäftsführung", "team": true, "kurz": "Inhaber/in"}, {"id": "fuehrung", "label": "Führungskraft / Teamleitung", "team": true, "kurz": "Führungskraft"}, {"id": "solo", "label": "Solo-Selbstständige/r", "team": false, "kurz": "Solo-Selbstständige/r"}, {"id": "coach", "label": "Coach / Berater/in", "team": false, "kurz": "Coach/Berater/in"}, {"id": "gruender", "label": "Gründer/in", "team": false, "kurz": "Gründer/in"}, {"id": "vorstand", "label": "Vorstand / Ehrenamt", "team": true, "kurz": "Vorstand"}], "allgemein": {"id": "allgemein", "name": "Allgemein / andere Branche (Fallback)", "vocab": {"firma": "mein Unternehmen", "firmaD": "meinem Unternehmen", "kunden": "Kunden", "kundenD": "Kunden", "leistung": "Leistungen, Produkte", "alltag": "Kernaufgaben, Organisation", "team": "Mitarbeitende"}, "hinweise": {"vision": [], "education": [], "mission": []}}}, "toolTemplate": "\u003c!DOCTYPE html>\n\u003chtml lang=\"de\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>__TITLE__\u003c/title>\n\u003cmeta name=\"theme-color\" content=\"#07090c\">\n\u003cstyle>\n:root{--bg:#07090c;--bg2:#0e1217;--bg3:#151b22;--ink:#f3f5f7;--soft:#c3ccd4;--mute:#8a96a1;--gold:#dcbd83;--gold2:#b48f55;--line:rgba(255,255,255,.1);\n--serif:\"Iowan Old Style\",\"Palatino Linotype\",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;--c-vision:#dcbd83;--c-education:#9fdcff;--c-mission:#c9a0ff}\n*{box-sizing:border-box;margin:0;padding:0}\nhtml{scroll-behavior:smooth;scroll-padding-top:64px}\nbody{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}\nh1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.12}\nh1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:.8rem}h3{font-size:1.15rem}\np{color:var(--soft)}a{color:var(--gold)}\n.wrap{max-width:980px;margin:0 auto;padding:0 20px}\n.kicker{text-transform:uppercase;letter-spacing:.22em;font-size:.68rem;font-weight:600;color:var(--gold);margin-bottom:.7rem}\n.nav{position:sticky;top:0;z-index:20;background:rgba(7,9,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}\n.nav .wrap{display:flex;align-items:center;gap:16px;height:52px;overflow-x:auto;white-space:nowrap}\n.nav b{font-family:var(--serif);font-weight:400;letter-spacing:.2em;font-size:.82rem;margin-right:auto}\n.nav a{font-size:.85rem;text-decoration:none;color:var(--soft)}.nav a:hover{color:var(--gold)}\n.hero{padding:64px 0 36px}\n.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}\n.tag{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.25rem .8rem;font-size:.8rem;color:var(--soft)}\n.sec{padding:34px 0}\n.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}\n.grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}\n.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}\n.bar>i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .4s}\n.big{font-family:var(--serif);font-size:2.2rem;color:var(--gold)}\n.btn{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,#ecd29c,#b9925a);color:#15100a;border:0;border-radius:99px;padding:.65rem 1.2rem;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none}\n.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid rgba(255,255,255,.28)}\n.btn.small{padding:.4rem .9rem;font-size:.8rem}\n.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}\n.mod{background:var(--bg2);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}\n.mod>button.head{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:16px 18px;background:none;border:0;color:inherit;cursor:pointer;font:inherit}\n.dot{width:10px;height:10px;border-radius:50%;flex:none}\n.mod .wk{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;color:var(--mute)}\n.mod .ttl{font-family:var(--serif);font-size:1.25rem}\n.mod .grow{flex:1;min-width:0}\n.badge{font-size:.72rem;border-radius:99px;padding:.15rem .6rem;border:1px solid var(--line);color:var(--mute);white-space:nowrap}\n.badge.fokus{border-color:var(--gold);color:var(--gold);background:rgba(220,189,131,.08)}\n.mod .prog{font-size:.78rem;color:var(--mute);white-space:nowrap}\n.mod .body{display:none;padding:4px 18px 20px;border-top:1px solid var(--line)}\n.mod.open .body{display:block}\n.mod .chev{transition:transform .25s;color:var(--mute)}.mod.open .chev{transform:rotate(90deg)}\n.q{margin:14px 0 4px;color:var(--ink)}\ntextarea,input[type=text],input[type=date]{width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.6rem .8rem;font:inherit;font-size:.92rem}\ntextarea{min-height:64px;resize:vertical}\ntextarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}\n.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;color:var(--soft)}\n.ck input{margin-top:.3rem;accent-color:#dcbd83;width:17px;height:17px;flex:none}\n.ck.done span{text-decoration:line-through;color:var(--mute)}\n.hint{background:rgba(220,189,131,.07);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:.92rem;color:var(--soft)}\n.src{font-size:.74rem;color:var(--mute);margin-top:14px}\n.sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin:18px 0 4px}\n.scale{width:100%;border-collapse:collapse;font-size:.92rem}\n.scale td,.scale th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}\n.scale td:first-child,.scale th:first-child{text-align:left;color:var(--soft);padding-right:12px}\n.scale input{accent-color:#dcbd83;width:18px;height:18px}\n.seg{display:flex;gap:6px}\n.seg button{background:var(--bg3);border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:.35rem .9rem;font-size:.82rem;cursor:pointer}\n.seg button.on{border-color:var(--gold);color:var(--gold)}\n.foot{padding:40px 0 70px;color:var(--mute);font-size:.8rem}\n.foot li{margin-left:18px}\n.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c232c;border:1px solid var(--gold);color:var(--ink);padding:.6rem 1rem;border-radius:99px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .3s}.toast.on{opacity:1}\n@media print{body{background:#fff;color:#000}.nav,.btn,.seg,.toast{display:none}.mod .body{display:block!important}.card,.mod{border-color:#ccc;background:#fff}p,.ck,.q,.hint{color:#000}textarea,input{background:#fff;color:#000;border-color:#999}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cnav class=\"nav\">\u003cdiv class=\"wrap\">\u003cb>VIVA\u003c/b>\u003ca href=\"#ueberblick\">Überblick\u003c/a>\u003ca href=\"#check\">Klarheits-Check\u003c/a>\u003ca href=\"#module\">Module\u003c/a>\u003ca href=\"#rituale\">Rituale\u003c/a>\u003ca href=\"#commit\">Commitment\u003c/a>\u003ca href=\"#daten\">Daten\u003c/a>\u003c/div>\u003c/nav>\n\u003cheader class=\"hero\">\u003cdiv class=\"wrap\">\n  \u003cp class=\"kicker\" id=\"hKicker\">\u003c/p>\n  \u003ch1 id=\"hTitle\">\u003c/h1>\n  \u003cp id=\"hSub\" style=\"margin-top:.8rem;max-width:660px\">\u003c/p>\n  \u003cdiv class=\"meta\" id=\"hMeta\">\u003c/div>\n\u003c/div>\u003c/header>\n\u003cmain class=\"wrap\">\n\u003csection class=\"sec\" id=\"ueberblick\">\u003ch2>Überblick\u003c/h2>\n  \u003cdiv class=\"grid3\" id=\"ovPillars\">\u003c/div>\n  \u003cdiv class=\"card\" style=\"margin-top:14px\">\u003cdiv class=\"row\" style=\"justify-content:space-between\">\u003cdiv>\u003cp class=\"kicker\">Gesamtfortschritt\u003c/p>\u003cspan class=\"big\" id=\"ovTotal\">0 %\u003c/span>\u003c/div>\u003cdiv style=\"flex:1;min-width:200px\">\u003cdiv class=\"bar\">\u003ci id=\"ovBar\" style=\"width:0\">\u003c/i>\u003c/div>\u003cp id=\"ovNext\" style=\"margin-top:.8rem;font-size:.92rem\">\u003c/p>\u003c/div>\u003c/div>\u003c/div>\n  \u003cdiv class=\"card\" style=\"margin-top:14px\" id=\"ovWhy\">\u003c/div>\n\u003c/section>\n\u003csection class=\"sec\" id=\"check\">\u003ch2>Klarheits-Check\u003c/h2>\n  \u003cp style=\"margin-bottom:12px\" id=\"chkIntro\">\u003c/p>\n  \u003cdiv class=\"card\">\u003ctable class=\"scale\" id=\"chkTable\">\u003c/table>\u003cdiv id=\"chkResult\" style=\"margin-top:16px\">\u003c/div>\u003c/div>\n\u003c/section>\n\u003csection class=\"sec\" id=\"module\">\u003ch2>Module\u003c/h2>\n  \u003cdiv class=\"row\" style=\"margin-bottom:14px\">\u003cdiv class=\"seg\" id=\"segSort\">\u003cbutton data-v=\"plan\">Nach Woche\u003c/button>\u003cbutton data-v=\"prio\">Nach Priorität\u003c/button>\u003c/div>\u003cdiv class=\"seg\" id=\"segFokus\">\u003cbutton data-v=\"all\">Alle Module\u003c/button>\u003cbutton data-v=\"fokus\">Nur Fokus\u003c/button>\u003c/div>\u003c/div>\n  \u003cdiv id=\"modList\">\u003c/div>\n\u003c/section>\n\u003csection class=\"sec\" id=\"rituale\">\u003ch2>Rituale\u003c/h2>\n  \u003cdiv class=\"grid3\" style=\"grid-template-columns:repeat(auto-fit,minmax(280px,1fr))\">\n    \u003cdiv class=\"card\">\u003cp class=\"kicker\">Daily 3 · \u003cspan id=\"todayLbl\">\u003c/span>\u003c/p>\u003cdiv id=\"daily3\">\u003c/div>\u003cp class=\"src\" id=\"d3src\">\u003c/p>\u003c/div>\n    \u003cdiv class=\"card\">\u003cp class=\"kicker\">5-Minuten-Ritual · heute\u003c/p>\u003cdiv id=\"ritual\">\u003c/div>\u003cp style=\"margin-top:8px;font-size:.85rem\" id=\"ritStreak\">\u003c/p>\u003cp class=\"src\" id=\"ritSrc\">\u003c/p>\u003c/div>\n    \u003cdiv class=\"card\">\u003cp class=\"kicker\" id=\"scrTitle\">\u003c/p>\u003cp style=\"font-size:.88rem;margin-bottom:8px\" id=\"scrHint\">\u003c/p>\u003ctextarea id=\"scrText\" rows=\"6\">\u003c/textarea>\u003cp class=\"src\" id=\"scrSrc\">\u003c/p>\u003c/div>\n  \u003c/div>\n\u003c/section>\n\u003csection class=\"sec\" id=\"commit\">\u003ch2 id=\"comTitle\">\u003c/h2>\n  \u003cdiv class=\"card\">\u003cp id=\"comText\" style=\"margin-bottom:12px\">\u003c/p>\n  \u003cdiv class=\"row\">\u003cinput type=\"text\" id=\"comName\" placeholder=\"Dein Name\" style=\"max-width:260px\">\u003cinput type=\"date\" id=\"comDate\" style=\"max-width:180px\">\u003clabel class=\"ck\" style=\"padding:0\">\u003cinput type=\"checkbox\" id=\"comOk\">\u003cspan>Ich committe mich.\u003c/span>\u003c/label>\u003c/div>\n  \u003cp class=\"src\">Das Commitment liegt nur in diesem Browser (localStorage), nicht in einer Cloud.\u003c/p>\u003c/div>\n\u003c/section>\n\u003csection class=\"sec\" id=\"daten\">\u003ch2>Deine Daten\u003c/h2>\n  \u003cdiv class=\"card\">\u003cdiv class=\"row\">\u003cbutton class=\"btn small\" id=\"bTxt\">Notizen als Textdatei\u003c/button>\u003cbutton class=\"btn small ghost\" id=\"bJson\">Sicherung (JSON)\u003c/button>\u003clabel class=\"btn small ghost\" for=\"fImp\" style=\"cursor:pointer\">Sicherung laden\u003c/label>\u003cinput type=\"file\" id=\"fImp\" accept=\".json\" hidden>\u003cbutton class=\"btn small ghost\" id=\"bPrint\">Drucken\u003c/button>\u003cbutton class=\"btn small ghost\" id=\"bReset\">Zurücksetzen\u003c/button>\u003c/div>\n  \u003cp class=\"src\">Alle Eingaben bleiben in diesem Browser (localStorage). Wenn der Browser localStorage blockiert (z. B. manche Datei-Einstellungen), geht die Eingabe beim Schließen verloren; nutze dann die Sicherung.\u003c/p>\u003c/div>\n  \u003cdiv class=\"foot\" id=\"foot\">\u003c/div>\n\u003c/section>\n\u003c/main>\n\u003cdiv class=\"toast\" id=\"toast\">\u003c/div>\n\u003cscript>\nvar CFG = /*__CONFIG__*/null;\n(function(){\n'use strict';\nvar C = CFG, KEY = 'viva-tool:' + C.id;\nvar mem = null, store = null;\ntry { store = window.localStorage; store.setItem('__t','1'); store.removeItem('__t'); } catch (e) { store = null; }\nfunction load(){ try { var s = store ? store.getItem(KEY) : null; return s ? JSON.parse(s) : {}; } catch (e) { return {}; } }\nvar S = load(); S.checks = S.checks || {}; S.notes = S.notes || {}; S.check = S.check || {}; S.daily = S.daily || {}; S.ritual = S.ritual || {}; S.com = S.com || {}; S.view = S.view || {sort:'plan', fokus:'all'}; S.open = S.open || {};\nfunction save(){ try { if (store) store.setItem(KEY, JSON.stringify(S)); } catch (e) {} }\nfunction $(id){ return document.getElementById(id); }\nfunction el(tag, attrs, kids){ var e = document.createElement(tag); if (attrs) Object.keys(attrs).forEach(function(k){ if (k==='text') e.textContent = attrs[k]; else if (k==='class') e.className = attrs[k]; else if (k.slice(0,2)==='on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }); (kids||[]).forEach(function(c){ if (c) e.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return e; }\nfunction toast(t){ var x=$('toast'); x.textContent=t; x.className='toast on'; setTimeout(function(){x.className='toast';},1800); }\nfunction today(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }\nfunction pct(n){ return Math.round(n*100); }\nvar saeule = {}; C.saeulen.forEach(function(s){ saeule[s.id]=s; });\n\n/* Kopf */\n$('hKicker').textContent = 'VIVA · Vision In Vivid Action · ' + C.branche.name;\n$('hTitle').textContent = C.firma;\n$('hSub').textContent = 'Dein Arbeitswerkzeug für die 90-Tage-Reise: ' + C.module.length + ' Module in drei Säulen. Fortschritt und Notizen bleiben auf diesem Gerät.';\n[['Rolle', C.rolle], ['Ziel', C.ziel], ['Erstellt', C.erzeugt]].forEach(function(p){ if (p[1]) $('hMeta').appendChild(el('span',{class:'tag',text:p[0]+': '+p[1]})); });\nC.engpaesse.forEach(function(x){ $('hMeta').appendChild(el('span',{class:'tag',text:'Engpass: '+x})); });\n\n/* Fortschritt */\nfunction items(m){ return m.uebungen.map(function(_,i){ return m.id+':u'+i; }); }\nfunction modProg(m){ var it = items(m), d = it.filter(function(k){return S.checks[k];}).length; return {done:d,total:it.length}; }\nfunction renderOverview(){\n  var box = $('ovPillars'); box.innerHTML='';\n  var D=0,T=0;\n  C.saeulen.forEach(function(s){\n    var d=0,t=0; C.module.filter(function(m){return m.saeule===s.id;}).forEach(function(m){ var p=modProg(m); d+=p.done; t+=p.total; });\n    D+=d; T+=t;\n    var bar = el('div',{class:'bar'},[el('i',{style:'width:'+pct(t?d/t:0)+'%;background:'+s.farbe})]);\n    box.appendChild(el('div',{class:'card'},[el('p',{class:'kicker',text:'Säule · Woche '+s.wochen,style:'color:'+s.farbe}),el('h3',{text:s.name}),el('p',{text:s.kern,style:'font-size:.85rem;margin:6px 0 12px'}),bar,el('p',{class:'src',text:d+' von '+t+' Übungen erledigt'})]));\n  });\n  $('ovTotal').textContent = pct(T?D/T:0)+' %'; $('ovBar').style.width = pct(T?D/T:0)+'%';\n  var next = null;\n  C.module.slice().sort(function(a,b){return a.rang-b.rang;}).some(function(m){ return items(m).some(function(k,i){ if(!S.checks[k]){ next={m:m,t:m.uebungen[i]}; return true;} }); });\n  $('ovNext').textContent = next ? 'Nächster Schritt (höchste Priorität): ' + next.m.titel + ' — ' + next.t : 'Alle Übungen sind erledigt.';\n}\nfunction renderWhy(){\n  var box=$('ovWhy'); box.innerHTML='';\n  box.appendChild(el('p',{class:'kicker',text:'Warum diese Reihenfolge?'}));\n  var g = C.gewichtung, txt = [];\n  txt.push('Die Prioritäten (\"Fokus\") wurden beim Erzeugen aus deinen Angaben berechnet: ');\n  var parts=[]; if (g.nutzteText) parts.push('Freitext (' + g.bekannteWoerter + ' von ' + g.woerter + ' Wörtern vom Modell erkannt)'); if (g.nutzteAuswahl) parts.push('angekreuzte Engpässe und Ziel'); if(!parts.length) parts.push('keine Angaben, daher gleiche Gewichtung');\n  txt.push(parts.join(' und ') + '.');\n  box.appendChild(el('p',{text:txt.join('')}));\n  var k = C.module.filter(function(m){return m.fokus;}).sort(function(a,b){return a.rang-b.rang;});\n  box.appendChild(el('p',{style:'margin-top:8px',text:'Fokus-Module: '+k.map(function(m){return 'W'+m.woche+' '+m.titel+' ('+pct(m.gewicht)+' %)';}).join(' · ')}));\n  if (C.klassifikation) box.appendChild(el('p',{class:'src',text:'Branchenerkennung beim Erzeugen: '+C.klassifikation}));\n}\n\n/* Klarheits-Check */\nfunction renderCheck(){\n  var ck = C.rahmen.klarheitscheck; $('chkIntro').textContent = 'Zwölf Aussagen, je vier pro Säule. ' + ck.skala + '. Der Check ist eine Momentaufnahme, keine Bewertung.';\n  var t = $('chkTable'); t.innerHTML='';\n  var head = el('tr',null,[el('th',{text:'Aussage'})]); [1,2,3,4,5].forEach(function(n){ head.appendChild(el('th',{text:String(n)})); }); t.appendChild(head);\n  ck.items.forEach(function(it,i){\n    var tr = el('tr',null,[el('td',{text:it.t})]);\n    [1,2,3,4,5].forEach(function(n){ var r = el('input',{type:'radio',name:'ck'+i,'aria-label':it.t+' '+n}); if (S.check[i]===n) r.checked=true; r.addEventListener('change',function(){ S.check[i]=n; save(); renderCheckResult(); }); tr.appendChild(el('td',null,[r])); });\n    t.appendChild(tr);\n  });\n  renderCheckResult();\n}\nfunction renderCheckResult(){\n  var ck = C.rahmen.klarheitscheck, box=$('chkResult'); box.innerHTML='';\n  var res=[]; C.saeulen.forEach(function(s){ var sum=0,n=0; ck.items.forEach(function(it,i){ if(it.saeule===s.id && S.check[i]){ sum+=S.check[i]; n++; } }); res.push({s:s,sum:sum,n:n}); });\n  var any = res.some(function(r){return r.n>0;}); if(!any){ box.appendChild(el('p',{class:'src',text:'Noch keine Antworten.'})); return; }\n  res.forEach(function(r){ box.appendChild(el('div',{style:'margin:8px 0'},[el('div',{class:'row',style:'justify-content:space-between;font-size:.88rem'},[el('span',{text:r.s.name}),el('span',{text:r.n\u003c4?(r.n+' von 4 beantwortet'):(r.sum+' / 20')})]),el('div',{class:'bar'},[el('i',{style:'width:'+pct(r.sum/20)+'%;background:'+r.s.farbe})])])); });\n  var full = res.filter(function(r){return r.n===4;});\n  if (full.length===3){ var low = full.slice().sort(function(a,b){return a.sum-b.sum;})[0]; box.appendChild(el('p',{class:'hint',text:'Niedrigste Säule: '+low.s.name+' ('+low.sum+' / 20). Das ist ein guter Startpunkt für die nächsten 90 Tage. Es gibt kein richtig oder falsch.'})); }\n  box.appendChild(el('p',{class:'src',text:'Quelle der Aussagen: '+ck.herkunft}));\n}\n\n/* Module */\nfunction moduleCard(m){\n  var s = saeule[m.saeule], p = modProg(m), open = !!S.open[m.id];\n  var card = el('div',{class:'mod'+(open?' open':''),id:'mod-'+m.id});\n  var head = el('button',{class:'head','aria-expanded':String(open)},[\n    el('span',{class:'dot',style:'background:'+s.farbe}),\n    el('span',{class:'grow'},[el('span',{class:'wk',text:'Woche '+m.woche+' · '+s.name}),el('br'),el('span',{class:'ttl',text:m.titel})]),\n    el('span',{class:'badge'+(m.fokus?' fokus':''),text:(m.fokus?'Fokus':'Ergänzend')+' · '+pct(m.gewicht)+' %'}),\n    el('span',{class:'prog',text:p.done+'/'+p.total}),\n    el('span',{class:'chev',text:'▶'})\n  ]);\n  head.addEventListener('click',function(){ var o=card.classList.toggle('open'); S.open[m.id]=o; head.setAttribute('aria-expanded',String(o)); save(); });\n  card.appendChild(head);\n  var body = el('div',{class:'body'});\n  body.appendChild(el('p',{text:m.kern,style:'margin-top:14px'}));\n  (m.hinweis||[]).forEach(function(h){ body.appendChild(el('div',{class:'hint',text:'Branchen-Impuls ('+C.branche.name+'): '+h})); });\n  body.appendChild(el('div',{class:'sub',text:'Fragen'}));\n  m.fragen.forEach(function(f,i){\n    var k = m.id+':q'+i;\n    body.appendChild(el('p',{class:'q',text:f.t}));\n    var ta = el('textarea',{rows:'2','aria-label':f.t,placeholder:'Deine Antwort …'}); ta.value = S.notes[k]||'';\n    ta.addEventListener('input',function(){ S.notes[k]=ta.value; save(); });\n    body.appendChild(ta);\n  });\n  body.appendChild(el('div',{class:'sub',text:'Übungen'}));\n  m.uebungen.forEach(function(u,i){\n    var k = m.id+':u'+i, cb = el('input',{type:'checkbox'}); cb.checked = !!S.checks[k];\n    var lab = el('label',{class:'ck'+(cb.checked?' done':'')},[cb,el('span',{text:u})]);\n    cb.addEventListener('change',function(){ S.checks[k]=cb.checked; lab.className='ck'+(cb.checked?' done':''); save(); var pp=modProg(m); head.querySelector('.prog').textContent=pp.done+'/'+pp.total; renderOverview(); });\n    body.appendChild(lab);\n  });\n  body.appendChild(el('div',{class:'sub',text:'Ergebnis dieses Moduls: '+m.ergebnis}));\n  var rk = m.id+':out', rt = el('textarea',{rows:'3',placeholder:'Halte das Ergebnis hier in eigenen Worten fest …','aria-label':'Ergebnis '+m.titel}); rt.value=S.notes[rk]||''; rt.addEventListener('input',function(){ S.notes[rk]=rt.value; save(); }); body.appendChild(rt);\n  body.appendChild(el('p',{class:'src',text:'Herkunft: '+m.herkunft}));\n  card.appendChild(body); return card;\n}\nfunction renderModules(){\n  var list=$('modList'); list.innerHTML='';\n  var mods = C.module.slice();\n  if (S.view.sort==='prio') mods.sort(function(a,b){return a.rang-b.rang;}); else mods.sort(function(a,b){return a.woche-b.woche;});\n  if (S.view.fokus==='fokus') mods = mods.filter(function(m){return m.fokus;});\n  mods.forEach(function(m){ list.appendChild(moduleCard(m)); });\n  [].forEach.call($('segSort').children,function(b){ b.className = b.getAttribute('data-v')===S.view.sort?'on':''; });\n  [].forEach.call($('segFokus').children,function(b){ b.className = b.getAttribute('data-v')===S.view.fokus?'on':''; });\n}\n[].forEach.call($('segSort').children,function(b){ b.addEventListener('click',function(){ S.view.sort=b.getAttribute('data-v'); save(); renderModules(); }); });\n[].forEach.call($('segFokus').children,function(b){ b.addEventListener('click',function(){ S.view.fokus=b.getAttribute('data-v'); save(); renderModules(); }); });\n\n/* Rituale */\nfunction renderRituals(){\n  var td = today(); $('todayLbl').textContent = td;\n  var d3 = $('daily3'); d3.innerHTML=''; S.daily[td] = S.daily[td] || ['','',''];\n  for (var i=0;i\u003c3;i++){ (function(i){ var inp = el('input',{type:'text',placeholder:(i+1)+'. Schritt','aria-label':'Daily 3 Nr. '+(i+1),style:'margin-bottom:8px'}); inp.value = S.daily[td][i]||''; inp.addEventListener('input',function(){ S.daily[td][i]=inp.value; save(); }); d3.appendChild(inp); })(i); }\n  $('d3src').textContent = C.rahmen.daily3.hinweis + ' (' + C.rahmen.daily3.herkunft + ')';\n  var rb = $('ritual'); rb.innerHTML=''; S.ritual[td] = S.ritual[td] || {};\n  C.rahmen.ritual.schritte.forEach(function(st){ var cb = el('input',{type:'checkbox'}); cb.checked=!!S.ritual[td][st.id]; var lab = el('label',{class:'ck'+(cb.checked?' done':'')},[cb,el('span',{text:st.wann+': '+st.t})]); cb.addEventListener('change',function(){ S.ritual[td][st.id]=cb.checked; lab.className='ck'+(cb.checked?' done':''); save(); streak(); }); rb.appendChild(lab); });\n  $('ritSrc').textContent = 'Quelle: ' + C.rahmen.ritual.herkunft;\n  function streak(){ var n=0; Object.keys(S.ritual).forEach(function(d){ var r=S.ritual[d]; if (C.rahmen.ritual.schritte.every(function(s){return r[s.id];})) n++; }); $('ritStreak').textContent = 'Tage mit vollständigem Ritual: '+n; }\n  streak();\n  $('scrTitle').textContent = C.rahmen.scripting.titel; $('scrHint').textContent = C.rahmen.scripting.hinweis; $('scrSrc').textContent = 'Quelle: '+C.rahmen.scripting.herkunft;\n  var sc=$('scrText'); sc.value = S.notes.scripting||''; sc.addEventListener('input',function(){ S.notes.scripting=sc.value; save(); });\n}\n\n/* Commitment */\nfunction renderCommit(){\n  $('comTitle').textContent = C.rahmen.commitment.titel;\n  var nm=$('comName'), dt=$('comDate'), ok=$('comOk'); nm.value=S.com.name||''; dt.value=S.com.date||''; ok.checked=!!S.com.ok;\n  function txt(){ $('comText').textContent = C.rahmen.commitment.text.replace('{name}', nm.value.trim() || '…'); }\n  txt(); nm.addEventListener('input',function(){ S.com.name=nm.value; save(); txt(); }); dt.addEventListener('change',function(){ S.com.date=dt.value; save(); }); ok.addEventListener('change',function(){ S.com.ok=ok.checked; if(ok.checked&&!S.com.date){ S.com.date=today(); dt.value=S.com.date; } save(); });\n}\n\n/* Daten */\nfunction exportText(){\n  var L=[]; L.push(C.firma+' · VIVA-Tool'); L.push('Branche: '+C.branche.name+' · Rolle: '+C.rolle+' · erstellt '+C.erzeugt); L.push('');\n  C.module.slice().sort(function(a,b){return a.woche-b.woche;}).forEach(function(m){\n    L.push('== Woche '+m.woche+' · '+m.titel+' ('+(m.fokus?'Fokus':'ergänzend')+') =='); \n    m.fragen.forEach(function(f,i){ var n=S.notes[m.id+':q'+i]; L.push('F: '+f.t); L.push('A: '+(n||'—')); });\n    m.uebungen.forEach(function(u,i){ L.push((S.checks[m.id+':u'+i]?'[x] ':'[ ] ')+u); });\n    L.push('Ergebnis: '+(S.notes[m.id+':out']||'—')); L.push('');\n  });\n  L.push('Scripting: '+(S.notes.scripting||'—')); L.push('Commitment: '+(S.com.ok?('ja, '+(S.com.name||'')+' '+(S.com.date||'')):'offen'));\n  return L.join('\\n');\n}\nfunction download(name, text, mime){ var b=new Blob([text],{type:mime||'text/plain'}), a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); }\n$('bTxt').addEventListener('click',function(){ download('viva-notizen-'+C.id+'.txt', exportText()); toast('Notizen exportiert'); });\n$('bJson').addEventListener('click',function(){ download('viva-sicherung-'+C.id+'.json', JSON.stringify(S,null,2), 'application/json'); toast('Sicherung exportiert'); });\n$('fImp').addEventListener('change',function(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var o=JSON.parse(r.result); if(typeof o!=='object'||!o) throw 0; S=o; save(); location.reload(); }catch(x){ toast('Datei nicht lesbar'); } }; r.readAsText(f); });\n$('bPrint').addEventListener('click',function(){ document.querySelectorAll('.mod').forEach(function(m){ m.classList.add('open'); }); window.print(); });\n$('bReset').addEventListener('click',function(){ if(confirm('Alle Eingaben in diesem Tool löschen?')){ try{ if(store) store.removeItem(KEY); }catch(e){} S={}; location.reload(); } });\nvar foot=$('foot'); foot.appendChild(el('p',{text:'Inhalt: '+C.meta.name+' (Framework von Robin Brandt). '+C.meta.status+'.'}));\nfoot.appendChild(el('p',{text:C.meta.legende,style:'margin-top:6px'}));\nfoot.appendChild(el('p',{text:'Quelle: '+(C.meta.quelle||'VIVA-Framework, Robin Brandt'),style:'margin-top:6px'}));\nfoot.appendChild(el('p',{text:'Dieses Tool arbeitet vollständig offline: keine externen Skripte, Schriften oder Server. Es ist kein Ersatz für rechtliche, steuerliche oder therapeutische Beratung.',style:'margin-top:6px'}));\n\nrenderOverview(); renderWhy(); renderCheck(); renderModules(); renderRituals(); renderCommit();\n})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n", "examples": [{"datei": "examples/viva-tool-kaeltetechnik.html", "titel": "Kältetechnik-Betrieb: Betriebssystem", "branche": "Beispiel 1 · Kältetechnik", "beschreibung": "Wir sind ein Kältetechnik-Betrieb mit zwölf Monteuren. Wir bauen Kälteanlagen und Kühlräume für Supermärkte und Gastronomie, haben Wartungsverträge und einen Notdienst am Wochenende.", "klassifikation": "Kältetechnik & Klima (Konfidenz 100 %, 11 bekannte Wörter)", "fokus": "W10 System Design 61 %, W7 Framework Development 11 %, W12 Integration & Continuation 9 %, W3 Life Architecture 8 %", "industryId": "kaelte", "bytes": 41858}, {"datei": "examples/viva-tool-coach.html", "titel": "Coach: Betriebssystem fürs Business", "branche": "Beispiel 2 · Coaching", "beschreibung": "Ich bin Business Coach für Selbstständige und Gründerinnen und biete Einzelsessions und ein Gruppenprogramm an. Meine Klienten kommen fast nur über Empfehlungen.", "klassifikation": "Coaching, Beratung & Training (Konfidenz 100 %, 9 bekannte Wörter)", "fokus": "W7 Framework Development 38 %, W10 System Design 25 %, W12 Integration & Continuation 13 %, W11 Launch Architecture 5 %", "industryId": "coach", "bytes": 41457}, {"datei": "examples/viva-tool-gastro.html", "titel": "Hotel mit Restaurant: Gäste gewinnen und halten", "branche": "Beispiel 3 · Gastronomie", "beschreibung": "Wir führen ein kleines Hotel mit Restaurant. Küche, Service und Rezeption sind im Saisonbetrieb stark ausgelastet.", "klassifikation": "Gastronomie & Hotellerie (Konfidenz 100 %, 8 bekannte Wörter)", "fokus": "W5 Deep Listening 20 %, W11 Launch Architecture 17 %, W9 Strategic Communication 16 %, W8 Positioning & Clarity 11 %, W2 WHY-Discovery 7 %", "industryId": "gastro", "bytes": 41138}]};
+(function(){
+'use strict';
+var fw = DATA.framework, tr = DATA.training;
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, attrs, kids){ var e=document.createElement(tag); if(attrs) Object.keys(attrs).forEach(function(k){ if(k==='text') e.textContent=attrs[k]; else if(k==='class') e.className=attrs[k]; else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),attrs[k]); else e.setAttribute(k,attrs[k]); }); (kids||[]).forEach(function(c){ if(c) e.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return e; }
+function toast(t){ var x=$('toast'); x.textContent=t; x.className='toast on'; setTimeout(function(){x.className='toast';},2000); }
+function pct(n){ return Math.round(n*100); }
+var models = VE.buildModels(tr);
+var ctx = { framework: fw, training: tr, models: models, toolTemplate: DATA.toolTemplate };
+var sColor = {}; fw.saeulen.forEach(function(s){ sColor[s.id]=s.farbe; });
+var indName = {}; tr.branchen.forEach(function(b){ indName[b.id]=b.name; }); indName.allgemein = tr.allgemein.name;
+
+/* Nav + reveal */
+var nav=$('nav'); function onS(){ nav.classList.toggle('solid', scrollY>40); } addEventListener('scroll',onS,{passive:true}); onS();
+if ('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.08}); document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); }); } else document.querySelectorAll('.reveal').forEach(function(n){ n.classList.add('in'); });
+
+/* Hero stats (aus den Daten, keine festen Behauptungen) */
+var nTrain = models.ind.length + models.need.length;
+[[fw.saeulen.length,'Säulen'],[fw.module.length,'Module'],[tr.branchen.length,'Branchen-Profile'],[nTrain,'Trainingssätze'],[0,'externe Dienste']].forEach(function(p){ $('heroStats').appendChild(el('li',null,[el('b',{text:String(p[0])}),el('span',{text:p[1]})])); });
+
+/* Framework */
+var curTab='vision';
+function renderFw(){
+  var tabs=$('fwTabs'); tabs.innerHTML='';
+  fw.saeulen.forEach(function(s){ tabs.appendChild(el('button',{class:'tab'+(s.id===curTab?' on':''),role:'tab',text:s.name+' · Woche '+s.wochen,onclick:function(){curTab=s.id;renderFw();}})); });
+  var box=$('fwMods'); box.innerHTML='';
+  var vv = VE.vocabFor(tr,'allgemein','inhaber','').vocab;
+  fw.module.filter(function(m){return m.saeule===curTab;}).forEach(function(m){
+    var ul=el('ul'); m.fragen.forEach(function(f){ ul.appendChild(el('li',{text:VE.fill(f.t,vv)+(f.q==='deck'?'':' (abgeleitet)')})); });
+    box.appendChild(el('div',{class:'mcard'},[el('div',{class:'wk',text:'Woche '+m.woche,style:'color:'+sColor[m.saeule]}),el('h3',{text:m.titel}),el('p',{text:m.kern}),el('details',null,[el('summary',{text:'Fragen & Ergebnis'}),ul,el('p',{text:'Ergebnis: '+m.ergebnis,style:'margin-top:8px'})])]));
+  });
+  $('fwSrc').textContent = 'Quelle: ' + (fw.meta.quelle_oeffentlich || 'VIVA-Framework, Robin Brandt');
+}
+renderFw();
+
+/* Formular */
+var state = { ziel:'g_alle', chips:{}, branche:'auto' };
+tr.rollen.forEach(function(r){ $('inRolle').appendChild(el('option',{value:r.id,text:r.label})); });
+tr.ziele.forEach(function(z){ var c=el('button',{class:'chip'+(z.id===state.ziel?' on':''),role:'radio','data-id':z.id,text:z.label,onclick:function(){ state.ziel=z.id; [].forEach.call($('inZiel').children,function(x){x.classList.toggle('on',x.getAttribute('data-id')===z.id);}); run(); }}); $('inZiel').appendChild(c); });
+tr.engpass_chips.forEach(function(c){ var b=el('button',{class:'chip','data-id':c.id,text:c.label,onclick:function(){ state.chips[c.id]=!state.chips[c.id]; b.classList.toggle('on',!!state.chips[c.id]); run(); }}); $('inChips').appendChild(b); });
+$('inBranche').appendChild(el('option',{value:'auto',text:'Automatisch erkennen (empfohlen)'}));
+tr.branchen.concat([tr.allgemein]).forEach(function(b){ $('inBranche').appendChild(el('option',{value:b.id,text:b.name})); });
+['inFirma','inBesch','inEng'].forEach(function(id){ $(id).addEventListener('input',deb); });
+$('inRolle').addEventListener('change',run); $('inBranche').addEventListener('change',function(){ state.branche=this.value; run(); });
+$('inK').addEventListener('input',function(){ $('kVal').textContent=this.value; run(); });
+var t=null; function deb(){ clearTimeout(t); t=setTimeout(run,160); }
+
+var EX = [
+  {id:'kaelte', label:'Kältetechnik-Betrieb', firma:'Beispiel Kältetechnik GmbH', rolle:'inhaber', ziel:'g_bs', besch:'Wir sind ein Kältetechnik-Betrieb mit zwölf Monteuren. Wir bauen Kälteanlagen und Kühlräume für Supermärkte und Gastronomie, haben Wartungsverträge und einen Notdienst am Wochenende.', eng:'Alles hängt an mir. Es gibt kaum feste Abläufe, die Einsatzplanung läuft im Kopf und mein Team ist ständig überlastet. Ich möchte Prozesse und Checklisten einführen.', chips:['c9','c2']},
+  {id:'coach', label:'Coach mit „Betriebssystem“', firma:'Beispiel Coaching', rolle:'coach', ziel:'g_bs', besch:'Ich bin Business Coach für Selbstständige und Gründerinnen und biete Einzelsessions und ein Gruppenprogramm an. Meine Klienten kommen fast nur über Empfehlungen.', eng:'Ich habe keine klare Methode, die ich benennen kann, und keine festen Abläufe von der Anfrage bis zur Nachbetreuung. Ich will mein Coaching in ein System und ein Programm bringen.', chips:['c6','c9']},
+  {id:'gastro', label:'Hotel / Gastro', firma:'', rolle:'inhaber', ziel:'g_kunden', besch:'Wir führen ein kleines Hotel mit Restaurant. Küche, Service und Rezeption sind im Saisonbetrieb stark ausgelastet.', eng:'Zu wenig Direktbuchungen und wir wissen nicht genau, warum Gäste nicht wiederkommen.', chips:['c8','c4']}
+];
+EX.forEach(function(e){ $('exChips').appendChild(el('button',{class:'chip',text:e.label,onclick:function(){ loadEx(e); }})); });
+function loadEx(e){ $('inFirma').value=e.firma; $('inRolle').value=e.rolle; state.ziel=e.ziel; [].forEach.call($('inZiel').children,function(x){x.classList.toggle('on',x.getAttribute('data-id')===e.ziel);}); $('inBesch').value=e.besch; $('inEng').value=e.eng; state.chips={}; e.chips.forEach(function(c){state.chips[c]=true;}); [].forEach.call($('inChips').children,function(x){ x.classList.toggle('on',!!state.chips[x.getAttribute('data-id')]); }); state.branche='auto'; $('inBranche').value='auto'; run(); }
+
+var last=null;
+function collect(){
+  return VE.makeOpts(ctx, { firma:$('inFirma').value, rolle:$('inRolle').value, ziel:state.ziel, beschreibung:$('inBesch').value, engpass:$('inEng').value, chips:Object.keys(state.chips).filter(function(k){return state.chips[k];}), k:+$('inK').value, branche:state.branche });
+}
+function run(){
+  var c = collect(); last = c;
+  /* Branche */
+  var box=$('resInd'); box.innerHTML='';
+  box.appendChild(el('h3',null,[ 'Branchenerkennung', el('span',{class:'pill '+(c.cls.sure?'ok':'warn'),text:$('inBesch').value.trim()?(c.cls.sure?'sicher genug':'unsicher'):'noch kein Text'}) ]));
+  var bars=el('div',{class:'bars'});
+  c.cls.pred.ranking.slice(0,3).forEach(function(r){ bars.appendChild(el('div',{class:'r'},[el('span',{text:indName[r.label]}),el('div',{class:'t'},[el('i',{style:'width:'+pct(r.p)+'%;background:var(--gold)'})]),el('span',{text:pct(r.p)+' %'})])); });
+  box.appendChild(bars);
+  if (c.cls.pred.evidence){
+    box.appendChild(el('p',{class:'note',text:'Wortabdeckung: '+c.cls.pred.nKnownWords+' von '+c.cls.pred.nWords+' Wörtern sind dem Modell bekannt. '+(c.cls.sure?'':'Unter '+pct(VE.params.IND_CONF_MIN)+' % Konfidenz oder unter '+VE.params.IND_WORDS_MIN+' bekannten Wörtern wird "Allgemein" genommen.')}));
+    if (c.cls.erklaerung.length){ var kw=el('div',{class:'kw'}); c.cls.erklaerung.forEach(function(x){ kw.appendChild(el('span',{text:x.wort})); }); box.appendChild(el('p',{class:'note',text:'Ausschlaggebende Wörter für '+indName[c.cls.pred.top.label]+':'})); box.appendChild(kw); }
+  } else if ($('inBesch').value.trim()) box.appendChild(el('p',{class:'note',text:'Kein Wort der Beschreibung ist dem Modell bekannt.'}));
+  box.appendChild(el('p',{class:'note',text:'Verwendet für das Tool: '+indName[c.opts.industryId]+(state.branche!=='auto'?' (manuell)':'')}));
+  /* Module */
+  var cfg = VE.buildConfig(c.opts, ctx), mb=$('resMod'); mb.innerHTML='';
+  mb.appendChild(el('h3',{text:'Gewichtung der Module'}));
+  var mbars=el('div',{class:'bars',style:'margin-top:8px'}); var maxw=Math.max.apply(null,cfg.module.map(function(m){return m.gewicht;}));
+  cfg.module.slice().sort(function(a,b){return a.rang-b.rang;}).forEach(function(m){ mbars.appendChild(el('div',{class:'r'+(m.fokus?' f':'')},[el('span',null,[ m.fokus?el('b',{text:'W'+m.woche+' '+m.titel}):document.createTextNode('W'+m.woche+' '+m.titel) ]),el('div',{class:'t'},[el('i',{style:'width:'+Math.round(m.gewicht/maxw*100)+'%;background:'+sColor[m.saeule]+(m.fokus?'':';opacity:.45')})]),el('span',{text:(m.gewicht*100).toFixed(0)+' %'})])); });
+  mb.appendChild(mbars);
+  var g=cfg.gewichtung; mb.appendChild(el('p',{class:'note',text:'Grundlage: '+(g.nutzteText?'Freitext ('+g.bekannteWoerter+' von '+g.woerter+' Wörtern erkannt)':'kein auswertbarer Freitext')+(g.nutzteAuswahl?' + Engpass-/Ziel-Auswahl':'')+(!g.nutzteText&&!g.nutzteAuswahl?' · ohne Angaben sind alle Module gleich gewichtet':'')+'. Fett = Fokus.'}));
+  $('dlNote').textContent = 'Das Tool ist eine einzelne HTML-Datei, die ohne Internet läuft. Eingaben speichert sie nur im Browser.';
+}
+function build(){ var c=last||collect(); return VE.generateTool(c.opts, ctx); }
+$('bDl').addEventListener('click',function(){ var r=build(); var b=new Blob([r.html],{type:'text/html'}),a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=r.dateiname; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800); toast('Heruntergeladen: '+r.dateiname); });
+$('bPrev').addEventListener('click',function(){ var r=build(); var b=new Blob([r.html],{type:'text/html'}); var u=URL.createObjectURL(b); var w=window.open(u,'_blank'); if(!w) toast('Pop-up blockiert: bitte erlauben oder herunterladen'); });
+
+/* ML-Stats */
+function renderStats(){
+  var s=$('mlStats'); s.innerHTML='';
+  [[models.ind.length,'Sätze Branche'],[models.need.length,'Sätze Bedarf'],[Object.keys(models.indModel.vocab).length,'Merkmale Branche'],[Object.keys(models.needModel.vocab).length,'Merkmale Bedarf']].forEach(function(p){ s.appendChild(el('div',null,[el('b',{text:String(p[0])}),el('span',{text:p[1]})])); });
+}
+renderStats();
+$('bLoo').addEventListener('click',function(){
+  var a=VE.loo(models.ind), b=VE.loo(models.need), o=$('looOut'); o.innerHTML='';
+  o.appendChild(el('p',{text:'Branchenmodell: '+a.richtig+' von '+a.n+' richtig ('+(a.genauigkeit*100).toFixed(1)+' %). Bedarfsmodell: '+b.richtig+' von '+b.n+' richtig ('+(b.genauigkeit*100).toFixed(1)+' %).'}));
+  o.appendChild(el('p',{class:'note',text:'Jeder Satz wird einmal weggelassen, das Modell ohne ihn neu trainiert und der Satz klassifiziert. Das misst nur Generalisierung auf ähnlich geschriebene Sätze, nicht auf echte Kundentexte.'}));
+  var f=a.fehler.slice(0,5); if(f.length){ var ul=el('ul',{class:'lim'}); f.forEach(function(x){ ul.appendChild(el('li',{text:'Branche: '+indName[x.soll]+' → '+indName[x.ist]+': „'+x.text.slice(0,70)+'…“'})); }); o.appendChild(ul); }
+});
+var trd=$('trData'); tr.branchen.forEach(function(b){ var ul=el('ul'); b.train.forEach(function(x){ ul.appendChild(el('li',{text:x})); }); trd.appendChild(el('details',{style:'margin:8px 0'},[el('summary',{text:b.name+' ('+b.train.length+')'}),ul])); });
+var mt=el('details',{style:'margin:8px 0'},[el('summary',{text:'Bedarf je Modul ('+models.need.length+' Sätze)'})]); Object.keys(tr.bedarf.klassen).forEach(function(k){ var ul=el('ul'); tr.bedarf.klassen[k].forEach(function(x){ ul.appendChild(el('li',{text:x})); }); var m=fw.module.filter(function(z){return z.id===k;})[0]; mt.appendChild(el('p',{text:'W'+m.woche+' '+m.titel,style:'margin:10px 0 0;color:var(--gold)'})); mt.appendChild(ul); }); trd.appendChild(mt);
+
+/* Beispiele */
+(DATA.examples||[]).forEach(function(e){ $('exGrid').appendChild(el('div',{class:'ex'},[el('p',{class:'kicker',text:e.branche}),el('h3',{text:e.titel}),el('p',{text:e.beschreibung,style:'font-size:.9rem;margin:8px 0 14px'}),el('p',{class:'note',text:'Erkannt: '+e.klassifikation+'. Fokus: '+e.fokus}),el('div',{class:'chips'},[el('a',{class:'btn small',href:e.datei,target:'_blank',rel:'noopener',text:'Tool öffnen'}),el('a',{class:'btn small ghost',href:e.datei,download:'',text:'Herunterladen'})])])); });
+$('ftSrc').appendChild(el('li',{text:'Quelle: '+(fw.meta.quelle_oeffentlich || 'VIVA-Framework, Robin Brandt')}));
+$('ftSrc').appendChild(el('li',{text:fw.meta.legende}));
+loadEx(EX[0]);
+})();
+</script>
+</body>
+</html>
