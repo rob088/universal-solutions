@@ -1,4 +1,4 @@
-/* Demo-Modus fürs Team-Cockpit: speichert NUR anonyme Kategorien (keine Texte, keine IDs, keine IP)
+/* Demo-Modus für die anonymisierte Auswertung, welche Tools gebraucht werden: speichert NUR anonyme Kategorien (keine Texte, keine IDs, keine IP)
    im localStorage DIESES Browsers. Es wird nichts gesendet. */
 (function (root) {
   'use strict';

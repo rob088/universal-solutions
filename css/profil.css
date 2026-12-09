@@ -77,3 +77,11 @@ input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{b
   .nav .links.open{transform:none;opacity:1;pointer-events:auto}
   .nav .links a{padding:.8rem 0;border-bottom:1px solid var(--line);font-size:1.05rem}
 }
+/* Burger darf auf schmalen Handys nicht schrumpfen */
+.nav-in .burger{flex:none}
+@media(max-width:380px){
+  .nav-in{gap:6px;padding:0 10px}
+  .nav-in .nav-cta{padding:.35rem .55rem;font-size:.72rem}
+  .nav-in .brand b{font-size:.85rem;letter-spacing:.24em}
+  .nav-in .brand span{letter-spacing:.44em}
+}
