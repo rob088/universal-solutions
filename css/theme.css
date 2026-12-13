@@ -1,15 +1,1 @@
-/* Einladenderes Farbschema über der bestehenden style.css (Struktur bleibt, nur Farben + selbst gehostete Schriften). */
-:root{
-  --bg:#111a36;--bg2:#17234a;--bg3:#1f2f5e;--ink:#f7f8fd;--soft:#d5dbef;--mute:#a7b1d1;
-  --gold:#ffc25e;--gold2:#ff8a5c;--ice:#5ef2d6;--line:rgba(255,255,255,.14);
-  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-}
-body{background:radial-gradient(1200px 700px at 90% -10%,rgba(255,79,154,.18),transparent 60%),radial-gradient(1000px 700px at -10% 30%,rgba(15,167,154,.16),transparent 60%),var(--bg)}
-h1,h2,h3{font-weight:600;letter-spacing:-.015em}
-em{color:var(--gold);font-weight:400}
-.alt{background:linear-gradient(180deg,#16224a,#1a2754)}
-.btn{background:linear-gradient(135deg,#ffc25e,#ff7a59);color:#2a1300}
-.btn:hover{box-shadow:0 12px 30px rgba(255,122,89,.35)}
-.lead{color:#e6eaf8}
-.card,.mock,.tool-form,.tool-preview{border-color:rgba(255,255,255,.16)!important}
-.partner{background:linear-gradient(135deg,rgba(15,167,154,.35),rgba(47,155,255,.30))}
+/* Theme: seit dem Restyle gilt die dunkle Gold-/Eis-Palette aus style.css (wie die MyFridge-Seite). Die frühere blaue Farbvariante ist entfernt; Layout und Szenen liegen in restyle.css. */

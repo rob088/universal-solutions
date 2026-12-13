@@ -2,7 +2,7 @@
 .profil-main{padding:calc(var(--navh) + var(--barh) + 56px) 0 80px}
 .profil-wrap{max-width:720px}
 .profil-main h1{font-size:clamp(2.2rem,7vw,3.4rem);margin-bottom:.8rem}
-.nav-profil{background:linear-gradient(135deg,#ffc25e,#ff7a59);color:#2a1300!important;border-color:transparent!important;font-weight:600}
+.nav-profil{background:rgba(220,189,131,.12);color:var(--gold)!important;border-color:var(--gold)!important;font-weight:600}
 .profil-gruss .nav-profil{background:none;color:var(--gold)!important;border-color:var(--gold)!important}
 
 .profil-hinweis{border:1px solid rgba(255,194,94,.55);background:rgba(255,194,94,.12);color:var(--ink);border-radius:14px;padding:.8rem 1rem;margin:0 0 22px}

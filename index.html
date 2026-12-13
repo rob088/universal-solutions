@@ -6,13 +6,15 @@
 <title>Universal Solutions · Business-Tools, Franchising und Business-Lösungen (Vorschau)</title>
 <meta name="description" content="Universal Solutions: Business-Tools, Franchising und Business-Lösungen für größere Unternehmen. Dazu Hotel-Komplettbuchung, Seminarräume und Einzelsessions. Lokale Vorschau, Entwurf.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#111a36">
+<meta name="theme-color" content="#07090c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2307090c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 text-anchor=%22middle%22 fill=%22%23dcbd83%22 font-family=%22Georgia%22%3EUS%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/live.css">
 <link rel="stylesheet" href="css/profil.css">
+<link rel="stylesheet" href="css/restyle.css">
+<link rel="preload" href="images/us-hero.jpg" as="image">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -43,40 +45,34 @@
 <main id="main">
 
 <!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <svg viewBox="0 0 800 800" class="rings">
-      <g fill="none" stroke="rgba(220,189,131,.22)">
-        <circle cx="400" cy="400" r="120"/><circle cx="400" cy="400" r="200"/>
-        <circle cx="400" cy="400" r="280"/><circle cx="400" cy="400" r="360"/>
-      </g>
-      <g fill="none" stroke="rgba(159,220,255,.12)">
-        <circle cx="400" cy="280" r="120"/><circle cx="400" cy="520" r="120"/>
-        <circle cx="280" cy="400" r="120"/><circle cx="520" cy="400" r="120"/>
-      </g>
-    </svg>
-  </div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="profil-gruss-box" id="profilGruss" hidden></p>
-      <p class="badge-free">Kostenloses Showcase-Tool: Live-Analyse zur Lösung</p>
-      <p class="kicker">Universal Solutions</p>
-      <h1>Business-Tools.<br>Franchising.<br><em>Klare Angebote.</em></h1>
-      <p class="hero-lead">Business-Tools, Franchising und Business-Lösungen für größere Unternehmen, mit einer klaren Angebotsstruktur. Dazu Hotel-Komplettbuchung, Seminarräume und Einzelsessions.</p>
-      <div class="cta-row">
-        <a class="btn" href="#angebote">Angebote ansehen</a>
-        <a class="btn ghost" href="#live-analyse">Live-Analyse starten (kostenlos)</a>
-        <a class="btn ghost" id="heroProfil" href="profil/">Profil anlegen</a>
-      </div>
+<section class="hero" id="top" data-hero>
+  <div class="hero-media"><img src="images/us-hero.jpg" alt="Symbolbild: Konferenztisch vor einer Skyline in der Abenddämmerung (KI-generiert)" data-hero-img fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-copy" data-hero-copy>
+    <p class="profil-gruss-box" id="profilGruss" hidden></p>
+    <p class="badge-free">Kostenloses Showcase-Tool: Live-Analyse zur Lösung</p>
+    <p class="kicker">Universal Solutions</p>
+    <h1>Business-Tools.<br>Franchising.<br><em class="gold">Klare Angebote.</em></h1>
+    <p class="hero-lead">Business-Tools, Franchising und Business-Lösungen für größere Unternehmen, mit einer klaren Angebotsstruktur. Dazu Hotel-Komplettbuchung, Seminarräume und Einzelsessions.</p>
+    <div class="cta-row">
+      <a class="btn" href="#angebote">Angebote ansehen</a>
+      <a class="btn ghost" href="#live-analyse">Live-Analyse starten (kostenlos)</a>
+      <a class="btn ghost" id="heroProfil" href="profil/">Profil anlegen</a>
     </div>
-    <ol class="offer-index" title="Angebote im Überblick">
-      <li><a href="#business-tools"><span class="n">01</span><span class="t">Business-Tools</span></a></li>
-      <li><a href="#franchising"><span class="n">02</span><span class="t">Franchising</span></a></li>
-      <li><a href="#hotel"><span class="n">03</span><span class="t">Hotel-Komplettbuchung</span></a></li>
-      <li><a href="#seminarraeume"><span class="n">04</span><span class="t">Seminarräume</span></a></li>
-      <li><a href="#einzelsessions"><span class="n">05</span><span class="t">Einzelsessions</span></a></li>
-    </ol>
   </div>
+  <ol class="hero-stats offer-index" data-hero-stats title="Angebote im Überblick">
+    <li><a href="#business-tools"><b>01</b><span>Business-Tools</span></a></li>
+    <li><a href="#franchising"><b>02</b><span>Franchising</span></a></li>
+    <li><a href="#hotel"><b>03</b><span>Hotel-Komplettbuchung</span></a></li>
+    <li><a href="#seminarraeume"><b>04</b><span>Seminarräume</span></a></li>
+    <li><a href="#einzelsessions"><b>05</b><span>Einzelsessions</span></a></li>
+  </ol>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement" data-words>
+  <p class="big-words">Business-Tools, Franchising und Business-Lösungen für größere Unternehmen. Jedes Angebot hat seinen eigenen Bereich, mit einer klaren Struktur. Was genau enthalten ist und wie es abläuft, legen wir gemeinsam fest.</p>
 </section>
 
 <!-- LIVE-ANALYSE (kostenloses Showcase-Tool) -->
@@ -116,25 +112,44 @@
 </section>
 
 <!-- ANGEBOTE -->
-<section class="sec" id="angebote">
-  <div class="wrap">
-    <div class="sec-head reveal">
+<section class="sec gallery-sec" id="angebote">
+  <div class="wrap gallery-head reveal">
+    <div class="sec-head">
       <p class="kicker">Angebote</p>
       <h2>Fünf Angebote. <em>Eine klare Struktur.</em></h2>
       <p class="lead">Jedes Angebot hat seinen eigenen Bereich. Was genau enthalten ist und wie es abläuft, legen wir gemeinsam fest.</p>
     </div>
-    <div class="cards">
-      <a class="card reveal" href="#business-tools"><span class="n">01</span><h3>Business-Tools</h3><p>Tools für dein Unternehmen, passend zu deiner Branche.</p></a>
-      <a class="card reveal" href="#franchising"><span class="n">02</span><h3>Franchising</h3><p>Franchising als Teil des Angebots von Universal Solutions.</p></a>
-      <a class="card reveal" href="#hotel"><span class="n">03</span><h3>Hotel-Komplettbuchung</h3><p>Hotels für Gruppen mit etwa 100 Personen.</p></a>
-      <a class="card reveal" href="#seminarraeume"><span class="n">04</span><h3>Seminarräume</h3><p>Seminarräume für deine Veranstaltung.</p></a>
-      <a class="card reveal" href="#einzelsessions"><span class="n">05</span><h3>Einzelsessions</h3><p>Einzelne Sessions, persönlich und gezielt.</p></a>
+    <div class="gal-btns">
+      <button type="button" class="round" data-gal="-1" aria-label="Zurück">‹</button>
+      <button type="button" class="round" data-gal="1" aria-label="Weiter">›</button>
+    </div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Angebote, horizontal scrollbar">
+    <a class="g-card" href="#business-tools"><img src="images/us-tools.jpg" alt="Symbolbild: Bildschirm mit abstrakten Modulen (KI-generiert)" loading="lazy"><div><span class="n">01</span><h3>Business-Tools</h3><p>Tools für dein Unternehmen, passend zu deiner Branche.</p></div></a>
+    <a class="g-card" href="#franchising"><img src="images/us-franchise.jpg" alt="Symbolbild: vernetzte Standorte bei Nacht (KI-generiert)" loading="lazy"><div><span class="n">02</span><h3>Franchising</h3><p>Franchising als Teil des Angebots von Universal Solutions.</p></div></a>
+    <a class="g-card" href="#hotel"><img src="images/us-hotel.jpg" alt="Symbolbild: Hotellobby am Abend (KI-generiert)" loading="lazy"><div><span class="n">03</span><h3>Hotel-Komplettbuchung</h3><p>Hotels für Gruppen mit etwa 100 Personen.</p></div></a>
+    <a class="g-card" href="#seminarraeume"><img src="images/us-seminar.jpg" alt="Symbolbild: Seminarraum mit Bühne (KI-generiert)" loading="lazy"><div><span class="n">04</span><h3>Seminarräume</h3><p>Seminarräume für deine Veranstaltung.</p></div></a>
+    <a class="g-card" href="#einzelsessions"><img src="images/us-session.jpg" alt="Symbolbild: zwei Sessel am Fenster (KI-generiert)" loading="lazy"><div><span class="n">05</span><h3>Einzelsessions</h3><p>Einzelne Sessions, persönlich und gezielt.</p></div></a>
+  </div>
+  <p class="wrap note">Bilder sind KI-generierte Symbolbilder und zeigen keine realen Orte oder Partner.</p>
+</section>
+
+<!-- PIN-ZOOM -->
+<section class="pin-zoom" data-pinzoom aria-label="Für größere Unternehmen">
+  <div class="pz-sticky">
+    <div class="pz-media" data-pz-media><img src="images/us-hero.jpg" alt="" loading="lazy"></div>
+    <div class="pz-shade" data-pz-shade></div>
+    <div class="pz-copy" data-pz-copy>
+      <p class="kicker">Für größere Unternehmen</p>
+      <h2>Eine klare Struktur. <em>Fünf Angebote.</em></h2>
+      <p>Business-Tools, Franchising und Business-Lösungen, dazu Hotel-Komplettbuchung, Seminarräume und Einzelsessions.</p>
     </div>
   </div>
 </section>
 
 <!-- 01 BUSINESS-TOOLS -->
-<section class="sec alt" id="business-tools">
+<section class="sec ai-sec" id="business-tools">
+  <div class="ai-bg" aria-hidden="true"><img src="images/us-tools.jpg" alt="" data-parallax="0.15" loading="lazy"></div>
   <div class="wrap split">
     <div class="copy reveal">
       <p class="kicker">Angebot 01 · Business-Tools</p>
@@ -147,7 +162,7 @@
       <div class="mock">
         <div class="mock-bar"><i></i><i></i><i></i><span>dein-tool.html</span></div>
         <div class="mock-body">
-          <p class="mock-k">Business-Tool · Vorschau</p>
+          <p class="mock-k"><span class="orb"></span>Business-Tool · Vorschau</p>
           <p class="mock-h">Dein Betriebssystem</p>
           <div class="mock-line w80"></div>
           <div class="mock-line w60"></div>
@@ -164,7 +179,8 @@
 </section>
 
 <!-- 02 FRANCHISING -->
-<section class="sec" id="franchising">
+<section class="sec ai-sec" id="franchising">
+  <div class="ai-bg" aria-hidden="true"><img src="images/us-franchise.jpg" alt="" data-parallax="0.15" loading="lazy"></div>
   <div class="wrap split reverse">
     <div class="copy reveal">
       <p class="kicker">Angebot 02 · Franchising</p>
@@ -184,57 +200,61 @@
   </div>
 </section>
 
-<!-- 03 HOTEL -->
-<section class="sec alt" id="hotel">
-  <div class="wrap split">
-    <div class="copy reveal">
-      <p class="kicker">Angebot 03 · Hotel-Komplettbuchung</p>
-      <h2>Hotel-Komplettbuchung <em>für deine Gruppe.</em></h2>
-      <p class="lead">Hotel-Komplettbuchung für Gruppen mit etwa 100 Personen.</p>
-      <p>Gruppengröße, Zeitraum und Ort besprechen wir mit dir.</p>
-      <p><span class="ph">[Leistungsumfang und Ablauf der Hotel-Komplettbuchung festlegen]</span></p>
-      <a class="btn ghost" href="#kontakt">Hotel-Komplettbuchung anfragen</a>
+<!-- 03 – 05: HOTEL · SEMINARRÄUME · EINZELSESSIONS (Abstieg-Sequenz) -->
+<section class="seq" id="angebote-weitere" data-seq aria-label="Angebote 03 bis 05">
+  <span class="seq-anchor" id="hotel" style="top:140px"></span>
+  <span class="seq-anchor" id="seminarraeume"></span>
+  <span class="seq-anchor" id="einzelsessions"></span>
+  <div class="seq-sticky">
+    <div class="seq-media">
+      <img class="on" src="images/us-hotel.jpg" alt="Symbolbild: Hotellobby am Abend (KI-generiert)" data-seq-img>
+      <img src="images/us-seminar.jpg" alt="Symbolbild: Seminarraum mit Bühne (KI-generiert)" data-seq-img loading="lazy">
+      <img src="images/us-session.jpg" alt="Symbolbild: zwei Sessel am Fenster (KI-generiert)" data-seq-img loading="lazy">
     </div>
-    <ul class="facts two reveal">
-      <li><b>≈ 100</b><span>Personen pro Gruppe</span></li>
-      <li><b><span class="ph">[Weitere Eckdaten festlegen]</span></b><span>Umfang der Leistungen</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 04 SEMINARRAEUME -->
-<section class="sec" id="seminarraeume">
-  <div class="wrap split reverse">
-    <div class="copy reveal">
-      <p class="kicker">Angebot 04 · Seminarräume</p>
-      <h2>Der passende Raum <em>für dein Seminar.</em></h2>
-      <p class="lead">Seminarräume für deine Veranstaltung.</p>
-      <p>Personenzahl, Termin und Ort besprechen wir mit dir.</p>
-      <p><span class="ph">[Leistungsumfang und Ablauf der Seminarraumbuchung festlegen]</span></p>
-      <a class="btn ghost" href="#kontakt">Seminarraum anfragen</a>
-    </div>
-    <div class="visual reveal" aria-hidden="true">
-      <div class="room">
-        <div class="room-stage"></div>
-        <div class="room-rows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="seq-shade"></div>
+    <div class="seq-ui">
+      <div class="seq-texts">
+        <div class="st on" data-st>
+          <span class="sn">Angebot 03 / 05</span>
+          <p class="kicker">Hotel-Komplettbuchung</p>
+          <h2>Hotel-Komplettbuchung <em>für deine Gruppe.</em></h2>
+          <p class="lead">Hotel-Komplettbuchung für Gruppen mit etwa 100 Personen.</p>
+          <p>Gruppengröße, Zeitraum und Ort besprechen wir mit dir.</p>
+          <p><span class="ph">[Leistungsumfang und Ablauf der Hotel-Komplettbuchung festlegen]</span></p>
+          <ul class="facts two">
+            <li><b>≈ 100</b><span>Personen pro Gruppe</span></li>
+            <li><b><span class="ph">[Weitere Eckdaten festlegen]</span></b><span>Umfang der Leistungen</span></li>
+          </ul>
+          <a class="btn ghost" href="#kontakt">Hotel-Komplettbuchung anfragen</a>
+        </div>
+        <div class="st" data-st>
+          <span class="sn">Angebot 04 / 05</span>
+          <p class="kicker">Seminarräume</p>
+          <h2>Der passende Raum <em>für dein Seminar.</em></h2>
+          <p class="lead">Seminarräume für deine Veranstaltung.</p>
+          <p>Personenzahl, Termin und Ort besprechen wir mit dir.</p>
+          <p><span class="ph">[Leistungsumfang und Ablauf der Seminarraumbuchung festlegen]</span></p>
+          <a class="btn ghost" href="#kontakt">Seminarraum anfragen</a>
+        </div>
+        <div class="st" data-st>
+          <span class="sn">Angebot 05 / 05</span>
+          <p class="kicker">Einzelsessions</p>
+          <h2>Einzelsessions, <em>persönlich und gezielt.</em></h2>
+          <p class="lead">Einzelne Sessions.</p>
+          <p>Inhalt, Format und Dauer der Einzelsessions sind noch offen. Das besprechen wir mit dir.</p>
+          <p><span class="ph">[Inhalt, Format und Ablauf der Einzelsessions festlegen]</span></p>
+          <a class="btn ghost" href="#kontakt">Einzelsession anfragen</a>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 EINZELSESSIONS -->
-<section class="sec alt" id="einzelsessions">
-  <div class="wrap split">
-    <div class="copy reveal">
-      <p class="kicker">Angebot 05 · Einzelsessions</p>
-      <h2>Einzelsessions, <em>persönlich und gezielt.</em></h2>
-      <p class="lead">Einzelne Sessions.</p>
-      <p>Inhalt, Format und Dauer der Einzelsessions sind noch offen. Das besprechen wir mit dir.</p>
-      <p><span class="ph">[Inhalt, Format und Ablauf der Einzelsessions festlegen]</span></p>
-      <a class="btn ghost" href="#kontakt">Einzelsession anfragen</a>
-    </div>
-    <div class="visual reveal" aria-hidden="true">
-      <div class="duo"><span></span><span></span></div>
+      <div class="seq-nav">
+        <ul class="seq-dots">
+          <li><button type="button" data-seq-go class="on"><span>03</span>Hotel</button></li>
+          <li><button type="button" data-seq-go><span>04</span>Seminarräume</button></li>
+          <li><button type="button" data-seq-go><span>05</span>Einzelsessions</button></li>
+        </ul>
+        <button type="button" class="btn small" id="seqPlay">▶ Angebote durchlaufen</button>
+      </div>
+      <div class="seq-bar"><i id="seqBar"></i></div>
     </div>
   </div>
 </section>
