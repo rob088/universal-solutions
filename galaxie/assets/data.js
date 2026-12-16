@@ -48,8 +48,8 @@ window.GALAXIES=[
     S("Dr. Tara Swart","Gehirn, Fokus und Veränderung."),
     S("Edward Huber","Station auf dem Coaching-Planeten – Inhalte folgen.")]),
   P("Zoom Intro Planet","#fbbf24","Wöchentlicher kostenloser Zoom-Call für neue Leute.",[
-    S("Zoom Intro","Jede Woche kostenlos: Community kennenlernen, Fragen stellen, Coachings erleben. Zoom-Link: [offen]"),
-    S("Kontakt","Kontakt: [zu bestätigen]")]),
+    S("Zoom Intro","Jede Woche kostenlos: Community kennenlernen, Fragen stellen, Coachings erleben. Zoom-Link folgt."),
+    S("Kontakt","Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.")]),
   P("Programme Planet","#f59e0b","Monatliche Programme mit Begleitung.",[
     S("Coaching-Programm","200 € pro Monat – persönliche Entwicklung und Geschäftsaufbau mit laufender Begleitung."),
     S("Intensiv-Programm","400 € pro Monat – die intensivere Begleitung, enger dran.")]),
@@ -80,7 +80,7 @@ window.GALAXIES=[
  planets:[
   P("Vision Planet","#f0abfc","Vision klären und sichtbar machen.",[S("Vision & Flow","Coaching, Moderation und kreative Begleitung.")]),
   P("Flow Planet","#e879f9","Ankommen, Warm-ups und Flow-Momente für Gruppen und Events.",[S("Flowjobs","Entrance und Warm-ups, die Menschen in einen spürbaren Flow bringen.")]),
-  P("Buchung Planet","#d946ef","Coaching pur oder mit Medien-Integration buchen.",[S("Anfrage","Kontakt: [zu bestätigen] – Preise und Formate werden persönlich abgestimmt.")])]},
+  P("Buchung Planet","#d946ef","Coaching pur oder mit Medien-Integration buchen.",[S("Anfrage","Preise und Formate werden persönlich abgestimmt. Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.")])]},
 {id:"truestory",name:"True Story Galaxy",short:"Geschichten · Serie",color:"#fb923c",center:[1100,-520,1000],
  desc:"Echte Geschichten aufbereiten, filmen und als Serie erzählen.",
  planets:[
@@ -114,6 +114,6 @@ window.GALAXIES=[
   P("Deine Galaxie","#67e8f9","Hier könnte deine Galaxie entstehen.",[
     S("Eigene Galaxie","Du füllst sie mit deinen Planeten: Angebote, Inhalte, Community."),
     S("Beispiel Vanya","Vanya the Holist könnte hier ihre eigene Galaxie mit eigenen Planeten bekommen."),
-    S("Interesse?","Kontakt: [zu bestätigen]")]),
+    S("Interesse?","Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.")]),
   P("Partner Planet","#22d3ee","So wächst das Universum: Galaxie für Galaxie.",[S("Partner werden","Wenn du ins Konzept passt, bauen wir deine Galaxie mit dir.")])]}
 ];
