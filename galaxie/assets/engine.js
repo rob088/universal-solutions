@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-16 · Galaxie v2';
+const BUILD='Build 2026-12-16 · Galaxie v3';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -12,29 +12,32 @@ let W=0,H=0,DPR=1;
 function resize(){DPR=Math.min(devicePixelRatio||1,lite?1.25:1.75);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
 addEventListener('resize',resize);resize();
 
+function placePlanet(p){const g=p.galaxy;p.pos[0]=g.center[0]+Math.cos(p.angle)*p.orbitR;p.pos[1]=g.center[1]+p.yOff+Math.sin(p.angle*2)*10;p.pos[2]=g.center[2]+Math.sin(p.angle)*p.orbitR*0.82;}
 // ---------- Welt aus Daten ----------
 const GAL=window.GALAXIES;
 const planets=[];
 GAL.forEach((g,gi)=>{
+const step=g.planets.length>8?64:92;
 g.planets.forEach((p,pi)=>{
-const a=(pi/Math.max(1,g.planets.length))*Math.PI*2+gi*0.7;
-const ring=pi===0?0:170+ (pi%3)*95;
-p.galaxy=g;p.pos=[g.center[0]+Math.cos(a)*ring,g.center[1]+((pi%3)-1)*55,g.center[2]+Math.sin(a)*ring];
-p.r=pi===0?42:30+(pi%3)*5;p.ring=(pi%3===1);p.seed=gi*31+pi*7+3;
+p.galaxy=g;p.orbitR=215+pi*step;p.angle=(pi/Math.max(1,g.planets.length))*Math.PI*2+gi*0.7;
+p.orbitSpeed=0.014/(1+pi*0.35);p.yOff=((pi%3)-1)*26;
+p.pos=[0,0,0];placePlanet(p);
+p.r=pi===0?44:30+(pi%3)*5;p.ring=(pi%3===1);p.seed=gi*31+pi*7+3;
 planets.push(p);
 });
+g.maxOrbit=215+(g.planets.length-1)*step;
 // Spiral-Nebelpartikel
-g.nebula=[];const n=lite?260:520;let s=gi*977+13;
+g.nebula=[];const n=g.id==='dip'?(lite?520:980):(lite?260:520);let s=gi*977+13;
 const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
-for(let i=0;i<n;i++){const arm=i%3,t=Math.pow(rnd(),0.65),ang=arm*2.094+t*4.4+(rnd()-0.5)*0.55,rad=40+t*430;
-g.nebula.push([g.center[0]+Math.cos(ang)*rad,g.center[1]+(rnd()-0.5)*46*(1-t*0.6),g.center[2]+Math.sin(ang)*rad*0.72,1.2+rnd()*3.2*(1-t*0.5),0.25+rnd()*0.75]);}
+for(let i=0;i<n;i++){const arm=i%3,t=Math.pow(rnd(),0.65),ang=arm*2.094+t*4.4+(rnd()-0.5)*0.55,rad=40+t*(g.maxOrbit+190);
+g.nebula.push([g.center[0]+Math.cos(ang)*rad,g.center[1]+(rnd()-0.5)*40*(1-t*0.6),g.center[2]+Math.sin(ang)*rad*0.82,1.2+rnd()*3.2*(1-t*0.5),0.25+rnd()*0.75,(g.color2&&i%3===0)?g.color2:g.color]);}
 });
 // Sterne (fern, relativ zur Kamera gekachelt)
 const stars=[];{let s=4242;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
 for(let i=0;i<(lite?420:800);i++)stars.push([(rnd()-0.5)*6000,(rnd()-0.5)*3600,(rnd()-0.5)*6000,0.6+rnd()*1.7]);}
 
 // ---------- Zustand ----------
-const ship={pos:[0,60,760],yaw:0,pitch:-0.04,roll:0,speed:0};
+const ship={pos:[0,520,2350],yaw:0,pitch:-0.07,roll:0,speed:0};
 let mode='space'; // space | landing | surface
 let view=0; // 0 Cockpit, 1 Schiff, 2 Übersicht
 const VIEWNAMES=['Cockpit','Schiff','Übersicht'];
@@ -51,7 +54,7 @@ function toast(t){const el=$('#toast');el.textContent=t;el.style.opacity=1;clear
 $('#legend').innerHTML=GAL.map(g=>`<div style="color:${g.color}"><i style="background:${g.color}"></i><span style="color:#e8e2d0">${g.short}</span></div>`).join('');
 $('#galNav').innerHTML=GAL.map((g,i)=>`<button type="button" data-gal="${i}" style="border-color:${g.color}"><i style="background:${g.color};color:${g.color}"></i>${g.name}</button>`).join('');
 $('#galNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)flyToGalaxy(GAL[+b.dataset.gal]);});
-function flyToGalaxy(g){if(mode==='surface')takeoff();target={kind:'galaxy',ref:g,pos:g.center,name:g.name};toast('Autopilot: '+g.name+' – blaue/goldene Planeten antippen zum Landen');}
+function flyToGalaxy(g){if(mode==='surface')takeoff();target={kind:'galaxy',ref:g,pos:g.center,name:g.name};toast('Autopilot ins Sonnensystem: '+g.name+' – Planet antippen zum Landen');}
 function flyToPlanet(p){if(mode==='surface')takeoff();target={kind:'planet',ref:p,pos:p.pos,name:p.name};toast('Autopilot: '+p.name+' ('+p.galaxy.name+')');}
 
 // Listen-Ansicht
@@ -152,6 +155,8 @@ el.onclick=it.onclick;});}
 
 // ---------- Flug-Update ----------
 function updateSpace(dt){
+for(const p of planets){p.angle+=p.orbitSpeed*dt;placePlanet(p);}
+if(target&&target.kind==='planet')target.pos=target.ref.pos;
 const turn=(keys['a']||keys['arrowleft']?-1:0)+(keys['d']||keys['arrowright']?1:0)+joyX;
 const pitchIn=(keys['arrowup']?1:0)+(keys['arrowdown']?-1:0)-joyY*0.7;
 ship.yaw+=turn*1.5*dt+dragDX;ship.pitch=clamp(ship.pitch+pitchIn*0.9*dt-dragDY,-1.1,1.1);
@@ -167,13 +172,13 @@ let dy=wantYaw-ship.yaw;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*M
 ship.yaw+=clamp(dy,-1.6*dt,1.6*dt);ship.roll+=((clamp(-dy,-0.4,0.4))-ship.roll)*Math.min(1,dt*4);
 const horiz=Math.hypot(target.pos[0]-ship.pos[0],target.pos[2]-ship.pos[2]);
 ship.pitch+= (clamp(Math.atan2(target.pos[1]-ship.pos[1],horiz),-0.9,0.9)-ship.pitch)*Math.min(1,dt*2.5);
-const stopAt=target.kind==='planet'?target.ref.r*4.2:520;
+const stopAt=target.kind==='planet'?target.ref.r*4.2:target.ref.maxOrbit+330;
 thrust=d>stopAt?clamp((d-stopAt)/700,0.18,1):0;
 if(d<=stopAt+6){const t=target;target=null;ship.speed*=0.25;
 toast(t.kind==='planet'?t.name+' erreicht – E oder LAND zum Landen':t.name+' erreicht – Planet antippen oder weiterfliegen');}
 if(keys['w']||keys['s']||Math.abs(joyX)>0.6)target=null; // manuell übernehmen
 }
-const maxSpeed=520;
+const maxSpeed=target&&dist3(ship.pos,target.pos)>1700?1500:640;
 ship.speed+= (thrust*maxSpeed-ship.speed)*Math.min(1,dt*(thrust?0.9:0.55));
 if(Math.abs(ship.speed)<0.4&&!thrust)ship.speed=0;
 const b=basis();
@@ -191,6 +196,12 @@ function drawSpace(){
 const g=ctx.createRadialGradient(W/2,H*0.42,60,W/2,H/2,Math.max(W,H));
 g.addColorStop(0,'#0a0f26');g.addColorStop(0.55,'#05071a');g.addColorStop(1,'#02030a');
 ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+// Farbwelt des nächsten Sonnensystems färbt den Raum beim Reinfliegen
+let nearGal=null,nearGalD=1e18;for(const gal of GAL){const d=dist3(ship.pos,gal.center);if(d<nearGalD){nearGalD=d;nearGal=gal;}}
+const tintA=clamp(1.15-nearGalD/2400,0,0.42);
+if(nearGal&&tintA>0.01){const tg=ctx.createRadialGradient(W/2,H*0.44,40,W/2,H/2,Math.max(W,H)*0.85);
+tg.addColorStop(0,hexA(nearGal.color,tintA));tg.addColorStop(0.6,hexA(nearGal.color2||nearGal.color,tintA*0.45));tg.addColorStop(1,hexA(nearGal.color,0));
+ctx.fillStyle=tg;ctx.fillRect(0,0,W,H);}
 const b=basis();
 const cam=view===2?[ship.pos[0]-b.fwd[0]*2600,ship.pos[1]+1500,ship.pos[2]-b.fwd[2]*2600]:ship.pos;
 // Sterne + Sternenstrom
@@ -209,17 +220,32 @@ ctx.globalAlpha=1;
 // Galaxie-Nebel
 const drawList=[];
 for(const gal of GAL){
-const dc=dist3(cam,gal.center);if(dc>5200&&view!==2)continue;
+const dc=dist3(cam,gal.center);if(dc>7600&&view!==2)continue;
 for(const pt of gal.nebula){const q=project(pt,b,cam);if(!q||q.x<-60||q.x>W+60||q.y<-60||q.y>H+60)continue;
 drawList.push({z:q.z,fn:()=>{const r=Math.max(0.8,pt[3]*q.scale*2.4);
-ctx.globalAlpha=pt[4]*clamp(1.6-q.z/3400,0.06,0.8);ctx.fillStyle=gal.color;
+ctx.globalAlpha=pt[4]*clamp(1.6-q.z/4200,0.06,gal.id==='dip'?0.95:0.8);ctx.fillStyle=pt[5]||gal.color;
 ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill();}});}
-// Galaxie-Kern-Glow
+// Umlaufbahnen um die zentrale Sonne
+if(dc<4600||view===2)for(const p of gal.planets){
+drawList.push({z:dc+40+p.orbitR,fn:()=>{ctx.strokeStyle=hexA(gal.color,clamp(0.34-dc/14000,0.07,0.3));ctx.lineWidth=1.1;ctx.beginPath();let started=false;
+for(let k=0;k<=44;k++){const a=k/44*Math.PI*2;
+const q=project([gal.center[0]+Math.cos(a)*p.orbitR,gal.center[1]+p.yOff,gal.center[2]+Math.sin(a)*p.orbitR*0.82],b,cam);
+if(!q){started=false;continue;}if(!started){ctx.moveTo(q.x,q.y);started=true;}else ctx.lineTo(q.x,q.y);}
+ctx.stroke();}});}
+// Zentrale Sonne mit Glow (DIP: hellweiß, Universal: lila-gold)
 const qc=project(gal.center,b,cam);
-if(qc)drawList.push({z:qc.z+1,fn:()=>{const r=clamp(430*qc.scale,8,Math.max(W,H));
-const rg=ctx.createRadialGradient(qc.x,qc.y,0,qc.x,qc.y,r);
-rg.addColorStop(0,hexA(gal.color,0.34));rg.addColorStop(0.5,hexA(gal.color,0.13));rg.addColorStop(1,hexA(gal.color,0));
-ctx.globalAlpha=1;ctx.fillStyle=rg;ctx.beginPath();ctx.arc(qc.x,qc.y,r,0,7);ctx.fill();}});
+if(qc)drawList.push({z:qc.z+1,fn:()=>{
+const rGlow=clamp((gal.maxOrbit+240)*qc.scale,10,Math.max(W,H));
+const rg=ctx.createRadialGradient(qc.x,qc.y,0,qc.x,qc.y,rGlow);
+rg.addColorStop(0,hexA(gal.color2||gal.color,gal.id==='dip'?0.5:0.36));rg.addColorStop(0.45,hexA(gal.color,0.15));rg.addColorStop(1,hexA(gal.color,0));
+ctx.globalAlpha=1;ctx.fillStyle=rg;ctx.beginPath();ctx.arc(qc.x,qc.y,rGlow,0,7);ctx.fill();
+const rSun=clamp(66*qc.scale,3.5,190);
+const sg2=ctx.createRadialGradient(qc.x-rSun*0.3,qc.y-rSun*0.35,rSun*0.1,qc.x,qc.y,rSun*1.15);
+sg2.addColorStop(0,'#ffffff');sg2.addColorStop(0.45,gal.color2||gal.color);sg2.addColorStop(1,gal.color);
+ctx.fillStyle=sg2;ctx.beginPath();ctx.arc(qc.x,qc.y,rSun,0,7);ctx.fill();
+const halo=ctx.createRadialGradient(qc.x,qc.y,rSun*0.8,qc.x,qc.y,rSun*3.1);
+halo.addColorStop(0,hexA(gal.color2||gal.color,0.55));halo.addColorStop(1,hexA(gal.color,0));
+ctx.fillStyle=halo;ctx.beginPath();ctx.arc(qc.x,qc.y,rSun*3.1,0,7);ctx.fill();}});
 }
 // Planeten
 const labelItems=[];
@@ -249,18 +275,18 @@ if(nearPlanet===p){ctx.strokeStyle='#ffe9b0';ctx.lineWidth=2;ctx.setLineDash([7,
 ctx.beginPath();ctx.arc(q.x,q.y,r*1.28,performance.now()/500,performance.now()/500+7);ctx.stroke();ctx.setLineDash([]);}
 }});
 const d=dist3(ship.pos,p.pos);
-if((d<1500||view===2)&&q.x>30&&q.x<W-30&&q.y>70&&q.y<H-120)
+if((d<1750||view===2)&&q.x>30&&q.x<W-30&&q.y>70&&q.y<H-120)
 labelItems.push({x:q.x,y:q.y-r-8,text:p.name,color:p.color,z:q.z,onclick:()=>flyToPlanet(p)});
 }
 // Galaxie-Labels wenn weit weg / Übersicht
 for(const gal of GAL){const q=project(gal.center,b,cam);if(!q)continue;
 const d=dist3(ship.pos,gal.center);
-if((d>1250||view===2)&&q.x>50&&q.x<W-50&&q.y>80&&q.y<H-140)
-labelItems.push({x:q.x,y:q.y-30,text:gal.name,color:gal.color,z:q.z,gal:true,onclick:()=>flyToGalaxy(gal)});}
+if((d>820||view===2)&&q.x>50&&q.x<W-50&&q.y>80&&q.y<H-140)
+labelItems.push({x:q.x,y:q.y-44,text:gal.name+' · '+gal.short,color:gal.color,z:q.z,gal:true,onclick:()=>flyToGalaxy(gal)});}
 drawList.sort((a,b2)=>b2.z-a.z).forEach(d=>d.fn());
 ctx.globalAlpha=1;
 labelItems.sort((a,b2)=>a.z-b2.z);
-setLabels(mode==='space'?labelItems.slice(0,16):[]);
+labelItems.sort((a,b2)=>(b2.gal?1:0)-(a.gal?1:0));setLabels(mode==='space'?labelItems.slice(0,20):[]);
 // Schiff-Ansicht: eigenes Schiff von hinten
 if(view===1&&mode==='space')drawShip(W/2,H*0.72,Math.min(W,H)*0.16,ship.roll);
 if(view===0&&mode==='space')drawNose();
@@ -416,7 +442,7 @@ ctx.restore();
 const mm=$('#minimap').getContext('2d');
 function drawMinimap(){
 mm.clearRect(0,0,118,118);
-const scale=118/5600,cx=59,cy=59;
+const scale=118/8200,cx=59,cy=59+118*0.16;
 for(const g of GAL){mm.fillStyle=g.color;mm.globalAlpha=0.85;
 mm.beginPath();mm.arc(cx+g.center[0]*scale,cy+g.center[2]*scale,7,0,7);mm.fill();}
 mm.globalAlpha=1;mm.fillStyle='#fff';
@@ -429,9 +455,9 @@ if(target){mm.strokeStyle='#ffe9b0';mm.beginPath();mm.arc(cx+target.pos[0]*scale
 function updateHUD(nearDist){
 const spd=Math.round(Math.abs(ship.speed));
 $('#gSpeed').textContent=mode==='surface'?'0':spd;
-$('#gSpeedBar').style.width=clamp(spd/520*100,0,100)+'%';
+$('#gSpeedBar').style.width=clamp(spd/1500*100,0,100)+'%';
 let tName='Ziel: –',dTxt='–',frac=0;
-if(target){const d=dist3(ship.pos,target.pos);tName='Ziel: '+target.name;dTxt=Math.round(d)+' m';frac=clamp(1-d/2600,0,1);}
+if(target){const d=dist3(ship.pos,target.pos);tName='Ziel: '+target.name;dTxt=Math.round(d)+' m';frac=clamp(1-d/5200,0,1);}
 else if(nearPlanet){tName='Nahe: '+nearPlanet.name;dTxt=Math.round(nearDist)+' m';frac=clamp(1-nearDist/600,0,1);}
 else if(mode==='surface'&&currentPlanet){tName=currentPlanet.name;dTxt='gelandet';frac=1;}
 $('#gTarget').textContent=tName;$('#gDist').textContent=dTxt;$('#gDistBar').style.width=(frac*100)+'%';
@@ -454,7 +480,7 @@ nb.innerHTML='<b>'+nearPlanet.name+'</b><br>'+nearPlanet.galaxy.name+' · '+Math
 else nb.style.display='none';
 $('#hint').textContent=mode==='surface'
 ?'Auf der Oberfläche: laufen WASD/Joystick · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben'
-:'Du sitzt im Raumschiff · WASD/Pfeile fliegen · Planet antippen = Autopilot · E landen · T abheben · V Ansicht · R/F Höhe';
+:'Ein Universum, viele Sonnensysteme · Sonnensystem antippen = reinfliegen · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht';
 }
 
 // ---------- Hauptloop ~30 FPS ----------
@@ -486,5 +512,5 @@ else{updateSurface(dt);drawSurface();}
 drawMinimap();updateHUD(nearDist);
 }
 document.body.classList.add('view-cockpit');
-toast('Willkommen an Bord – blaue Galaxie voraus: Brandt Solutions. Planet antippen oder WASD fliegen.');
+toast('Willkommen an Bord – vor dir das Universum: blau Brandt Solutions, gold Coachings, lila-gold Universal Solutions. Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);
